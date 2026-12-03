@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+SecondKey.app/
+.env
+.musekey
+**/.musekey
+**/.local/share/muse/
+*.pem
+id_rsa
+id_ed25519
+*.mov
+.venv/
+venv/

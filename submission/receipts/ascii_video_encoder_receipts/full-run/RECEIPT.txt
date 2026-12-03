@@ -1,0 +1,19 @@
+RECEIPT - ascii video encoder full pipeline - 20261201-161705Z
+Phases 1-5 implemented and verified.
+Charset density ' .:-=+*#%@'
+Generator seeds deterministic, no network.
+charset density (10): ' .:-=+*#%@'
+  ' ' -> 0.000 ascii 32
+  '.' -> 0.111 ascii 46
+  ':' -> 0.222 ascii 58
+  '-' -> 0.333 ascii 45
+  '=' -> 0.444 ascii 61
+  '+' -> 0.556 ascii 43
+  '*' -> 0.667 ascii 42
+  '#' -> 0.778 ascii 35
+  '%' -> 0.889 ascii 37
+  '@' -> 1.000 ascii 64
+charset extended (20): ' .,;:~-=+*/\\<>#%@&MW'
+Encoder info {'input': '48x120', 'spatial_dim': 64, 'hidden_dim': 128, 'embed_dim': 128, 'use_gru': True, 'torch': True, 'numpy': True, 'params': 98649, 'backend': 'torch', 'dummy_out': (1, 128)}
+Train demo {'backend': 'torch', 'losses': [{'step': 0, 'loss': 0.06601698696613312}, {'step': 1, 'loss': 1.9303756952285767}], 'embed_shape': (2, 128), 'dataset': 4}
+Export spec {'int8': 'weights INT8, activations FP32, onnxruntime dynamic quantization', 'fp16': 'weights FP16, inference with half-precision, 2x memory saving', 'export_command': "torch.onnx.export(model, dummy, 'encoder.onnx', opset=17, dynamic_axes={'input':{0:'batch'}})", 'runtime': "onnxruntime.InferenceSession('encoder.onnx', providers=['CPUExecutionProvider'])"}

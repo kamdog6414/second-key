@@ -1,0 +1,28 @@
+RECEIPT - ascii video encode - 20261201-165716Z
+Lab: .
+Out: /tmp/agentic_build_adaptive.mp4 info {"path": "/tmp/agentic_build_adaptive.mp4", "frames": 70, "fps": 30, "pixels": [960, 576], "grid": [48, 120], "codec": "mp4v", "engine": "cv2", "size_bytes": 881028, "preview": "/tmp/agentic_build_adaptive.png"}
+Config: {'grid': '120x48', 'cell': '8x12', 'pixels': '960x576', 'fps': 30, 'codec': 'mp4v'} charset ' .:-=+*#%@'
+Frames: 70 hold 6 morph 8
+Sources:
+  - turn-3-cathedral-angular
+  - morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py
+  - summary-title
+  - turn-2-cathedral-refined
+  - turn-1-cathedral-v1-rainbow
+  - morph turn-2-cathedral-refined->turn-3-cathedral-angular
+  - turn-4-vault-and-forge-tool
+  - morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool
+  - morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined
+  - forge-tool-ascii_forge.py
+
+Verification:
+  audit_ramp len 10
+  validate frame0 True ok
+
+Hashes:
+  agentic_build_adaptive.mp4 767ba4b8bb8d759c2424969fa60295dc67f18a0e214f4220f5952f2fa5f9ccce 881028
+  frames.txt b81b7f4bfe764fcadbc4027106a9ee3906919c475f03000b8c841e666fdbfe35 12301
+  agentic_build_adaptive.png 1cf6d7162774949b675a4239045799cabf906d2824be788117600110a54a528b 11366
+
+Reproduce:
+  python -m ascii_video_encoder.cli build-video --lab . --out /tmp/agentic_build_adaptive.mp4

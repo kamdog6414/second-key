@@ -1,0 +1,2 @@
+n=1000 hits=1000 accuracy=1.0 tol=12 scale=2
+full file: study_resources/datasets/grounding_1000.jsonl (1000 rows)

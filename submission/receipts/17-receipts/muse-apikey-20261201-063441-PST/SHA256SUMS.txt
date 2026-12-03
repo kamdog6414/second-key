@@ -1,0 +1,10 @@
+9a7d5f7ecbed41b77fa0b2504a6fdfed98ab4bcf9f813dd512828a19fb6af65d  ./config-muse-backup/trust.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config-muse-backup/.auth.json.lock
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config-muse-backup/.settings.json.lock
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config-muse-backup/.trust.json.lock
+75456b24dae7f49add79df08003d1a1044fd96b17f793ec4ff720281d0b44faf  ./config-muse-backup/settings.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config-muse-backup/approval-policy.lock
+234c9001b0ca13f9075963fbf506becae584cdfad01061099dbfb44f13eeb1cb  ./config-muse-backup/approval-policy.json
+80a83287ab54081cbf0de0fa7c522dd18e547ea44d3ccc8166b7d78b946f44d3  ./config-muse-backup/auth.json
+c14d1ae88ce47fdd282c64cb714fe097405328deca755b6d79365a19a68ec5f4  ./SHA256SUMS.txt
+ffb95b823e2a71f49ce98f9ddcb7cd7c731b77615aae9f5f253819c69453079f  ./muse-launcher-backup

@@ -1,0 +1,4 @@
+agent/turns/T0037-20261202-042535/state.json:18: "gold": "2",
+agent/turns/T0037-20261202-042535/state.json:45: "ui_status": "Population: 110,000\nYear: 2200 BCE (T37)\nGold: 2 (+0)\nTax: 40 Lux: 0 Sci: 60\n(Click for more info)",
+agent/turns/T0038-20261202-042713/state.json:18: "gold": "52",
+agent/turns/T0038-20261202-042713/state.json:45: "ui_status": "Population: 110,000\nYear: 2150 BCE (T38)\nGold: 52 (+0)\nTax: 40 Lux: 0 Sci: 60\n(Click for more info)",

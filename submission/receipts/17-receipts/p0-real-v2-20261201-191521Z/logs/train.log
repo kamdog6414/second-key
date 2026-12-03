@@ -1,0 +1,949 @@
+real grids (50000, 48, 120) {'files': ['data/cifar10/cifar-10-batches-py/data_batch_1', 'data/cifar10/cifar-10-batches-py/data_batch_2', 'data/cifar10/cifar-10-batches-py/data_batch_3', 'data/cifar10/cifar-10-batches-py/data_batch_4', 'data/cifar10/cifar-10-batches-py/data_batch_5'], 'n': 50000, 'note': 'BT.601 -> numpy bilinear 32->48x120 -> [0,1]; ramp quant via idx/(N-1) N=10'}
+UNTRAINED {
+ "n": 256,
+ "embed_std_per_dim_mean": 0.00410397769883275,
+ "pairwise_cos_mean": 0.9999395608901978,
+ "pairwise_cos_std": 8.030173921724781e-05,
+ "within_cos_mean": 0.9999442100524902,
+ "between_cos_mean": 0.9999391436576843,
+ "discrimination_gap": 5.066394805908203e-06
+}
+ step 0/800 loss 0.4079 recon 0.0549 cont 1.2681
+ step 1/800 loss 0.3979 recon 0.0508 cont 1.2418
+ step 2/800 loss 0.4255 recon 0.0581 cont 1.3213
+ step 3/800 loss 0.4319 recon 0.0550 cont 1.3478
+ step 4/800 loss 0.4258 recon 0.0464 cont 1.3420
+ step 5/800 loss 0.3710 recon 0.0537 cont 1.1471
+ step 6/800 loss 0.4251 recon 0.0576 cont 1.3209
+ step 7/800 loss 0.4451 recon 0.0540 cont 1.3937
+ step 8/800 loss 0.3786 recon 0.0667 cont 1.1510
+ step 9/800 loss 0.4372 recon 0.0627 cont 1.3527
+ step 10/800 loss 0.4319 recon 0.0571 cont 1.3447
+ step 11/800 loss 0.3637 recon 0.0516 cont 1.1262
+ step 12/800 loss 0.3965 recon 0.0495 cont 1.2393
+ step 13/800 loss 0.3662 recon 0.0627 cont 1.1162
+ step 14/800 loss 0.3947 recon 0.0528 cont 1.2278
+ step 15/800 loss 0.4238 recon 0.0460 cont 1.3360
+ step 16/800 loss 0.3505 recon 0.0447 cont 1.0939
+ step 17/800 loss 0.3397 recon 0.0509 cont 1.0474
+ step 18/800 loss 0.3723 recon 0.0516 cont 1.1550
+ step 19/800 loss 0.3811 recon 0.0491 cont 1.1886
+ step 20/800 loss 0.4135 recon 0.0542 cont 1.2880
+ step 21/800 loss 0.3510 recon 0.0355 cont 1.1108
+ step 22/800 loss 0.3286 recon 0.0528 cont 1.0075
+ step 23/800 loss 0.3359 recon 0.0437 cont 1.0467
+ step 24/800 loss 0.3290 recon 0.0536 cont 1.0075
+ step 25/800 loss 0.4006 recon 0.0487 cont 1.2543
+ step 26/800 loss 0.3345 recon 0.0444 cont 1.0411
+ step 27/800 loss 0.4001 recon 0.0414 cont 1.2647
+ step 28/800 loss 0.3153 recon 0.0420 cont 0.9809
+ step 29/800 loss 0.2982 recon 0.0434 cont 0.9216
+ step 30/800 loss 0.3920 recon 0.0463 cont 1.2295
+ step 31/800 loss 0.3442 recon 0.0441 cont 1.0740
+ step 32/800 loss 0.3294 recon 0.0438 cont 1.0249
+ step 33/800 loss 0.2951 recon 0.0366 cont 0.9227
+ step 34/800 loss 0.3457 recon 0.0398 cont 1.0859
+ step 35/800 loss 0.3209 recon 0.0396 cont 1.0036
+ step 36/800 loss 0.3008 recon 0.0415 cont 0.9334
+ step 37/800 loss 0.2987 recon 0.0450 cont 0.9207
+ step 38/800 loss 0.2603 recon 0.0436 cont 0.7949
+ step 39/800 loss 0.2874 recon 0.0439 cont 0.8848
+ step 40/800 loss 0.2886 recon 0.0358 cont 0.9025
+ step 41/800 loss 0.2391 recon 0.0376 cont 0.7344
+ step 42/800 loss 0.2771 recon 0.0402 cont 0.8566
+ step 43/800 loss 0.2734 recon 0.0429 cont 0.8398
+ step 44/800 loss 0.2519 recon 0.0374 cont 0.7772
+ step 45/800 loss 0.2494 recon 0.0291 cont 0.7829
+ step 46/800 loss 0.2360 recon 0.0307 cont 0.7354
+ step 47/800 loss 0.2445 recon 0.0408 cont 0.7471
+ step 48/800 loss 0.2874 recon 0.0433 cont 0.8859
+ step 49/800 loss 0.2637 recon 0.0335 cont 0.8232
+ step 50/800 loss 0.2703 recon 0.0340 cont 0.8442
+ step 51/800 loss 0.2976 recon 0.0412 cont 0.9234
+ step 52/800 loss 0.2887 recon 0.0341 cont 0.9053
+ step 53/800 loss 0.2589 recon 0.0348 cont 0.8049
+ step 54/800 loss 0.2491 recon 0.0322 cont 0.7765
+ step 55/800 loss 0.2532 recon 0.0392 cont 0.7787
+ step 56/800 loss 0.2534 recon 0.0367 cont 0.7836
+ step 57/800 loss 0.2130 recon 0.0362 cont 0.6497
+ step 58/800 loss 0.2520 recon 0.0356 cont 0.7805
+ step 59/800 loss 0.2342 recon 0.0375 cont 0.7180
+ step 60/800 loss 0.2039 recon 0.0307 cont 0.6283
+ step 61/800 loss 0.1815 recon 0.0378 cont 0.5418
+ step 62/800 loss 0.2286 recon 0.0300 cont 0.7121
+ step 63/800 loss 0.1848 recon 0.0319 cont 0.5630
+ step 64/800 loss 0.2619 recon 0.0313 cont 0.8209
+ step 65/800 loss 0.2039 recon 0.0299 cont 0.6301
+ step 66/800 loss 0.2176 recon 0.0327 cont 0.6709
+ step 67/800 loss 0.1961 recon 0.0455 cont 0.5777
+ step 68/800 loss 0.1702 recon 0.0338 cont 0.5110
+ step 69/800 loss 0.1904 recon 0.0335 cont 0.5787
+ step 70/800 loss 0.1560 recon 0.0400 cont 0.4533
+ step 71/800 loss 0.1866 recon 0.0353 cont 0.5629
+ step 72/800 loss 0.1649 recon 0.0324 cont 0.4955
+ step 73/800 loss 0.1377 recon 0.0327 cont 0.4045
+ step 74/800 loss 0.1544 recon 0.0296 cont 0.4655
+ step 75/800 loss 0.1549 recon 0.0438 cont 0.4435
+ step 76/800 loss 0.1843 recon 0.0321 cont 0.5607
+ step 77/800 loss 0.1967 recon 0.0461 cont 0.5789
+ step 78/800 loss 0.1869 recon 0.0314 cont 0.5708
+ step 79/800 loss 0.1751 recon 0.0303 cont 0.5334
+ step 80/800 loss 0.1843 recon 0.0363 cont 0.5540
+ step 81/800 loss 0.1725 recon 0.0382 cont 0.5114
+ step 82/800 loss 0.1415 recon 0.0335 cont 0.4158
+ step 83/800 loss 0.1390 recon 0.0309 cont 0.4117
+ step 84/800 loss 0.1597 recon 0.0302 cont 0.4819
+ step 85/800 loss 0.1417 recon 0.0359 cont 0.4125
+ step 86/800 loss 0.1357 recon 0.0278 cont 0.4058
+ step 87/800 loss 0.1410 recon 0.0337 cont 0.4139
+ step 88/800 loss 0.1173 recon 0.0439 cont 0.3177
+ step 89/800 loss 0.1060 recon 0.0337 cont 0.2971
+ step 90/800 loss 0.1106 recon 0.0310 cont 0.3169
+ step 91/800 loss 0.0959 recon 0.0329 cont 0.2650
+ step 92/800 loss 0.1047 recon 0.0361 cont 0.2889
+ step 93/800 loss 0.0955 recon 0.0336 cont 0.2623
+ step 94/800 loss 0.1251 recon 0.0376 cont 0.3542
+ step 95/800 loss 0.1088 recon 0.0359 cont 0.3029
+ step 96/800 loss 0.1162 recon 0.0320 cont 0.3341
+ step 97/800 loss 0.1269 recon 0.0391 cont 0.3577
+ step 98/800 loss 0.1066 recon 0.0375 cont 0.2928
+ step 99/800 loss 0.1362 recon 0.0306 cont 0.4031
+ step 100/800 loss 0.1036 recon 0.0331 cont 0.2900
+ step 101/800 loss 0.1091 recon 0.0328 cont 0.3089
+ step 102/800 loss 0.1272 recon 0.0324 cont 0.3700
+ step 103/800 loss 0.1076 recon 0.0324 cont 0.3045
+ step 104/800 loss 0.0842 recon 0.0325 cont 0.2265
+ step 105/800 loss 0.1143 recon 0.0356 cont 0.3217
+ step 106/800 loss 0.1333 recon 0.0394 cont 0.3789
+ step 107/800 loss 0.0844 recon 0.0269 cont 0.2365
+ step 108/800 loss 0.1213 recon 0.0373 cont 0.3422
+ step 109/800 loss 0.1049 recon 0.0337 cont 0.2937
+ step 110/800 loss 0.0944 recon 0.0370 cont 0.2532
+ step 111/800 loss 0.0998 recon 0.0319 cont 0.2795
+ step 112/800 loss 0.1110 recon 0.0330 cont 0.3149
+ step 113/800 loss 0.1346 recon 0.0311 cont 0.3969
+ step 114/800 loss 0.0984 recon 0.0332 cont 0.2726
+ step 115/800 loss 0.1088 recon 0.0352 cont 0.3040
+ step 116/800 loss 0.0898 recon 0.0275 cont 0.2534
+ step 117/800 loss 0.1017 recon 0.0384 cont 0.2749
+ step 118/800 loss 0.1144 recon 0.0365 cont 0.3205
+ step 119/800 loss 0.0900 recon 0.0325 cont 0.2460
+ step 120/800 loss 0.1021 recon 0.0328 cont 0.2857
+ step 121/800 loss 0.1214 recon 0.0390 cont 0.3396
+ step 122/800 loss 0.0981 recon 0.0348 cont 0.2689
+ step 123/800 loss 0.1040 recon 0.0319 cont 0.2933
+ step 124/800 loss 0.0819 recon 0.0307 cont 0.2219
+ step 125/800 loss 0.1007 recon 0.0315 cont 0.2831
+ step 126/800 loss 0.1047 recon 0.0383 cont 0.2851
+ step 127/800 loss 0.0932 recon 0.0272 cont 0.2654
+ step 128/800 loss 0.0931 recon 0.0325 cont 0.2563
+ step 129/800 loss 0.0756 recon 0.0323 cont 0.1982
+ step 130/800 loss 0.1266 recon 0.0355 cont 0.3628
+ step 131/800 loss 0.1324 recon 0.0368 cont 0.3800
+ step 132/800 loss 0.0827 recon 0.0303 cont 0.2253
+ step 133/800 loss 0.1051 recon 0.0340 cont 0.2937
+ step 134/800 loss 0.0886 recon 0.0343 cont 0.2380
+ step 135/800 loss 0.0823 recon 0.0345 cont 0.2169
+ step 136/800 loss 0.0998 recon 0.0398 cont 0.2664
+ step 137/800 loss 0.0964 recon 0.0329 cont 0.2665
+ step 138/800 loss 0.0840 recon 0.0320 cont 0.2266
+ step 139/800 loss 0.1014 recon 0.0317 cont 0.2852
+ step 140/800 loss 0.0988 recon 0.0410 cont 0.2608
+ step 141/800 loss 0.0804 recon 0.0336 cont 0.2120
+ step 142/800 loss 0.0924 recon 0.0334 cont 0.2524
+ step 143/800 loss 0.1099 recon 0.0349 cont 0.3081
+ step 144/800 loss 0.0876 recon 0.0396 cont 0.2260
+ step 145/800 loss 0.0774 recon 0.0309 cont 0.2064
+ step 146/800 loss 0.0832 recon 0.0247 cont 0.2363
+ step 147/800 loss 0.0835 recon 0.0308 cont 0.2272
+ step 148/800 loss 0.0996 recon 0.0335 cont 0.2762
+ step 149/800 loss 0.1179 recon 0.0328 cont 0.3385
+ step 150/800 loss 0.1125 recon 0.0329 cont 0.3202
+ step 151/800 loss 0.0815 recon 0.0347 cont 0.2140
+ step 152/800 loss 0.0755 recon 0.0364 cont 0.1910
+ step 153/800 loss 0.0697 recon 0.0314 cont 0.1800
+ step 154/800 loss 0.0878 recon 0.0325 cont 0.2386
+ step 155/800 loss 0.0857 recon 0.0387 cont 0.2211
+ step 156/800 loss 0.0871 recon 0.0349 cont 0.2320
+ step 157/800 loss 0.0954 recon 0.0362 cont 0.2578
+ step 158/800 loss 0.0914 recon 0.0312 cont 0.2526
+ step 159/800 loss 0.0923 recon 0.0353 cont 0.2488
+ step 160/800 loss 0.1081 recon 0.0328 cont 0.3058
+ step 161/800 loss 0.0709 recon 0.0331 cont 0.1813
+ step 162/800 loss 0.0940 recon 0.0338 cont 0.2571
+ step 163/800 loss 0.0795 recon 0.0316 cont 0.2121
+ step 164/800 loss 0.0925 recon 0.0355 cont 0.2492
+ step 165/800 loss 0.0852 recon 0.0323 cont 0.2300
+ step 166/800 loss 0.1005 recon 0.0353 cont 0.2763
+ step 167/800 loss 0.0861 recon 0.0299 cont 0.2372
+ step 168/800 loss 0.0690 recon 0.0316 cont 0.1775
+ step 169/800 loss 0.0614 recon 0.0347 cont 0.1467
+ step 170/800 loss 0.0722 recon 0.0326 cont 0.1864
+ step 171/800 loss 0.0883 recon 0.0341 cont 0.2375
+ step 172/800 loss 0.0929 recon 0.0309 cont 0.2584
+ step 173/800 loss 0.1080 recon 0.0307 cont 0.3089
+ step 174/800 loss 0.0791 recon 0.0307 cont 0.2126
+ step 175/800 loss 0.0925 recon 0.0298 cont 0.2587
+ step 176/800 loss 0.0810 recon 0.0339 cont 0.2134
+ step 177/800 loss 0.0960 recon 0.0411 cont 0.2516
+ step 178/800 loss 0.0821 recon 0.0329 cont 0.2189
+ step 179/800 loss 0.0819 recon 0.0325 cont 0.2190
+ step 180/800 loss 0.0957 recon 0.0372 cont 0.2571
+ step 181/800 loss 0.1043 recon 0.0304 cont 0.2970
+ step 182/800 loss 0.0841 recon 0.0280 cont 0.2338
+ step 183/800 loss 0.0778 recon 0.0359 cont 0.1996
+ step 184/800 loss 0.0850 recon 0.0395 cont 0.2174
+ step 185/800 loss 0.0896 recon 0.0323 cont 0.2448
+ step 186/800 loss 0.1053 recon 0.0330 cont 0.2961
+ step 187/800 loss 0.0838 recon 0.0316 cont 0.2266
+ step 188/800 loss 0.0666 recon 0.0342 cont 0.1651
+ step 189/800 loss 0.0876 recon 0.0373 cont 0.2299
+ step 190/800 loss 0.0842 recon 0.0368 cont 0.2191
+ step 191/800 loss 0.0721 recon 0.0304 cont 0.1895
+ step 192/800 loss 0.0856 recon 0.0336 cont 0.2292
+ step 193/800 loss 0.0765 recon 0.0375 cont 0.1924
+ step 194/800 loss 0.0877 recon 0.0322 cont 0.2387
+ step 195/800 loss 0.1136 recon 0.0350 cont 0.3203
+ step 196/800 loss 0.0835 recon 0.0413 cont 0.2096
+ step 197/800 loss 0.0575 recon 0.0304 cont 0.1409
+ step 198/800 loss 0.0685 recon 0.0306 cont 0.1774
+ step 199/800 loss 0.0839 recon 0.0309 cont 0.2281
+ step 200/800 loss 0.0768 recon 0.0291 cont 0.2073
+ step 201/800 loss 0.0960 recon 0.0308 cont 0.2688
+ step 202/800 loss 0.0823 recon 0.0274 cont 0.2288
+ step 203/800 loss 0.0879 recon 0.0369 cont 0.2315
+ step 204/800 loss 0.0813 recon 0.0353 cont 0.2123
+ step 205/800 loss 0.0696 recon 0.0347 cont 0.1742
+ step 206/800 loss 0.0763 recon 0.0351 cont 0.1957
+ step 207/800 loss 0.0807 recon 0.0311 cont 0.2170
+ step 208/800 loss 0.0787 recon 0.0315 cont 0.2099
+ step 209/800 loss 0.0552 recon 0.0302 cont 0.1336
+ step 210/800 loss 0.0653 recon 0.0327 cont 0.1632
+ step 211/800 loss 0.0690 recon 0.0330 cont 0.1749
+ step 212/800 loss 0.0951 recon 0.0392 cont 0.2518
+ step 213/800 loss 0.0657 recon 0.0323 cont 0.1653
+ step 214/800 loss 0.1125 recon 0.0328 cont 0.3203
+ step 215/800 loss 0.0832 recon 0.0298 cont 0.2276
+ step 216/800 loss 0.0703 recon 0.0319 cont 0.1810
+ step 217/800 loss 0.0654 recon 0.0300 cont 0.1681
+ step 218/800 loss 0.0605 recon 0.0325 cont 0.1474
+ step 219/800 loss 0.0759 recon 0.0326 cont 0.1985
+ step 220/800 loss 0.0574 recon 0.0302 cont 0.1409
+ step 221/800 loss 0.0896 recon 0.0398 cont 0.2323
+ step 222/800 loss 0.0745 recon 0.0354 cont 0.1892
+ step 223/800 loss 0.0867 recon 0.0315 cont 0.2367
+ step 224/800 loss 0.0949 recon 0.0336 cont 0.2601
+ step 225/800 loss 0.0610 recon 0.0319 cont 0.1502
+ step 226/800 loss 0.0729 recon 0.0332 cont 0.1878
+ step 227/800 loss 0.0722 recon 0.0335 cont 0.1849
+ step 228/800 loss 0.0826 recon 0.0322 cont 0.2218
+ step 229/800 loss 0.0688 recon 0.0359 cont 0.1695
+ step 230/800 loss 0.0577 recon 0.0238 cont 0.1526
+ step 231/800 loss 0.0631 recon 0.0340 cont 0.1536
+ step 232/800 loss 0.0645 recon 0.0284 cont 0.1678
+ step 233/800 loss 0.0844 recon 0.0344 cont 0.2241
+ step 234/800 loss 0.0537 recon 0.0322 cont 0.1254
+ step 235/800 loss 0.0690 recon 0.0285 cont 0.1824
+ step 236/800 loss 0.0737 recon 0.0393 cont 0.1802
+ step 237/800 loss 0.0849 recon 0.0329 cont 0.2283
+ step 238/800 loss 0.0630 recon 0.0349 cont 0.1518
+ step 239/800 loss 0.0625 recon 0.0329 cont 0.1533
+ step 240/800 loss 0.0909 recon 0.0317 cont 0.2502
+ step 241/800 loss 0.0593 recon 0.0315 cont 0.1452
+ step 242/800 loss 0.0641 recon 0.0332 cont 0.1585
+ step 243/800 loss 0.0574 recon 0.0281 cont 0.1443
+ step 244/800 loss 0.0797 recon 0.0413 cont 0.1968
+ step 245/800 loss 0.0540 recon 0.0336 cont 0.1239
+ step 246/800 loss 0.0494 recon 0.0295 cont 0.1155
+ step 247/800 loss 0.0567 recon 0.0269 cont 0.1441
+ step 248/800 loss 0.0460 recon 0.0293 cont 0.1046
+ step 249/800 loss 0.0626 recon 0.0321 cont 0.1551
+ step 250/800 loss 0.0570 recon 0.0274 cont 0.1445
+ step 251/800 loss 0.0823 recon 0.0318 cont 0.2214
+ step 252/800 loss 0.0634 recon 0.0300 cont 0.1612
+ step 253/800 loss 0.0537 recon 0.0313 cont 0.1270
+ step 254/800 loss 0.0691 recon 0.0264 cont 0.1863
+ step 255/800 loss 0.0688 recon 0.0325 cont 0.1751
+ step 256/800 loss 0.0703 recon 0.0347 cont 0.1766
+ step 257/800 loss 0.0637 recon 0.0345 cont 0.1549
+ step 258/800 loss 0.0489 recon 0.0265 cont 0.1189
+ step 259/800 loss 0.0699 recon 0.0299 cont 0.1832
+ step 260/800 loss 0.0563 recon 0.0330 cont 0.1326
+ step 261/800 loss 0.1019 recon 0.0349 cont 0.2816
+ step 262/800 loss 0.0702 recon 0.0321 cont 0.1807
+ step 263/800 loss 0.0502 recon 0.0287 cont 0.1196
+ step 264/800 loss 0.0783 recon 0.0317 cont 0.2082
+ step 265/800 loss 0.0653 recon 0.0306 cont 0.1665
+ step 266/800 loss 0.0763 recon 0.0405 cont 0.1868
+ step 267/800 loss 0.0761 recon 0.0274 cont 0.2081
+ step 268/800 loss 0.0640 recon 0.0312 cont 0.1613
+ step 269/800 loss 0.0764 recon 0.0379 cont 0.1914
+ step 270/800 loss 0.0667 recon 0.0342 cont 0.1654
+ step 271/800 loss 0.0543 recon 0.0343 cont 0.1236
+ step 272/800 loss 0.0437 recon 0.0358 cont 0.0862
+ step 273/800 loss 0.0543 recon 0.0261 cont 0.1374
+ step 274/800 loss 0.0867 recon 0.0351 cont 0.2306
+ step 275/800 loss 0.0726 recon 0.0295 cont 0.1928
+ step 276/800 loss 0.0687 recon 0.0301 cont 0.1788
+ step 277/800 loss 0.0690 recon 0.0313 cont 0.1780
+ step 278/800 loss 0.0693 recon 0.0355 cont 0.1716
+ step 279/800 loss 0.0685 recon 0.0389 cont 0.1634
+ step 280/800 loss 0.0684 recon 0.0383 cont 0.1641
+ step 281/800 loss 0.0668 recon 0.0375 cont 0.1602
+ step 282/800 loss 0.0722 recon 0.0428 cont 0.1693
+ step 283/800 loss 0.0681 recon 0.0337 cont 0.1708
+ step 284/800 loss 0.0651 recon 0.0338 cont 0.1609
+ step 285/800 loss 0.0546 recon 0.0321 cont 0.1285
+ step 286/800 loss 0.0867 recon 0.0323 cont 0.2350
+ step 287/800 loss 0.0670 recon 0.0325 cont 0.1691
+ step 288/800 loss 0.0698 recon 0.0268 cont 0.1881
+ step 289/800 loss 0.0587 recon 0.0364 cont 0.1351
+ step 290/800 loss 0.0661 recon 0.0425 cont 0.1497
+ step 291/800 loss 0.0539 recon 0.0347 cont 0.1218
+ step 292/800 loss 0.0782 recon 0.0383 cont 0.1966
+ step 293/800 loss 0.0521 recon 0.0299 cont 0.1236
+ step 294/800 loss 0.0516 recon 0.0379 cont 0.1089
+ step 295/800 loss 0.0761 recon 0.0344 cont 0.1966
+ step 296/800 loss 0.0791 recon 0.0397 cont 0.1975
+ step 297/800 loss 0.0693 recon 0.0319 cont 0.1779
+ step 298/800 loss 0.0706 recon 0.0324 cont 0.1815
+ step 299/800 loss 0.0590 recon 0.0291 cont 0.1480
+ step 300/800 loss 0.0553 recon 0.0282 cont 0.1375
+ step 301/800 loss 0.0551 recon 0.0330 cont 0.1287
+ step 302/800 loss 0.0664 recon 0.0300 cont 0.1714
+ step 303/800 loss 0.0782 recon 0.0324 cont 0.2066
+ step 304/800 loss 0.0612 recon 0.0345 cont 0.1465
+ step 305/800 loss 0.0685 recon 0.0384 cont 0.1643
+ step 306/800 loss 0.0735 recon 0.0300 cont 0.1951
+ step 307/800 loss 0.0474 recon 0.0373 cont 0.0958
+ step 308/800 loss 0.0577 recon 0.0319 cont 0.1393
+ step 309/800 loss 0.0590 recon 0.0274 cont 0.1509
+ step 310/800 loss 0.0862 recon 0.0321 cont 0.2340
+ step 311/800 loss 0.0859 recon 0.0360 cont 0.2263
+ step 312/800 loss 0.0694 recon 0.0308 cont 0.1799
+ step 313/800 loss 0.0658 recon 0.0360 cont 0.1592
+ step 314/800 loss 0.0657 recon 0.0319 cont 0.1659
+ step 315/800 loss 0.0749 recon 0.0368 cont 0.1884
+ step 316/800 loss 0.0753 recon 0.0327 cont 0.1967
+ step 317/800 loss 0.0748 recon 0.0250 cont 0.2078
+ step 318/800 loss 0.0633 recon 0.0318 cont 0.1578
+ step 319/800 loss 0.0767 recon 0.0335 cont 0.2000
+ step 320/800 loss 0.0714 recon 0.0402 cont 0.1708
+ step 321/800 loss 0.0683 recon 0.0358 cont 0.1681
+ step 322/800 loss 0.0490 recon 0.0308 cont 0.1121
+ step 323/800 loss 0.0574 recon 0.0310 cont 0.1396
+ step 324/800 loss 0.0775 recon 0.0293 cont 0.2096
+ step 325/800 loss 0.0570 recon 0.0303 cont 0.1396
+ step 326/800 loss 0.0552 recon 0.0310 cont 0.1325
+ step 327/800 loss 0.0468 recon 0.0307 cont 0.1048
+ step 328/800 loss 0.0614 recon 0.0291 cont 0.1563
+ step 329/800 loss 0.0872 recon 0.0330 cont 0.2357
+ step 330/800 loss 0.0614 recon 0.0317 cont 0.1519
+ step 331/800 loss 0.0535 recon 0.0310 cont 0.1268
+ step 332/800 loss 0.0878 recon 0.0340 cont 0.2360
+ step 333/800 loss 0.0769 recon 0.0323 cont 0.2023
+ step 334/800 loss 0.0786 recon 0.0389 cont 0.1971
+ step 335/800 loss 0.0572 recon 0.0388 cont 0.1260
+ step 336/800 loss 0.0392 recon 0.0344 cont 0.0734
+ step 337/800 loss 0.0621 recon 0.0315 cont 0.1543
+ step 338/800 loss 0.0645 recon 0.0385 cont 0.1508
+ step 339/800 loss 0.0699 recon 0.0313 cont 0.1809
+ step 340/800 loss 0.0642 recon 0.0286 cont 0.1664
+ step 341/800 loss 0.0628 recon 0.0280 cont 0.1628
+ step 342/800 loss 0.0509 recon 0.0294 cont 0.1208
+ step 343/800 loss 0.0616 recon 0.0326 cont 0.1508
+ step 344/800 loss 0.0878 recon 0.0381 cont 0.2293
+ step 345/800 loss 0.0580 recon 0.0284 cont 0.1458
+ step 346/800 loss 0.0519 recon 0.0312 cont 0.1208
+ step 347/800 loss 0.0663 recon 0.0295 cont 0.1717
+ step 348/800 loss 0.0663 recon 0.0285 cont 0.1735
+ step 349/800 loss 0.0511 recon 0.0352 cont 0.1118
+ step 350/800 loss 0.0614 recon 0.0273 cont 0.1591
+ step 351/800 loss 0.0677 recon 0.0368 cont 0.1645
+ step 352/800 loss 0.0556 recon 0.0276 cont 0.1393
+ step 353/800 loss 0.0597 recon 0.0321 cont 0.1455
+ step 354/800 loss 0.0480 recon 0.0289 cont 0.1119
+ step 355/800 loss 0.0558 recon 0.0316 cont 0.1331
+ step 356/800 loss 0.0548 recon 0.0286 cont 0.1352
+ step 357/800 loss 0.0431 recon 0.0289 cont 0.0956
+ step 358/800 loss 0.0510 recon 0.0331 cont 0.1147
+ step 359/800 loss 0.0441 recon 0.0294 cont 0.0979
+ step 360/800 loss 0.0471 recon 0.0272 cont 0.1116
+ step 361/800 loss 0.0450 recon 0.0294 cont 0.1009
+ step 362/800 loss 0.0415 recon 0.0294 cont 0.0892
+ step 363/800 loss 0.0581 recon 0.0332 cont 0.1384
+ step 364/800 loss 0.0492 recon 0.0311 cont 0.1120
+ step 365/800 loss 0.0498 recon 0.0315 cont 0.1137
+ step 366/800 loss 0.0697 recon 0.0319 cont 0.1792
+ step 367/800 loss 0.0616 recon 0.0387 cont 0.1408
+ step 368/800 loss 0.0647 recon 0.0360 cont 0.1555
+ step 369/800 loss 0.0375 recon 0.0278 cont 0.0789
+ step 370/800 loss 0.0502 recon 0.0341 cont 0.1103
+ step 371/800 loss 0.0545 recon 0.0312 cont 0.1298
+ step 372/800 loss 0.0516 recon 0.0267 cont 0.1276
+ step 373/800 loss 0.0677 recon 0.0264 cont 0.1816
+ step 374/800 loss 0.0535 recon 0.0295 cont 0.1291
+ step 375/800 loss 0.0565 recon 0.0315 cont 0.1359
+ step 376/800 loss 0.0526 recon 0.0341 cont 0.1184
+ step 377/800 loss 0.0451 recon 0.0334 cont 0.0945
+ step 378/800 loss 0.0428 recon 0.0271 cont 0.0973
+ step 379/800 loss 0.0388 recon 0.0308 cont 0.0781
+ step 380/800 loss 0.0493 recon 0.0241 cont 0.1244
+ step 381/800 loss 0.0504 recon 0.0302 cont 0.1177
+ step 382/800 loss 0.0433 recon 0.0300 cont 0.0946
+ step 383/800 loss 0.0663 recon 0.0266 cont 0.1766
+ step 384/800 loss 0.0561 recon 0.0293 cont 0.1381
+ step 385/800 loss 0.0596 recon 0.0367 cont 0.1375
+ step 386/800 loss 0.0681 recon 0.0332 cont 0.1715
+ step 387/800 loss 0.0492 recon 0.0363 cont 0.1037
+ step 388/800 loss 0.0397 recon 0.0293 cont 0.0835
+ step 389/800 loss 0.0668 recon 0.0415 cont 0.1536
+ step 390/800 loss 0.0594 recon 0.0362 cont 0.1377
+ step 391/800 loss 0.0475 recon 0.0325 cont 0.1042
+ step 392/800 loss 0.0577 recon 0.0290 cont 0.1441
+ step 393/800 loss 0.0819 recon 0.0331 cont 0.2177
+ step 394/800 loss 0.0564 recon 0.0259 cont 0.1451
+ step 395/800 loss 0.0649 recon 0.0332 cont 0.1610
+ step 396/800 loss 0.0494 recon 0.0295 cont 0.1154
+ step 397/800 loss 0.0504 recon 0.0359 cont 0.1084
+ step 398/800 loss 0.0461 recon 0.0303 cont 0.1032
+ step 399/800 loss 0.0510 recon 0.0337 cont 0.1139
+ step 400/800 loss 0.0617 recon 0.0298 cont 0.1560
+ step 401/800 loss 0.0518 recon 0.0352 cont 0.1140
+ step 402/800 loss 0.0574 recon 0.0380 cont 0.1281
+ step 403/800 loss 0.0471 recon 0.0219 cont 0.1204
+ step 404/800 loss 0.0544 recon 0.0389 cont 0.1166
+ step 405/800 loss 0.0554 recon 0.0361 cont 0.1246
+ step 406/800 loss 0.0534 recon 0.0314 cont 0.1256
+ step 407/800 loss 0.0670 recon 0.0344 cont 0.1659
+ step 408/800 loss 0.0759 recon 0.0318 cont 0.1998
+ step 409/800 loss 0.0717 recon 0.0340 cont 0.1824
+ step 410/800 loss 0.0572 recon 0.0316 cont 0.1380
+ step 411/800 loss 0.0560 recon 0.0304 cont 0.1359
+ step 412/800 loss 0.0613 recon 0.0347 cont 0.1466
+ step 413/800 loss 0.0697 recon 0.0297 cont 0.1829
+ step 414/800 loss 0.0520 recon 0.0240 cont 0.1334
+ step 415/800 loss 0.0456 recon 0.0259 cont 0.1088
+ step 416/800 loss 0.0561 recon 0.0325 cont 0.1328
+ step 417/800 loss 0.0595 recon 0.0367 cont 0.1373
+ step 418/800 loss 0.0523 recon 0.0360 cont 0.1145
+ step 419/800 loss 0.0354 recon 0.0366 cont 0.0569
+ step 420/800 loss 0.0594 recon 0.0314 cont 0.1457
+ step 421/800 loss 0.0629 recon 0.0318 cont 0.1567
+ step 422/800 loss 0.0383 recon 0.0275 cont 0.0820
+ step 423/800 loss 0.0480 recon 0.0266 cont 0.1156
+ step 424/800 loss 0.0546 recon 0.0329 cont 0.1272
+ step 425/800 loss 0.0524 recon 0.0276 cont 0.1288
+ step 426/800 loss 0.0409 recon 0.0336 cont 0.0802
+ step 427/800 loss 0.0405 recon 0.0335 cont 0.0793
+ step 428/800 loss 0.0507 recon 0.0287 cont 0.1213
+ step 429/800 loss 0.0467 recon 0.0398 cont 0.0894
+ step 430/800 loss 0.0585 recon 0.0287 cont 0.1471
+ step 431/800 loss 0.0461 recon 0.0335 cont 0.0976
+ step 432/800 loss 0.0636 recon 0.0306 cont 0.1611
+ step 433/800 loss 0.0575 recon 0.0284 cont 0.1443
+ step 434/800 loss 0.0531 recon 0.0352 cont 0.1185
+ step 435/800 loss 0.0620 recon 0.0324 cont 0.1527
+ step 436/800 loss 0.0546 recon 0.0294 cont 0.1330
+ step 437/800 loss 0.0535 recon 0.0305 cont 0.1274
+ step 438/800 loss 0.0575 recon 0.0276 cont 0.1455
+ step 439/800 loss 0.0399 recon 0.0311 cont 0.0812
+ step 440/800 loss 0.0408 recon 0.0313 cont 0.0838
+ step 441/800 loss 0.0455 recon 0.0350 cont 0.0934
+ step 442/800 loss 0.0672 recon 0.0346 cont 0.1663
+ step 443/800 loss 0.0501 recon 0.0319 cont 0.1138
+ step 444/800 loss 0.0422 recon 0.0291 cont 0.0921
+ step 445/800 loss 0.0592 recon 0.0317 cont 0.1447
+ step 446/800 loss 0.0471 recon 0.0369 cont 0.0955
+ step 447/800 loss 0.0447 recon 0.0291 cont 0.1005
+ step 448/800 loss 0.0647 recon 0.0375 cont 0.1530
+ step 449/800 loss 0.0589 recon 0.0255 cont 0.1538
+ step 450/800 loss 0.0533 recon 0.0296 cont 0.1283
+ step 451/800 loss 0.0370 recon 0.0354 cont 0.0645
+ step 452/800 loss 0.0430 recon 0.0373 cont 0.0812
+ step 453/800 loss 0.0456 recon 0.0279 cont 0.1055
+ step 454/800 loss 0.0522 recon 0.0325 cont 0.1199
+ step 455/800 loss 0.0482 recon 0.0311 cont 0.1088
+ step 456/800 loss 0.0376 recon 0.0282 cont 0.0785
+ step 457/800 loss 0.0650 recon 0.0350 cont 0.1583
+ step 458/800 loss 0.0443 recon 0.0329 cont 0.0927
+ step 459/800 loss 0.0469 recon 0.0290 cont 0.1080
+ step 460/800 loss 0.0630 recon 0.0337 cont 0.1538
+ step 461/800 loss 0.0435 recon 0.0332 cont 0.0899
+ step 462/800 loss 0.0408 recon 0.0262 cont 0.0924
+ step 463/800 loss 0.0426 recon 0.0338 cont 0.0856
+ step 464/800 loss 0.0378 recon 0.0277 cont 0.0800
+ step 465/800 loss 0.0595 recon 0.0317 cont 0.1454
+ step 466/800 loss 0.0700 recon 0.0325 cont 0.1791
+ step 467/800 loss 0.0451 recon 0.0326 cont 0.0960
+ step 468/800 loss 0.0931 recon 0.0334 cont 0.2549
+ step 469/800 loss 0.0560 recon 0.0245 cont 0.1458
+ step 470/800 loss 0.0555 recon 0.0308 cont 0.1337
+ step 471/800 loss 0.0467 recon 0.0285 cont 0.1081
+ step 472/800 loss 0.0417 recon 0.0292 cont 0.0903
+ step 473/800 loss 0.0568 recon 0.0334 cont 0.1336
+ step 474/800 loss 0.0460 recon 0.0241 cont 0.1131
+ step 475/800 loss 0.0567 recon 0.0345 cont 0.1317
+ step 476/800 loss 0.0518 recon 0.0426 cont 0.1018
+ step 477/800 loss 0.0561 recon 0.0327 cont 0.1324
+ step 478/800 loss 0.0511 recon 0.0334 cont 0.1147
+ step 479/800 loss 0.0514 recon 0.0338 cont 0.1148
+ step 480/800 loss 0.0912 recon 0.0362 cont 0.2436
+ step 481/800 loss 0.0672 recon 0.0276 cont 0.1778
+ step 482/800 loss 0.0508 recon 0.0322 cont 0.1157
+ step 483/800 loss 0.0496 recon 0.0355 cont 0.1061
+ step 484/800 loss 0.0571 recon 0.0321 cont 0.1367
+ step 485/800 loss 0.0554 recon 0.0300 cont 0.1349
+ step 486/800 loss 0.0412 recon 0.0305 cont 0.0864
+ step 487/800 loss 0.0393 recon 0.0346 cont 0.0733
+ step 488/800 loss 0.0387 recon 0.0278 cont 0.0827
+ step 489/800 loss 0.0461 recon 0.0283 cont 0.1065
+ step 490/800 loss 0.0547 recon 0.0389 cont 0.1177
+ step 491/800 loss 0.0437 recon 0.0269 cont 0.1009
+ step 492/800 loss 0.0423 recon 0.0318 cont 0.0879
+ step 493/800 loss 0.0744 recon 0.0289 cont 0.1997
+ step 494/800 loss 0.0624 recon 0.0312 cont 0.1561
+ step 495/800 loss 0.0507 recon 0.0367 cont 0.1077
+ step 496/800 loss 0.0359 recon 0.0300 cont 0.0697
+ step 497/800 loss 0.0443 recon 0.0354 cont 0.0887
+ step 498/800 loss 0.0489 recon 0.0267 cont 0.1184
+ step 499/800 loss 0.0402 recon 0.0303 cont 0.0835
+ step 500/800 loss 0.0475 recon 0.0300 cont 0.1084
+ step 501/800 loss 0.0531 recon 0.0296 cont 0.1277
+ step 502/800 loss 0.0441 recon 0.0373 cont 0.0847
+ step 503/800 loss 0.0439 recon 0.0299 cont 0.0965
+ step 504/800 loss 0.0442 recon 0.0344 cont 0.0901
+ step 505/800 loss 0.0434 recon 0.0299 cont 0.0948
+ step 506/800 loss 0.0491 recon 0.0333 cont 0.1083
+ step 507/800 loss 0.0694 recon 0.0288 cont 0.1835
+ step 508/800 loss 0.0399 recon 0.0317 cont 0.0800
+ step 509/800 loss 0.0385 recon 0.0238 cont 0.0886
+ step 510/800 loss 0.0431 recon 0.0372 cont 0.0817
+ step 511/800 loss 0.0535 recon 0.0329 cont 0.1233
+ step 512/800 loss 0.0603 recon 0.0307 cont 0.1498
+ step 513/800 loss 0.0543 recon 0.0351 cont 0.1225
+ step 514/800 loss 0.0419 recon 0.0320 cont 0.0865
+ step 515/800 loss 0.0582 recon 0.0286 cont 0.1461
+ step 516/800 loss 0.0491 recon 0.0282 cont 0.1168
+ step 517/800 loss 0.0326 recon 0.0333 cont 0.0533
+ step 518/800 loss 0.0400 recon 0.0278 cont 0.0871
+ step 519/800 loss 0.0438 recon 0.0321 cont 0.0926
+ step 520/800 loss 0.0752 recon 0.0359 cont 0.1908
+ step 521/800 loss 0.0531 recon 0.0363 cont 0.1164
+ step 522/800 loss 0.0439 recon 0.0310 cont 0.0946
+ step 523/800 loss 0.0345 recon 0.0315 cont 0.0624
+ step 524/800 loss 0.0321 recon 0.0325 cont 0.0529
+ step 525/800 loss 0.0794 recon 0.0358 cont 0.2050
+ step 526/800 loss 0.0466 recon 0.0292 cont 0.1066
+ step 527/800 loss 0.0559 recon 0.0274 cont 0.1406
+ step 528/800 loss 0.0495 recon 0.0316 cont 0.1122
+ step 529/800 loss 0.0412 recon 0.0318 cont 0.0843
+ step 530/800 loss 0.0663 recon 0.0322 cont 0.1673
+ step 531/800 loss 0.0492 recon 0.0344 cont 0.1067
+ step 532/800 loss 0.0432 recon 0.0303 cont 0.0937
+ step 533/800 loss 0.0447 recon 0.0338 cont 0.0927
+ step 534/800 loss 0.0756 recon 0.0289 cont 0.2037
+ step 535/800 loss 0.0456 recon 0.0316 cont 0.0995
+ step 536/800 loss 0.0572 recon 0.0326 cont 0.1365
+ step 537/800 loss 0.0787 recon 0.0298 cont 0.2126
+ step 538/800 loss 0.0468 recon 0.0327 cont 0.1014
+ step 539/800 loss 0.0385 recon 0.0319 cont 0.0751
+ step 540/800 loss 0.0811 recon 0.0286 cont 0.2227
+ step 541/800 loss 0.0585 recon 0.0292 cont 0.1465
+ step 542/800 loss 0.0411 recon 0.0282 cont 0.0899
+ step 543/800 loss 0.0535 recon 0.0349 cont 0.1201
+ step 544/800 loss 0.0424 recon 0.0256 cont 0.0988
+ step 545/800 loss 0.0563 recon 0.0312 cont 0.1356
+ step 546/800 loss 0.0470 recon 0.0319 cont 0.1034
+ step 547/800 loss 0.0574 recon 0.0286 cont 0.1437
+ step 548/800 loss 0.0412 recon 0.0253 cont 0.0951
+ step 549/800 loss 0.0414 recon 0.0319 cont 0.0848
+ step 550/800 loss 0.0372 recon 0.0342 cont 0.0670
+ step 551/800 loss 0.0520 recon 0.0336 cont 0.1173
+ step 552/800 loss 0.0449 recon 0.0311 cont 0.0979
+ step 553/800 loss 0.0382 recon 0.0276 cont 0.0814
+ step 554/800 loss 0.0499 recon 0.0331 cont 0.1110
+ step 555/800 loss 0.0621 recon 0.0340 cont 0.1503
+ step 556/800 loss 0.0458 recon 0.0295 cont 0.1034
+ step 557/800 loss 0.0576 recon 0.0298 cont 0.1424
+ step 558/800 loss 0.0487 recon 0.0271 cont 0.1171
+ step 559/800 loss 0.0490 recon 0.0307 cont 0.1123
+ step 560/800 loss 0.0517 recon 0.0312 cont 0.1203
+ step 561/800 loss 0.0512 recon 0.0300 cont 0.1205
+ step 562/800 loss 0.0521 recon 0.0315 cont 0.1212
+ step 563/800 loss 0.0459 recon 0.0360 cont 0.0932
+ step 564/800 loss 0.0593 recon 0.0252 cont 0.1557
+ step 565/800 loss 0.0432 recon 0.0355 cont 0.0847
+ step 566/800 loss 0.0384 recon 0.0298 cont 0.0783
+ step 567/800 loss 0.0466 recon 0.0270 cont 0.1104
+ step 568/800 loss 0.0591 recon 0.0294 cont 0.1481
+ step 569/800 loss 0.0533 recon 0.0309 cont 0.1260
+ step 570/800 loss 0.0503 recon 0.0277 cont 0.1215
+ step 571/800 loss 0.0409 recon 0.0282 cont 0.0893
+ step 572/800 loss 0.0560 recon 0.0299 cont 0.1368
+ step 573/800 loss 0.0503 recon 0.0283 cont 0.1205
+ step 574/800 loss 0.0613 recon 0.0393 cont 0.1390
+ step 575/800 loss 0.0519 recon 0.0310 cont 0.1213
+ step 576/800 loss 0.0431 recon 0.0267 cont 0.0990
+ step 577/800 loss 0.0489 recon 0.0290 cont 0.1145
+ step 578/800 loss 0.0515 recon 0.0375 cont 0.1091
+ step 579/800 loss 0.0434 recon 0.0304 cont 0.0938
+ step 580/800 loss 0.0401 recon 0.0315 cont 0.0812
+ step 581/800 loss 0.0403 recon 0.0338 cont 0.0779
+ step 582/800 loss 0.0602 recon 0.0292 cont 0.1521
+ step 583/800 loss 0.0424 recon 0.0325 cont 0.0873
+ step 584/800 loss 0.0563 recon 0.0285 cont 0.1401
+ step 585/800 loss 0.0677 recon 0.0260 cont 0.1822
+ step 586/800 loss 0.0488 recon 0.0314 cont 0.1102
+ step 587/800 loss 0.0593 recon 0.0272 cont 0.1521
+ step 588/800 loss 0.0380 recon 0.0282 cont 0.0796
+ step 589/800 loss 0.0590 recon 0.0316 cont 0.1439
+ step 590/800 loss 0.0614 recon 0.0351 cont 0.1463
+ step 591/800 loss 0.0423 recon 0.0344 cont 0.0836
+ step 592/800 loss 0.0523 recon 0.0295 cont 0.1252
+ step 593/800 loss 0.0416 recon 0.0268 cont 0.0941
+ step 594/800 loss 0.0450 recon 0.0280 cont 0.1034
+ step 595/800 loss 0.0712 recon 0.0272 cont 0.1920
+ step 596/800 loss 0.0456 recon 0.0343 cont 0.0948
+ step 597/800 loss 0.0613 recon 0.0302 cont 0.1539
+ step 598/800 loss 0.0534 recon 0.0273 cont 0.1325
+ step 599/800 loss 0.0431 recon 0.0323 cont 0.0899
+ step 600/800 loss 0.0489 recon 0.0356 cont 0.1036
+ step 601/800 loss 0.0457 recon 0.0292 cont 0.1037
+ step 602/800 loss 0.0413 recon 0.0295 cont 0.0886
+ step 603/800 loss 0.0378 recon 0.0279 cont 0.0794
+ step 604/800 loss 0.0500 recon 0.0264 cont 0.1226
+ step 605/800 loss 0.0561 recon 0.0400 cont 0.1203
+ step 606/800 loss 0.0478 recon 0.0307 cont 0.1082
+ step 607/800 loss 0.0440 recon 0.0370 cont 0.0849
+ step 608/800 loss 0.0380 recon 0.0272 cont 0.0814
+ step 609/800 loss 0.0436 recon 0.0306 cont 0.0944
+ step 610/800 loss 0.0501 recon 0.0289 cont 0.1188
+ step 611/800 loss 0.0394 recon 0.0298 cont 0.0816
+ step 612/800 loss 0.0403 recon 0.0321 cont 0.0807
+ step 613/800 loss 0.0506 recon 0.0264 cont 0.1247
+ step 614/800 loss 0.0546 recon 0.0344 cont 0.1248
+ step 615/800 loss 0.0611 recon 0.0298 cont 0.1538
+ step 616/800 loss 0.0297 recon 0.0287 cont 0.0511
+ step 617/800 loss 0.0518 recon 0.0292 cont 0.1241
+ step 618/800 loss 0.0559 recon 0.0419 cont 0.1165
+ step 619/800 loss 0.0370 recon 0.0308 cont 0.0721
+ step 620/800 loss 0.0397 recon 0.0284 cont 0.0849
+ step 621/800 loss 0.0610 recon 0.0364 cont 0.1427
+ step 622/800 loss 0.0437 recon 0.0329 cont 0.0908
+ step 623/800 loss 0.0686 recon 0.0344 cont 0.1713
+ step 624/800 loss 0.0474 recon 0.0264 cont 0.1140
+ step 625/800 loss 0.0516 recon 0.0339 cont 0.1155
+ step 626/800 loss 0.0335 recon 0.0305 cont 0.0609
+ step 627/800 loss 0.0405 recon 0.0303 cont 0.0845
+ step 628/800 loss 0.0396 recon 0.0264 cont 0.0881
+ step 629/800 loss 0.0466 recon 0.0395 cont 0.0894
+ step 630/800 loss 0.0550 recon 0.0292 cont 0.1348
+ step 631/800 loss 0.0468 recon 0.0279 cont 0.1096
+ step 632/800 loss 0.0449 recon 0.0277 cont 0.1035
+ step 633/800 loss 0.0346 recon 0.0310 cont 0.0636
+ step 634/800 loss 0.0512 recon 0.0299 cont 0.1210
+ step 635/800 loss 0.0475 recon 0.0374 cont 0.0959
+ step 636/800 loss 0.0393 recon 0.0290 cont 0.0828
+ step 637/800 loss 0.0542 recon 0.0234 cont 0.1419
+ step 638/800 loss 0.0429 recon 0.0397 cont 0.0768
+ step 639/800 loss 0.0685 recon 0.0317 cont 0.1754
+ step 640/800 loss 0.0381 recon 0.0293 cont 0.0781
+ step 641/800 loss 0.0382 recon 0.0315 cont 0.0749
+ step 642/800 loss 0.0494 recon 0.0311 cont 0.1127
+ step 643/800 loss 0.0388 recon 0.0316 cont 0.0767
+ step 644/800 loss 0.0423 recon 0.0277 cont 0.0947
+ step 645/800 loss 0.0431 recon 0.0275 cont 0.0977
+ step 646/800 loss 0.0428 recon 0.0278 cont 0.0964
+ step 647/800 loss 0.0555 recon 0.0283 cont 0.1380
+ step 648/800 loss 0.0481 recon 0.0373 cont 0.0982
+ step 649/800 loss 0.0522 recon 0.0270 cont 0.1290
+ step 650/800 loss 0.0414 recon 0.0325 cont 0.0837
+ step 651/800 loss 0.0480 recon 0.0323 cont 0.1063
+ step 652/800 loss 0.0511 recon 0.0310 cont 0.1187
+ step 653/800 loss 0.0510 recon 0.0274 cont 0.1244
+ step 654/800 loss 0.0508 recon 0.0319 cont 0.1163
+ step 655/800 loss 0.0496 recon 0.0337 cont 0.1093
+ step 656/800 loss 0.0398 recon 0.0302 cont 0.0823
+ step 657/800 loss 0.0361 recon 0.0312 cont 0.0685
+ step 658/800 loss 0.0354 recon 0.0236 cont 0.0785
+ step 659/800 loss 0.0338 recon 0.0273 cont 0.0672
+ step 660/800 loss 0.0476 recon 0.0314 cont 0.1062
+ step 661/800 loss 0.0522 recon 0.0326 cont 0.1197
+ step 662/800 loss 0.0351 recon 0.0314 cont 0.0646
+ step 663/800 loss 0.0373 recon 0.0303 cont 0.0737
+ step 664/800 loss 0.0475 recon 0.0287 cont 0.1104
+ step 665/800 loss 0.0528 recon 0.0268 cont 0.1313
+ step 666/800 loss 0.0378 recon 0.0332 cont 0.0707
+ step 667/800 loss 0.0536 recon 0.0336 cont 0.1227
+ step 668/800 loss 0.0519 recon 0.0315 cont 0.1206
+ step 669/800 loss 0.0603 recon 0.0290 cont 0.1525
+ step 670/800 loss 0.0434 recon 0.0287 cont 0.0970
+ step 671/800 loss 0.0577 recon 0.0325 cont 0.1380
+ step 672/800 loss 0.0414 recon 0.0269 cont 0.0932
+ step 673/800 loss 0.0475 recon 0.0338 cont 0.1019
+ step 674/800 loss 0.0495 recon 0.0346 cont 0.1072
+ step 675/800 loss 0.0400 recon 0.0307 cont 0.0823
+ step 676/800 loss 0.0400 recon 0.0319 cont 0.0802
+ step 677/800 loss 0.0396 recon 0.0242 cont 0.0916
+ step 678/800 loss 0.0344 recon 0.0275 cont 0.0687
+ step 679/800 loss 0.0489 recon 0.0300 cont 0.1130
+ step 680/800 loss 0.0466 recon 0.0337 cont 0.0993
+ step 681/800 loss 0.0550 recon 0.0257 cont 0.1406
+ step 682/800 loss 0.0423 recon 0.0314 cont 0.0888
+ step 683/800 loss 0.0423 recon 0.0275 cont 0.0953
+ step 684/800 loss 0.0508 recon 0.0262 cont 0.1258
+ step 685/800 loss 0.0507 recon 0.0247 cont 0.1278
+ step 686/800 loss 0.0385 recon 0.0298 cont 0.0786
+ step 687/800 loss 0.0492 recon 0.0320 cont 0.1107
+ step 688/800 loss 0.0403 recon 0.0299 cont 0.0844
+ step 689/800 loss 0.0531 recon 0.0308 cont 0.1256
+ step 690/800 loss 0.0335 recon 0.0330 cont 0.0566
+ step 691/800 loss 0.0432 recon 0.0287 cont 0.0964
+ step 692/800 loss 0.0650 recon 0.0328 cont 0.1622
+ step 693/800 loss 0.0646 recon 0.0283 cont 0.1682
+ step 694/800 loss 0.0438 recon 0.0246 cont 0.1052
+ step 695/800 loss 0.0362 recon 0.0295 cont 0.0714
+ step 696/800 loss 0.0359 recon 0.0277 cont 0.0734
+ step 697/800 loss 0.0611 recon 0.0314 cont 0.1511
+ step 698/800 loss 0.0504 recon 0.0255 cont 0.1256
+ step 699/800 loss 0.0584 recon 0.0279 cont 0.1482
+ step 700/800 loss 0.0401 recon 0.0314 cont 0.0814
+ step 701/800 loss 0.0544 recon 0.0289 cont 0.1331
+ step 702/800 loss 0.0305 recon 0.0307 cont 0.0506
+ step 703/800 loss 0.0417 recon 0.0310 cont 0.0874
+ step 704/800 loss 0.0428 recon 0.0264 cont 0.0986
+ step 705/800 loss 0.0431 recon 0.0283 cont 0.0965
+ step 706/800 loss 0.0479 recon 0.0313 cont 0.1075
+ step 707/800 loss 0.0338 recon 0.0301 cont 0.0627
+ step 708/800 loss 0.0531 recon 0.0301 cont 0.1267
+ step 709/800 loss 0.0478 recon 0.0317 cont 0.1064
+ step 710/800 loss 0.0458 recon 0.0302 cont 0.1024
+ step 711/800 loss 0.0523 recon 0.0329 cont 0.1195
+ step 712/800 loss 0.0524 recon 0.0262 cont 0.1310
+ step 713/800 loss 0.0395 recon 0.0306 cont 0.0808
+ step 714/800 loss 0.0422 recon 0.0314 cont 0.0885
+ step 715/800 loss 0.0481 recon 0.0296 cont 0.1111
+ step 716/800 loss 0.0492 recon 0.0322 cont 0.1102
+ step 717/800 loss 0.0492 recon 0.0309 cont 0.1125
+ step 718/800 loss 0.0438 recon 0.0291 cont 0.0975
+ step 719/800 loss 0.0603 recon 0.0281 cont 0.1542
+ step 720/800 loss 0.0411 recon 0.0310 cont 0.0854
+ step 721/800 loss 0.0395 recon 0.0339 cont 0.0752
+ step 722/800 loss 0.0315 recon 0.0276 cont 0.0592
+ step 723/800 loss 0.0368 recon 0.0350 cont 0.0642
+ step 724/800 loss 0.0490 recon 0.0304 cont 0.1127
+ step 725/800 loss 0.0424 recon 0.0254 cont 0.0992
+ step 726/800 loss 0.0339 recon 0.0311 cont 0.0613
+ step 727/800 loss 0.0312 recon 0.0316 cont 0.0512
+ step 728/800 loss 0.0518 recon 0.0317 cont 0.1198
+ step 729/800 loss 0.0499 recon 0.0290 cont 0.1182
+ step 730/800 loss 0.0430 recon 0.0289 cont 0.0952
+ step 731/800 loss 0.0538 recon 0.0345 cont 0.1216
+ step 732/800 loss 0.0474 recon 0.0303 cont 0.1076
+ step 733/800 loss 0.0402 recon 0.0364 cont 0.0734
+ step 734/800 loss 0.0569 recon 0.0340 cont 0.1328
+ step 735/800 loss 0.0566 recon 0.0313 cont 0.1365
+ step 736/800 loss 0.0370 recon 0.0292 cont 0.0746
+ step 737/800 loss 0.0376 recon 0.0283 cont 0.0781
+ step 738/800 loss 0.0353 recon 0.0320 cont 0.0645
+ step 739/800 loss 0.0473 recon 0.0306 cont 0.1066
+ step 740/800 loss 0.0489 recon 0.0313 cont 0.1110
+ step 741/800 loss 0.0396 recon 0.0347 cont 0.0742
+ step 742/800 loss 0.0344 recon 0.0319 cont 0.0615
+ step 743/800 loss 0.0306 recon 0.0267 cont 0.0575
+ step 744/800 loss 0.0645 recon 0.0306 cont 0.1640
+ step 745/800 loss 0.0356 recon 0.0292 cont 0.0698
+ step 746/800 loss 0.0458 recon 0.0318 cont 0.0996
+ step 747/800 loss 0.0433 recon 0.0262 cont 0.1006
+ step 748/800 loss 0.0459 recon 0.0321 cont 0.0995
+ step 749/800 loss 0.0473 recon 0.0289 cont 0.1095
+ step 750/800 loss 0.0601 recon 0.0269 cont 0.1555
+ step 751/800 loss 0.0464 recon 0.0380 cont 0.0915
+ step 752/800 loss 0.0562 recon 0.0287 cont 0.1395
+ step 753/800 loss 0.0546 recon 0.0412 cont 0.1134
+ step 754/800 loss 0.0331 recon 0.0300 cont 0.0603
+ step 755/800 loss 0.0453 recon 0.0276 cont 0.1048
+ step 756/800 loss 0.0596 recon 0.0266 cont 0.1545
+ step 757/800 loss 0.0404 recon 0.0360 cont 0.0747
+ step 758/800 loss 0.0385 recon 0.0320 cont 0.0751
+ step 759/800 loss 0.0435 recon 0.0307 cont 0.0939
+ step 760/800 loss 0.0461 recon 0.0347 cont 0.0959
+ step 761/800 loss 0.0478 recon 0.0299 cont 0.1095
+ step 762/800 loss 0.0379 recon 0.0268 cont 0.0819
+ step 763/800 loss 0.0469 recon 0.0324 cont 0.1023
+ step 764/800 loss 0.0412 recon 0.0285 cont 0.0897
+ step 765/800 loss 0.0425 recon 0.0327 cont 0.0872
+ step 766/800 loss 0.0424 recon 0.0301 cont 0.0910
+ step 767/800 loss 0.0441 recon 0.0277 cont 0.1007
+ step 768/800 loss 0.0382 recon 0.0345 cont 0.0698
+ step 769/800 loss 0.0431 recon 0.0310 cont 0.0921
+ step 770/800 loss 0.0385 recon 0.0293 cont 0.0795
+ step 771/800 loss 0.0448 recon 0.0297 cont 0.0999
+ step 772/800 loss 0.0366 recon 0.0318 cont 0.0690
+ step 773/800 loss 0.0483 recon 0.0310 cont 0.1093
+ step 774/800 loss 0.0338 recon 0.0337 cont 0.0564
+ step 775/800 loss 0.0302 recon 0.0246 cont 0.0597
+ step 776/800 loss 0.0359 recon 0.0275 cont 0.0739
+ step 777/800 loss 0.0379 recon 0.0298 cont 0.0768
+ step 778/800 loss 0.0375 recon 0.0343 cont 0.0678
+ step 779/800 loss 0.0370 recon 0.0309 cont 0.0718
+ step 780/800 loss 0.0500 recon 0.0383 cont 0.1028
+ step 781/800 loss 0.0468 recon 0.0327 cont 0.1015
+ step 782/800 loss 0.0365 recon 0.0271 cont 0.0766
+ step 783/800 loss 0.0432 recon 0.0293 cont 0.0953
+ step 784/800 loss 0.0417 recon 0.0265 cont 0.0948
+ step 785/800 loss 0.0438 recon 0.0300 cont 0.0960
+ step 786/800 loss 0.0405 recon 0.0326 cont 0.0807
+ step 787/800 loss 0.0444 recon 0.0329 cont 0.0931
+ step 788/800 loss 0.0300 recon 0.0263 cont 0.0562
+ step 789/800 loss 0.0351 recon 0.0286 cont 0.0694
+ step 790/800 loss 0.0494 recon 0.0307 cont 0.1137
+ step 791/800 loss 0.0327 recon 0.0230 cont 0.0708
+ step 792/800 loss 0.0552 recon 0.0288 cont 0.1359
+ step 793/800 loss 0.0445 recon 0.0285 cont 0.1009
+ step 794/800 loss 0.0496 recon 0.0272 cont 0.1200
+ step 795/800 loss 0.0388 recon 0.0284 cont 0.0820
+ step 796/800 loss 0.0471 recon 0.0330 cont 0.1020
+ step 797/800 loss 0.0308 recon 0.0290 cont 0.0546
+ step 798/800 loss 0.0362 recon 0.0296 cont 0.0714
+ step 799/800 loss 0.0314 recon 0.0266 cont 0.0601
+TRAINED {
+ "n": 256,
+ "embed_std_per_dim_mean": 0.39621415734291077,
+ "pairwise_cos_mean": 0.6436524987220764,
+ "pairwise_cos_std": 0.19428536295890808,
+ "within_cos_mean": 0.7197628617286682,
+ "between_cos_mean": 0.6350775957107544,
+ "discrimination_gap": 0.08468526601791382
+}
+TRAINED quant {
+ "direct_grid_quant": {
+  "grid_int8_cos_mean": 0.9999983310699463,
+  "grid_int8_cos_min": 0.9999923706054688,
+  "fp32_norm_mean": 7.853838920593262,
+  "int8_norm_mean": 7.8535661697387695
+ },
+ "int8_export_validate": {
+  "bounded_activations": [
+   -1.0,
+   1.0
+  ],
+  "per_channel": true,
+  "grid_int8_cos": 0.999999,
+  "grid_int8_pass": true,
+  "scales": {
+   "per_channel": true,
+   "tensors": {
+    "spatial.block1.depthwise.weight": {
+     "shape": [
+      1,
+      1,
+      5,
+      5
+     ],
+     "channels": 1,
+     "scale_max": 0.00140515,
+     "scale_min": 0.00140515
+    },
+    "spatial.block1.pointwise.weight": {
+     "shape": [
+      32,
+      1,
+      1,
+      1
+     ],
+     "channels": 32,
+     "scale_max": 0.0,
+     "scale_min": 0.0
+    },
+    "spatial.block2.depthwise.weight": {
+     "shape": [
+      32,
+      1,
+      3,
+      3
+     ],
+     "channels": 32,
+     "scale_max": 0.00261576,
+     "scale_min": 0.00114813
+    },
+    "spatial.block2.pointwise.weight": {
+     "shape": [
+      64,
+      32,
+      1,
+      1
+     ],
+     "channels": 64,
+     "scale_max": 0.00161216,
+     "scale_min": 0.00107025
+    },
+    "spatial.block3.depthwise.weight": {
+     "shape": [
+      64,
+      1,
+      3,
+      3
+     ],
+     "channels": 64,
+     "scale_max": 0.00258581,
+     "scale_min": 0.00116279
+    },
+    "spatial.block3.pointwise.weight": {
+     "shape": [
+      64,
+      64,
+      1,
+      1
+     ],
+     "channels": 64,
+     "scale_max": 0.00126233,
+     "scale_min": 0.00094238
+    },
+    "temporal.weight_ih_l0": {
+     "shape": [
+      384,
+      64
+     ],
+     "channels": 384,
+     "scale_max": 0.00083475,
+     "scale_min": 0.00061194
+    },
+    "temporal.weight_hh_l0": {
+     "shape": [
+      384,
+      128
+     ],
+     "channels": 384,
+     "scale_max": 0.00112968,
+     "scale_min": 0.00065955
+    },
+    "projection.0.weight": {
+     "shape": [
+      128,
+      128
+     ],
+     "channels": 128,
+     "scale_max": 0.00102483,
+     "scale_min": 0.00067465
+    }
+   }
+  },
+  "weight_int8_cos": 0.99985,
+  "weight_int8_pass": true,
+  "passes": true
+ },
+ "quant_report": {
+  "backend": "torch",
+  "fp32_vs_int8_cosine": 0.999999,
+  "fp32_vs_fp16_cosine": 0.999999,
+  "int8_degradation": 1e-06,
+  "fp16_degradation": 1e-06,
+  "fp32_vs_4bit_cosine": 0.999725,
+  "target_cosine": 0.99,
+  "passes_target": true
+ }
+}
+best loss 0.0297 final 0.0314
+ckpt outputs/p0_real_train_v2/encoder_ckpt.pt sha 656c88d958293260fb2dcd23d1512862668732027a5607f253ee887499e9d7b2

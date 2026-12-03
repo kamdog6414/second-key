@@ -1,0 +1,2 @@
+agent/turns/T0041-20261202-043207/decision.json:11: "loop_guard": "Warriors kept focus; stop issuing orders this turn"
+agent/turns/T0041-20261202-043207/decision.json:34: "turn": 41,

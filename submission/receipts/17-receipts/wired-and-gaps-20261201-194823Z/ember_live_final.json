@@ -1,0 +1,229 @@
+{
+  "live": {
+    "accuracy": 1.0,
+    "correct": 10,
+    "total": 10,
+    "scored": [
+      {
+        "id": "q1",
+        "q": "Which scene does frame 0 belong to?",
+        "answer": "turn-1-cathedral-v1-rainbow",
+        "correct": true
+      },
+      {
+        "id": "q2",
+        "q": "What is the second key text on hold frames?",
+        "answer": "second key",
+        "correct": true
+      },
+      {
+        "id": "q3",
+        "q": "Is frame 0 a hold or a morph?",
+        "answer": "hold",
+        "correct": true
+      },
+      {
+        "id": "q4",
+        "q": "Is frame 6 a hold or a morph?",
+        "answer": "morph",
+        "correct": true
+      },
+      {
+        "id": "q5",
+        "q": "Which scene does frame 14 belong to?",
+        "answer": "turn-2-cathedral-refined",
+        "correct": true
+      },
+      {
+        "id": "q6",
+        "q": "What is the final frame label?",
+        "answer": "summary-title",
+        "correct": true
+      },
+      {
+        "id": "q7",
+        "q": "How many frames are holds (of 70)?",
+        "answer": "30",
+        "correct": true
+      },
+      {
+        "id": "q8",
+        "q": "How many frames are morphs (of 70)?",
+        "answer": "32",
+        "correct": true
+      },
+      {
+        "id": "q9",
+        "q": "Is the summary title a hold or morph?",
+        "answer": "summary",
+        "correct": true
+      },
+      {
+        "id": "q10",
+        "q": "What is the ASCII byte ceiling (max byte value)?",
+        "answer": "126",
+        "correct": true
+      }
+    ],
+    "raw_text": "{\"q1\":\"turn-1-cathedral-v1-rainbow\",\"q2\":\"second key\",\"q3\":\"hold\",\"q4\":\"morph\",\"q5\":\"turn-2-cathedral-refined\",\"q6\":\"summary-title\",\"q7\":\"30\",\"q8\":\"32\",\"q9\":\"summary\",\"q10\":\"126\"}",
+    "cost_usd": 0.000648,
+    "latency_ms": 2008.9,
+    "usage": {
+      "prompt_tokens": 2378,
+      "completion_tokens": 820
+    },
+    "prompt_preview": "You are a closed-world VQA over an ASCII video of 70 frames at 120x48.\nScenes: turn-1-cathedral-v1-rainbow (holds 0-5, morph 6-13), turn-2-cathedral-refined (holds 14-19, morph 20-27), turn-3-cathedral-angular (holds 28-33, morph 34-41), turn-4-vault-and-forge-tool (holds 42-47, morph 48-55), forge-tool-ascii_forge.py (holds 56-61, morph 62-69) and final summary-title at 69. Total holds=30 morphs=32 summary=1. Final frame label is summary-title.\nASCII byte ceiling is 126 (tilde ~) max. Second key text is literally 'second key' stamped on hold frames.\nSample ASCII: FRAME 0 (turn-1-cathedral-v1-rainbow): \\+##/#/+.#//\\##//#\\+\\\\#/#\\.#:,*,,.:. ,:~:~ .,~:::, :.. ,. ,: .. .. :, :: ~.*,....:.. ~ ,,,,,####+/.+/\\#\\###/#\\###\\\\#//#/ #//#+=#-##.+..##-+//#=###/###:, :~ :::,: .. ,* :, .. ,*:,  .. :, .,.. ,,..,, ,: :, .:.:. ,,##/+/#.=#/##+.+=#=../=-./.##\\ //.+/+=-+..#.+#-/==.#.-+/#+## :.,:. :: .~ ,~ ,:.,~,,~ ,~ .  *.~.,*.: .. ., ,,~,*:,*.,  ,* .####\\#=#=+=#..#/=#=+##.#-.\\## \\#/####+.=#=/##+#/.-=/+##/###~:,,~,.*,: .. .,,.~ ~*  : ~:,,. ,.,,, ,,     : ::: : ::~:, ,. ##\\/#\\=-.+##.++-/=.###-###/#. #/#..+#.#////..++=+.#=-\\/\\###.: ,. ,.,::~.. ,. ::*.,.:.,:,,,,*,.::. :* ,,~:. :,.:, .. *. ,,##/\\#.#.+-.#+-...."
+  },
+  "local": {
+    "accuracy": 1.0,
+    "correct": 10,
+    "total": 10,
+    "scored": [
+      {
+        "id": "q1",
+        "q": "Which scene does frame 0 belong to?",
+        "answer": "turn-1-cathedral-v1-rainbow",
+        "correct": true
+      },
+      {
+        "id": "q2",
+        "q": "What is the second key text on hold frames?",
+        "answer": "second key",
+        "correct": true
+      },
+      {
+        "id": "q3",
+        "q": "Is frame 0 a hold or a morph?",
+        "answer": "hold",
+        "correct": true
+      },
+      {
+        "id": "q4",
+        "q": "Is frame 6 a hold or a morph?",
+        "answer": "morph",
+        "correct": true
+      },
+      {
+        "id": "q5",
+        "q": "Which scene does frame 14 belong to?",
+        "answer": "turn-2-cathedral-refined",
+        "correct": true
+      },
+      {
+        "id": "q6",
+        "q": "What is the final frame label?",
+        "answer": "summary-title",
+        "correct": true
+      },
+      {
+        "id": "q7",
+        "q": "How many frames are holds (of 70)?",
+        "answer": "30",
+        "correct": true
+      },
+      {
+        "id": "q8",
+        "q": "How many frames are morphs (of 70)?",
+        "answer": "32",
+        "correct": true
+      },
+      {
+        "id": "q9",
+        "q": "Is the summary title a hold or morph?",
+        "answer": "summary",
+        "correct": true
+      },
+      {
+        "id": "q10",
+        "q": "What is the ASCII byte ceiling (max byte value)?",
+        "answer": "126",
+        "correct": true
+      }
+    ],
+    "retrieval_cross_check": true,
+    "cost_model": {
+      "frames": 70,
+      "H": 48,
+      "W": 120,
+      "tokens_per_frame": 1440.0,
+      "input_tokens": 100850,
+      "input_cost_usd": 0.010085,
+      "output_cost_usd": 0.001,
+      "total_cost_usd": 0.011085,
+      "frontier_total_cost_usd": 0.332125,
+      "frontier_input_cost_usd": 0.252125,
+      "pixel_bytes_equiv": 14515200,
+      "pixel_mB": 14.515,
+      "ember_vs_frontier_saving": 29.96
+    },
+    "live_ember_api": "NOT exercised (local only); use ember-eval --live to wire Meta Model API"
+  },
+  "pareto": {
+    "ember_accuracy": 1.0,
+    "local_accuracy": 1.0,
+    "ember_cost_usd": 0.000648,
+    "local_cost_usd": 0.0,
+    "frontier_cost_usd": 0.332125,
+    "ember_latency_ms": 2008.9,
+    "saving_vs_frontier_x": 512.54,
+    "note": "Ember $0.10/M input vs frontier $2.50/M; ASCII context is ~105K tokens vs pixel 69K*70*3 bytes"
+  },
+  "cost_model": {
+    "frames": 70,
+    "H": 48,
+    "W": 120,
+    "tokens_per_frame": 1440.0,
+    "input_tokens": 100850,
+    "input_cost_usd": 0.010085,
+    "output_cost_usd": 0.001,
+    "total_cost_usd": 0.011085,
+    "frontier_total_cost_usd": 0.332125,
+    "frontier_input_cost_usd": 0.252125,
+    "pixel_bytes_equiv": 14515200,
+    "pixel_mB": 14.515,
+    "ember_vs_frontier_saving": 29.96,
+    "live_measured_cost": 0.000648,
+    "live_latency_ms": 2008.9,
+    "live_cost_per_question": 6.5e-05
+  },
+  "verify": {
+    "status": 200,
+    "models": [
+      "muse-ember-1.0",
+      "muse-wonder-1.0",
+      "sam-3.1",
+      "muse-spark-1.3-contributor",
+      "muse-voice-transcribe-1.0",
+      "muse-spark-1.3",
+      "muse-image-1.0",
+      "muse-spark-1.2-contributor",
+      "muse-spark-1.2",
+      "muse-spark-1.1"
+    ],
+    "has_ember": true,
+    "key_prefix": "key fingerprint redacted..."
+  },
+  "client_summary": {
+    "calls": 1,
+    "prompt_tokens": 2378,
+    "completion_tokens": 820,
+    "total_cost_usd": 0.000648,
+    "details": [
+      {
+        "model": "muse-ember-1.0",
+        "prompt_tokens": 2378,
+        "completion_tokens": 820,
+        "cost": 0.0006478,
+        "latency_ms": 2008.9,
+        "id": "chatcmpl-01a23326-526d-75a7-b127-5f463b5887ee"
+      }
+    ],
+    "key_file": "/Users/yourfirstmemory/.musekey",
+    "model": "muse-ember-1.0"
+  },
+  "retrieval_cross_check": true,
+  "live_exercised": true,
+  "key_file": "/Users/yourfirstmemory/.musekey",
+  "model": "muse-ember-1.0",
+  "mode": "live"
+}

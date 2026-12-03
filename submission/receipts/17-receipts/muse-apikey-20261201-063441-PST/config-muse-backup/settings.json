@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "model_reasoning_efforts": {
+    "muse-wonder-1.0": "xhigh"
+  },
+  "contributor_mode_enabled": true,
+  "contributor_mode_disclosure_acknowledged": true,
+  "permissions": {"schema_version":1,"default_profile":":unrestricted"}
+}

@@ -1,0 +1,1 @@
+2026-12-02 public-repo scrub: replaced a tailnet (100.x) host in config-muse-backup/approval-policy.json with REDACTED-TAILNET-HOST. SHA256SUMS for that file will not match the original receipt. config-muse-backup/auth.json was already absent from the clean tarball (still listed in SHA256SUMS).

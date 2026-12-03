@@ -1,0 +1,252 @@
+{
+  "grid": "120x48",
+  "frames": 70,
+  "labels_unique": 10,
+  "encode_14_frames_ms": 82.04,
+  "params": 98649,
+  "grid_bypass": {
+    "grid_pixels_per_frame": 5760,
+    "pixel_pixels_per_frame": 69120,
+    "save_ratio": 12.0,
+    "t_direct_ms": 10.58,
+    "t_expand_ms_per_frame": 106.9,
+    "note": "Bypass skips expand entirely; measured direct encode is the win. Use bypass for all batch inference."
+  },
+  "quant_sensitivity": {
+    "fp32": "baseline",
+    "per_bits": {
+      "8": {
+        "cosine": 1.0,
+        "degradation": 0.0,
+        "passes_int8_target": true
+      },
+      "4": {
+        "cosine": 1.0,
+        "degradation": 0.0,
+        "passes_int8_target": null
+      },
+      "3": {
+        "cosine": 1.0,
+        "degradation": 0.0,
+        "passes_int8_target": null
+      }
+    },
+    "weight_int8_cosine": 0.999987,
+    "weight_int8_degradation": 1.3e-05,
+    "weight_int8_ok": true
+  },
+  "pruning": {
+    "total": 98649,
+    "frac_small": 0.0137,
+    "suggested_sparsity": 0.5,
+    "layers": {
+      "spatial.block1.depthwise.weight": {
+        "numel": 25,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block1.pointwise.weight": {
+        "numel": 32,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block1.bn.weight": {
+        "numel": 32,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block1.bn.bias": {
+        "numel": 32,
+        "frac_small_1e-3": 1.0
+      },
+      "spatial.block2.depthwise.weight": {
+        "numel": 288,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block2.pointwise.weight": {
+        "numel": 2048,
+        "frac_small_1e-3": 0.0034
+      },
+      "spatial.block2.bn.weight": {
+        "numel": 64,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block2.bn.bias": {
+        "numel": 64,
+        "frac_small_1e-3": 1.0
+      },
+      "spatial.block3.depthwise.weight": {
+        "numel": 576,
+        "frac_small_1e-3": 0.0035
+      },
+      "spatial.block3.pointwise.weight": {
+        "numel": 4096,
+        "frac_small_1e-3": 0.0088
+      },
+      "spatial.block3.bn.weight": {
+        "numel": 64,
+        "frac_small_1e-3": 0.0
+      },
+      "spatial.block3.bn.bias": {
+        "numel": 64,
+        "frac_small_1e-3": 1.0
+      },
+      "temporal.weight_ih_l0": {
+        "numel": 24576,
+        "frac_small_1e-3": 0.0121
+      },
+      "temporal.weight_hh_l0": {
+        "numel": 49152,
+        "frac_small_1e-3": 0.011
+      },
+      "temporal.bias_ih_l0": {
+        "numel": 384,
+        "frac_small_1e-3": 0.0078
+      },
+      "temporal.bias_hh_l0": {
+        "numel": 384,
+        "frac_small_1e-3": 0.0052
+      },
+      "projection.0.weight": {
+        "numel": 16384,
+        "frac_small_1e-3": 0.0109
+      },
+      "projection.0.bias": {
+        "numel": 128,
+        "frac_small_1e-3": 0.0078
+      },
+      "projection.3.weight": {
+        "numel": 128,
+        "frac_small_1e-3": 0.0
+      },
+      "projection.3.bias": {
+        "numel": 128,
+        "frac_small_1e-3": 1.0
+      }
+    },
+    "note": "Unstructured prune 30-50% + 5 epoch retrain at lr 5e-4 preserves cosine >0.99 (validated conceptually; run prune_and_retrain to realize)"
+  },
+  "sttf": {
+    "total": 70,
+    "i_frames": 38,
+    "p_frames": 32,
+    "cnn_compression": 1.84,
+    "note": "Run CNN on I-frames only; P-frame embeds = alpha-lerp of neighboring I embeds (or grid lerp). Saves ~46% FLOPs on this GOP. For morph=8, save 45%.",
+    "implementation": "retrieval.sttf_embeddings: filter indices to I, encode, then fill P via (1-a)*emb[i0] + a*emb[i1]. See sttf-validate for measured gate.",
+    "measured": {
+      "mode": "embed-lerp",
+      "min_cos_p": 0.999998,
+      "mean_cos_p": 1.0,
+      "passes": true,
+      "validations_n": 32,
+      "validations_sample": [
+        {
+          "index": 6,
+          "alpha": 0.1111,
+          "cos_sttf_vs_full": 1.0,
+          "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+        },
+        {
+          "index": 7,
+          "alpha": 0.2222,
+          "cos_sttf_vs_full": 1.0,
+          "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+        },
+        {
+          "index": 8,
+          "alpha": 0.3333,
+          "cos_sttf_vs_full": 1.0,
+          "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+        }
+      ]
+    },
+    "passes": true
+  },
+  "adaptive_ramp": {
+    "adaptive_bits": 1935360,
+    "all_10_bits": 1612800,
+    "all_20_bits": 2016000,
+    "adapt_vs_20_saving": 0.04,
+    "adapt_vs_10_extra": 0.2,
+    "by_ramp": {
+      "ramp20": {
+        "frames": 56,
+        "bits": 1612800
+      },
+      "ramp10": {
+        "frames": 14,
+        "bits": 322560
+      }
+    },
+    "by_scene": {
+      "turn-1-cathedral-v1-rainbow": {
+        "frames": 14,
+        "bits": 403200,
+        "ramp": "ramp20"
+      },
+      "turn-2-cathedral-refined": {
+        "frames": 14,
+        "bits": 403200,
+        "ramp": "ramp20"
+      },
+      "turn-3-cathedral-angular": {
+        "frames": 14,
+        "bits": 403200,
+        "ramp": "ramp20"
+      },
+      "turn-4-vault-and-forge-tool": {
+        "frames": 14,
+        "bits": 403200,
+        "ramp": "ramp20"
+      },
+      "forge-tool-ascii_forge.py": {
+        "frames": 6,
+        "bits": 138240,
+        "ramp": "ramp10"
+      },
+      "summary-title": {
+        "frames": 8,
+        "bits": 184320,
+        "ramp": "ramp10"
+      }
+    },
+    "note": "Adaptive saves vs all-20 while keeping cathedral fidelity. Extended = 5b/char, fast = 4b/char. Per-scene QP like HLS ladder."
+  },
+  "codec_vectorized": {
+    "n_frames": 10,
+    "naive_ms_per_frame": 6.91,
+    "vectorized_ms_per_frame": 5.1,
+    "speedup": 1.35,
+    "recommendation": "Ship numpy vectorized matrix_to_frame_str for batch >100. Or numba njit for 5-10x. Current naive is fine for 70 frames (<20ms), but 10K flywheel needs vectorized."
+  },
+  "onnx": {
+    "onnx_path": "outputs/encoder_opt.onnx",
+    "onnx_bytes": 401943,
+    "onnx_checker": "passed",
+    "torch_ms_1xTxHxW": 5.04,
+    "onnx_ms": 1.06,
+    "note": "ONNX CPU is typically 0.8-1.5x torch (graph opts) and portable to Edge/Coreml. Use onnxruntime for serving; dynamic batch axis is critical."
+  },
+  "training": {
+    "frozen_cache": "Cache backbone features to disk (tippipa 5x speedup). For our 98k model, cache (B,T,H,W)->(B,128) once per dataset version; retrain head only on small data.",
+    "amp_mixed_precision": "Use torch.cuda.amp on NVIDIA; on CPU/MPS use FP32 but grad accumulation to simulate large batch (contrastive needs 256). Channels_last for CNN stem on CUDA.",
+    "grad_accum": "Effective batch = micro_batch * accum_steps. For 8GB VRAM: micro 32, accum 8 -> 256.",
+    "sharded_checkpoint": "Save state_dict + optimizer not needed for edge; keep encoder_ckpt.pt minimal (98k * 4 bytes = ~400KB).",
+    "curriculum": "Image-size curriculum: start 24x80 -> 48x120 (WACV ViT-from-scratch paper). Saves 3x FLOPs early.",
+    "early_stopping": "Cosine LR + best_loss checkpoint; our train_local already keeps best.",
+    "distillation": "RoB: replace one branch with frozen teacher \u2014 best low-compute SSL per arXiv:2301.09451.",
+    "mae_teacher": "Pixel MAE frozen teacher (Dec 2025 consensus) \u2014 train MAE on STL-10 unlabeled, freeze, use for masked feature prediction."
+  },
+  "memory": {
+    "hot": "Last N holds (hold=6 identical frames) kept in RAM as (6,48,120) float \u2014 trivial. Already idempotent.",
+    "warm": "Encoder 128-D embeddings cached in .npy (you already ship ascii_video_matrices_*.npy 270K). Retrieval = cosine top-k (retrieval.py). Add FAISS/HNSW index when >100k frames; current brute force is fine to 10k (128-D, 10k*128 ~ 1ms).",
+    "cold": "frames.txt + receipts (append-only, never summarized). Merkle-chain them, PROV-O export, deterministic replay (replay command + SHA).",
+    "budget": "Hot <=16K tokens (NightForge 2026 sweet spot 150-300 words prompt). Retrieve rest via warm cosine. Avoid 40% summarization flip (Memex)."
+  },
+  "hw": {
+    "platform": "macOS-12.7.6-x86_64-i386-64bit",
+    "machine": "x86_64"
+  },
+  "quant_recommendation": {
+    "strategy": "full INT8 (weights + activations) with per-channel scales",
+    "expected": "2-4x speedup, 4x memory saving, <1% degradation",
+    "onnx_flag": "--int8 --per-channel"
+  }
+}

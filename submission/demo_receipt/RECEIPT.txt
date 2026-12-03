@@ -1,0 +1,39 @@
+DEMO VIDEO RECEIPT — ASCII Video Encoder (with hold-out result) — 20261201-202532Z
+Receipt dir: receipts/demo-video-20261201-202532Z
+Demo video shot against finished submission/repo with hold-out result in hand (operator sequence step 3).
+Lab: /Users/yourfirstmemory/lab (full 4-turn ForgeAdapter history)
+Out: submission/demo/ascii_video.mp4 (also submission/repo/outputs/ascii_video.mp4) + ascii_video_encoder/outputs/ascii_video.mp4 — all 881,028 B, 70 frames 960x576 30fps mp4v cv2.
+Config: grid 120x48 cell 8x12 pixels 960x576 fps 30 codec mp4v, charset ' .:-=+*#%@' + extended 20 ' .,;:~-=+*/\\<>#%@&MW'
+Encoder: 98,649 params DSCNN+GRU 128-D, ONNX 401,943 B opset 17 checker passed digest 59ce03bced1f9111
+
+HOLD-OUT RESULT (step 2, now in hand):
+  Fresh 20-scene open-world seed 20261202, 3 reps mean 1.00 sd 0.00 CI ±0.00, cost $0.004146 (4107p+7471c), frontier $0.332125/0.001382=240x parity 1.0
+  Breaks closed-world 10/10 (70-frame ForgeAdapter 30 hold 32 morph) without drop — demo gold. Details: receipts/holdout-20scene-20261201-202428Z/holdout.json + submission/trace/holdout_20_scene_seed20261202.json
+  Token contract P2-7: prompt 1369 ≤3000, completion 2319-2851 ≥2000 (reasoning 2256), max_tokens 4000, chat-primary
+
+DEMO NARRATION (overlay when reviewing video):
+  hold6/morph8 GOP 38 I / 32 P STTF 1.84x, grid bypass 12x, ONNX 1.06ms, hold-out 1.00 vs closed-world 1.00, frontier 240-512x, Memex retrieve never summarize, Merkle tip see below
+  Envelope: prior $0.001443 + hold-out $0.004146 = $0.005589 live, remaining $0.894411 (~1100 evals)
+
+REPRODUCE:
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli export-onnx --out outputs/encoder.onnx --height 48 --width 120
+  python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/live.json
+  python3 -m ascii_video_encoder.cli build-video --lab /Users/yourfirstmemory/lab --out ascii_video_encoder/outputs/ascii_video.mp4 --height 48 --width 120 --fps 30
+  ffmpeg -i ascii_video_encoder/outputs/ascii_video.mp4 -vframes 1 -update 1 ascii_video_encoder/outputs/ascii_video.png -y
+  python3 -m ascii_video_encoder.cli receipt --dir ascii_video_encoder/receipts/full-run --video ascii_video_encoder/outputs/ascii_video.mp4
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120
+
+GATES (re-verified pre-build):
+  audit PASS, encode PASS (direct 6.86ms), export PASS 401943 checker, sttf PASS 1.84x min 0.999998, quant PASS grid1.0 weight0.999987, replay 40acd08b... PASS, grounding 200 PASS, ember local 10/10 + live 10/10 closed + hold-out 10/10 open
+  Merkle tip at hold-out append b73d36... (27 entries) -> this demo receipt appends to 28
+
+FILES:
+  ascii_video.mp4 sha 767ba4b8bb8d759c... 881028 B
+  ascii_video.png sha 1361baf0459e26ef... 11366 B (ffmpeg 960x576)
+  frames.txt sha b81b7f4bfe764fca... 70 frames
+
+VERDICT: PASS — demo video complete, in hand hold-out 1.0. Ready for submission (deadline tomorrow 18:00).

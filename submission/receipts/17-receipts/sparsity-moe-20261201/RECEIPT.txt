@@ -1,0 +1,196 @@
+RECEIPT - sparsity/MoE study - 20261201
+Lab: /Users/yourfirstmemory/lab
+Date: 2026-12-01
+Scope: Compile data + run tests + keep receipts for sparsity/MoE study
+
+=== (1) CLI RUNS (python3 -m ascii_video_encoder.cli, H=48 W=120) ===
+
+$ python3 -m ascii_video_encoder.cli audit --height 48 --width 120  [real 2.157s]
+charset density (10): ' .:-=+*#%@'
+  ' ' -> 0.000 ascii 32; '.' -> 0.111 ascii 46; ':' -> 0.222 ascii 58; '-' -> 0.333 ascii 45; '=' -> 0.444 ascii 61; '+' -> 0.556 ascii 43; '*' -> 0.667 ascii 42; '#' -> 0.778 ascii 35; '%' -> 0.889 ascii 37; '@' -> 1.000 ascii 64
+charset extended (20): ' .,;:~-=+*/\\<>#%@&MW'
+Codec stats: {'height': 48, 'width': 120, 'charset': ' .:-=+*#%@', 'charset_len': 10, 'delimiter': "'\\n\\n'", 'lookup_sample': {' ': 0.0, '.': 0.111, ':': 0.222, '-': 0.333, '=': 0.444}}
+validate: (True, 'ok')
+matrix 48x120 first row [0.0, 0.1111111111111111, 0.0, 0.1111111111111111, 0.0]
+exit 0
+
+$ python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120  [real 2.508s]
+ENCODE grid bypass check H=48 W=120
+  frames for encode 34
+  encoder info {'input': '48x120', 'spatial_dim': 64, 'hidden_dim': 128, 'embed_dim': 128, 'use_gru': True, 'torch': True, 'numpy': True, 'params': 98649, 'backend': 'torch', 'dummy_out': (1, 128)}
+  bypass {'direct_shape': (1, 128), 't_direct_s': 0.006603179999999931, 't_grid_s': 0.009582631999999869, 'bypass': 'grids fed directly, no 8x12 upscale', 'memory_saved_estimate': 'would save 69120 pixels per frame (cell 8x12 vs grid)'}
+  embed shape torch.Size([1, 128])
+exit 0
+
+$ python3 -m ascii_video_encoder.cli export-onnx --height 48 --width 120 --out outputs/encoder_check.onnx  [real 3.111s]
+EXPORT onnx
+{'input': '48x120', 'spatial_dim': 64, 'hidden_dim': 128, 'embed_dim': 128, 'use_gru': True, 'torch': True, 'numpy': True, 'params': 98649, 'backend': 'torch', 'dummy_out': (1, 128)}
+{'out': 'outputs/encoder_check.onnx', 'opset': 17, 'quantize': 'none', 'torch': True, 'onnx': True, 'status': 'exported', 'size': 401943, 'checker': 'passed', 'per_channel': False}
+quant_report {"backend": "torch", "fp32_vs_int8_cosine": 1.0, "fp32_vs_fp16_cosine": 1.0, "int8_degradation": 0.0, "fp16_degradation": 0.0, "fp32_vs_4bit_cosine": 1.0, "target_cosine": 0.99, "passes_target": true}
+outputs/encoder_check.onnx 401943 bytes, exit 0
+
+$ python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120  [real 2.671s]
+{
+ "backend": "torch",
+ "fp32_vs_int8_cosine": 1.0,
+ "fp32_vs_fp16_cosine": 1.0,
+ "int8_degradation": 0.0,
+ "fp16_degradation": 0.0,
+ "fp32_vs_4bit_cosine": 1.0,
+ "target_cosine": 0.99,
+ "passes_target": true
+}
+exit 0
+COSINE NUMBERS (untrained encoder, vacuous): fp32_vs_int8_cosine 1.0, fp32_vs_fp16_cosine 1.0, fp32_vs_4bit_cosine 1.0, degradation 0.0
+
+$ python3 -m ascii_video_encoder.cli retrieve  [real 3.068s]  NOTE: retrieve takes NO args (bare invocation); --lab/--height/--width rejected with "unrecognized arguments"
+{
+ "frames": 70,
+ "labels": 70,
+ "self_top3": [
+  {"rank": 0, "index": 0, "similarity": 1.0, "label": "turn-1-cathedral-v1-rainbow"},
+  {"rank": 1, "index": 1, "similarity": 1.0, "label": "turn-1-cathedral-v1-rainbow"},
+  {"rank": 2, "index": 2, "similarity": 1.0, "label": "turn-1-cathedral-v1-rainbow"}
+ ],
+ "cathedral_top6_labels": ["turn-1-cathedral-v1-rainbow","turn-1-cathedral-v1-rainbow","turn-1-cathedral-v1-rainbow","turn-1-cathedral-v1-rainbow","turn-1-cathedral-v1-rainbow","turn-1-cathedral-v1-rainbow"],
+ "self_first_is_self": true
+}
+exit 0
+
+$ python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit  [real 2.257s]
+merkle entries 19 verified True
+receipts/merkle-audit/MERKLE.txt
+receipts/merkle-audit/PROV.txt
+receipts/merkle-audit/MERKLE.json
+exit 0
+Merkle head link: 232d79666eb3a642358c0820586e6d590ed1765d5c7a2665eb16e502b1d6fd67 (index 18, receipts/vault-20261201-154229Z/RECEIPT.txt)
+
+=== (2) P0 CIFAR REAL PROBE (untrained sensitivity, fast) ===
+
+$ python3 p0_cifar_real.py probe  [real 4.283s]
+UNTRAINED sensitivity: {
+ "n": 256,
+ "embed_std_per_dim_mean": 0.0026068941224366426,
+ "pairwise_cos_mean": 0.9999814033508301,
+ "pairwise_cos_std": 2.4941235096775927e-05,
+ "within_cos_mean": 0.9999828338623047,
+ "between_cos_mean": 0.9999812245368958,
+ "discrimination_gap": 1.6093254089355469e-06
+}
+UNTRAINED quant direct_grid_quant: {"grid_int8_cos_mean": 1.0, "grid_int8_cos_min": 0.9999998211860657, "fp32_norm_mean": 11.250974655151367, "int8_norm_mean": 11.25097370147705}
+UNTRAINED quant int8_export_validate: {"bounded_activations": [-1.0,1.0], "per_channel": true, "grid_int8_cos": 1.0, "grid_int8_pass": true, "weight_int8_cos": 0.999998, "weight_int8_pass": true, "passes": true}
+UNTRAINED quant quant_report: {"backend": "torch", "fp32_vs_int8_cosine": 1.0, "fp32_vs_fp16_cosine": 1.0, "int8_degradation": 0.0, "fp16_degradation": 0.0, "fp32_vs_4bit_cosine": 1.0, "target_cosine": 0.99, "passes_target": true}
+exit 0
+
+Comparison to archived trained (receipts/p0-real-cifar10-20261201-182540Z/SUMMARY.json):
+- untrained (this probe, seed0): std 0.0026, gap 1.6e-06, pairwise 0.999981
+- archived untrained (train run): std 0.00410397769883275, gap 5.066e-06, pairwise 0.99993956
+- archived trained: std 0.43967515230178833, gap 0.058019936084747314, pairwise 0.7147015333175659 -> matches task claim "untrained std 0.004 vs trained 0.44, gap 5e-06->0.058"
+- archived heldout 512: std 0.4462091326713562, gap 0.04707854986190796
+- archived quant trained: grid_int8_cos_mean 0.9999994039535522, grid_int8_cos_min 0.9999977350234985, weight 0.99994
+- archived quant untrained: grid_int8_cos_mean 1.0, weight 0.999997
+Probe reproduces vacuity: untrained pairwise ~0.99998, gap ~1e-06, INT8 cosine 1.0. Trained checkpoint on disk (outputs/p0_real_train/encoder_ckpt.pt) was used for sparsity proxies below but full retrain not re-run (200 steps).
+
+=== (3) ARCHIVED RECEIPTS CAT ===
+
+--- study_resources/benchmark_opt.json (full) ---
+{see file itself; sha256 below}
+Key numbers: params 98649; encode_14_frames_ms 82.04; grid_bypass t_direct_ms 10.58 vs t_expand 106.9; quant weight_int8_cosine 0.999987 degradation 1.3e-05 ok true; per_bits 8/4/3 cosine 1.0; pruning total 98649 frac_small 0.0137 suggested 0.5 (per-layer frac_small listed in file); sttf compression 1.84 min_cos 0.999998 passes true; adaptive bits 1935360; onnx bytes 401943 checker passed torch_ms 5.04 onnx_ms 1.06
+
+--- receipts/p0-real-cifar10-20261201-182540Z/SUMMARY.json (full) ---
+{
+ "ckpt_sha256": "941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06",
+ "tarball": {"url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz", "bytes": 170498071, "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce", "path": "data/cifar10/cifar-10-python.tar.gz"},
+ "training": {"tool": "p0_cifar_real.py train --steps 200 --batch 32 --t 4", "loss_first": {"step": 0, "loss": 0.40786874294281006, "recon": 0.054863639175891876, "cont": 1.2681230306625366}, "loss_last": {"step": 199, "loss": 0.12989820539951324, "recon": 0.030107716098427773, "cont": 0.3828144967556}, "best_loss": 0.0859181210398674},
+ "untrained": {"n": 256, "embed_std_per_dim_mean": 0.00410397769883275, "pairwise_cos_mean": 0.9999395608901978, "discrimination_gap": 5.066394805908203e-06},
+ "trained": {"n": 256, "embed_std_per_dim_mean": 0.43967515230178833, "pairwise_cos_mean": 0.7147015333175659, "discrimination_gap": 0.058019936084747314},
+ "heldout_test_batch_512": {"embed_std_per_dim_mean": 0.4462091326713562, "pairwise_cos_mean": 0.7108628153800964, "discrimination_gap": 0.04707854986190796},
+ "quant_trained": {"grid_int8_cos_mean": 0.9999994039535522, "weight_int8_cos_trained": 0.99994},
+ "quant_untrained": {"grid_int8_cos_mean": 1.0, "weight_int8_cos_untrained": 0.999997},
+ "verdict": "PASS: trained encoder is input-sensitive (std 0.004->0.44, gap 5e-06->0.058 train / 0.047 held-out) and INT8 still passes (grid 0.999999, weight 0.99994) on trained weights"
+}
+
+--- receipts/initial-pin-20261201-170000Z/RECEIPT.txt (full) ---
+RECEIPT - initial-pin - 20261201-172457Z | frames 70 120x48 hold6 morph8 GOP 38I 32P | encoder 98649 params DSCNN+GRU 128-D 6.04ms CPU | ONNX 393KB checker passed 1.07ms | grid bypass 12x | INT8 cosine 0.999988 degradation 1.7e-05 | retrieval self rank0 sim 1.0 | benchmark_opt.json 8 categories | Merkle 14 entries verified (agentic-fixes) | HASHES capability-graph.html 11f916dd86587e25a316290ae7f72ff38ef79b22bd923eb77fb2705f41ec8bc8 TRAJECTORY_PIN.md 101b7543146af63629d56ad0acda3d1875f8f0593a2373472f98c9e0f1b1abb7
+
+--- receipts/p0-ship-20261201-094500Z/SUMMARY.json (full) ---
+{merkle_entries 17 verified true; sttf compression 1.84 min_cos 0.999998 passes true; int8 grid_cos 1.0 weight_cos 0.999996 passes true fp32 401943 dyn 343885 checker passed; grounding 1000/1000 accuracy 1.0; retrieval self_first_is_self true top 1.0; benchmark params 98649 onnx 401943 torch_ms 5.04 onnx_ms 1.06; replay_sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f match true}
+
+--- receipts/agentic-fixes-20261201-165612Z/SUMMARY.json (full) ---
+{merkle_entries 14 verified true; structured_labels n 70 (30 holds 32 morphs 8 summary); retrieval self_first true frames 70 top 1.0; ember_local accuracy 1.0 10/10 cost 0.011085 NOT exercised live; tool_call legacy_sha_match true roundtrip PASS; adaptive_sttf 70 frames 38I 32P bits 1935360; quant int8_cosine 1.0 target 0.99 passes true caveat untrained vacuous; grounding n 200 hits 200 accuracy 1.0; replay_sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f match true}
+
+=== (4) ACTIVATION-AWARE SPARSITY PROXIES (magnitude vs activation) ===
+
+Method: /tmp/sparsity_proxy.py with PYTHONPATH=/Users/yourfirstmemory/lab, using optimize.pruning_mask_analysis + CIFAR grids (512, n=64 hooks, n=32 Taylor). Two encoders: untrained seed0 and trained outputs/p0_real_train/encoder_ckpt.pt.
+  - pruning_mask_analysis: frac_small_1e-3 per layer (threshold 1e-3)
+  - magnitude per-layer: mean_abs, std, L1, frac_small_1e-3/1e-2
+  - activation stats: forward hooks mean_abs/mean/std per module on CIFAR-10 grids (BT.601 bilinear 48x120)
+  - Taylor: mean|W*grad_W| after backward on loss=embed.pow(2).mean() (embed MSE proxy)
+Full JSONs: sparsity_untrained.json, sparsity_trained.json in this dir; log: sparsity.log was /tmp/sparsity.log (25KB).
+
+Untrained (seed0) pruning_mask_analysis: total 98649 frac_small 0.0138 suggested 0.5
+  Per-layer frac_small_1e-3: block1.depthwise 0.0, block1.pointwise 0.0, block1.bn.w 0.0, block1.bn.b 1.0, block2.depthwise 0.0, block2.pointwise 0.0059, block2.bn.w 0.0, block2.bn.b 1.0, block3.depthwise 0.0, block3.pointwise 0.0105, block3.bn.w 0.0, block3.bn.b 1.0, temporal.ih 0.0111, temporal.hh 0.0114, temporal.bias_ih 0.0104, temporal.bias_hh 0.0052, proj0.w 0.0106, proj0.b 0.0078, proj3.w 0.0, proj3.b 1.0
+Trained pruning_mask_analysis: total 98649 frac_small 0.0113 suggested 0.5
+  Per-layer frac_small_1e-3: block1.depthwise 0.0, block1.pointwise 0.0, block1.bn.w 0.0, block1.bn.b 0.0625, block2.depthwise 0.0, block2.pointwise 0.0054, block2.bn.w 0.0, block2.bn.b 0.125, block3.depthwise 0.0035, block3.pointwise 0.0098, block3.bn.w 0.0, block3.bn.b 0.1094, temporal.ih 0.0108, temporal.hh 0.0122, temporal.bias_ih 0.0052, temporal.bias_hh 0.0104, proj0.w 0.0104, proj0.b 0.0, proj3.w 0.0, proj3.b 0.0156
+  -> Magnitude says ~1% prunable at 1e-3, suggested 0.5 by rule (small/total<0.1). BN biases go from 1.0 (untrained zero-init) to ~0.06-0.13 (trained) showing magnitude threshold alone mislabels BN scale/bias as "small" but they are NOT prunable.
+
+Magnitude mean_abs per-layer (trained): block1.depthwise 0.0969, block1.pointwise 0.5082, block1.bn.w 1.0026, block1.bn.b 0.0083, block2.depthwise 0.1726, block2.pointwise 0.0874, block2.bn.w 0.9997, block2.bn.b 0.0083, block3.depthwise 0.1686, block3.pointwise 0.0629, block3.bn.w 1.0005, block3.bn.b 0.0050, temporal.ih 0.0447, temporal.hh 0.0445, temporal biases 0.043, proj0.w 0.0451, proj0.b 0.0426, proj3.w 0.9922, proj3.b 0.0335
+Magnitude mean_abs per-layer (untrained): block1.depthwise 0.1180, block1.pointwise 0.4028, temporal ~0.044, proj0.w 0.0443, proj3.w 1.0
+
+Activation mean_abs (hooks, CIFAR grids n=64):
+  Untrained: block1.depthwise 0.2388, block1.pointwise 0.0962, block1(out) 0.0361, block2.depthwise 0.0127, block2.pointwise 0.0116, block2(out) 0.0061, block3.depthwise 0.00253, block3.pointwise 0.00239, block3(out) 0.00105, spatial(pooled) 0.00105, temporal(out B,T,H) 0.0338, proj.0 0.0505, proj(final) 0.8027
+  Trained:   block1.depthwise 0.2031, block1.pointwise 0.1032, block1(out) 0.4157, block2.depthwise 0.2291, block2.pointwise 0.1730, block2(out) 0.3876, block3.depthwise 0.2479, block3.pointwise 0.1886, block3(out) 0.3894, spatial(pooled) 0.3894, temporal 0.1350, proj.0 0.2674, proj(final) 0.6681
+  -> Activation ranking INVERTS vs magnitude after training: untrained activations decay with depth (0.24->0.001, signal dying, matches std 0.0026), trained activations GROW (0.20->0.39 spatial, 0.135 temporal, 0.267 proj0). Largest weight tensors (temporal.hh 49k, temporal.ih 24k, proj0 16k) have SMALL activations per-element but dominate FLOPs. Magnitude-only pruning would target temporal/projection weights (1% small) but activation shows spatial block1 pointwise (mean_abs 0.103, weight 0.508 highest) and block2/3 depthwise are high-use. Taylor (below) is needed to rank within-layer.
+
+Taylor mean|W*grad| (embed MSE backward, n=32):
+  Untrained max: proj3.w 0.01559 (LayerNorm weight, dominates), spatial.block1.depthwise 2.24e-05, spatial.block3.bn.w 6.09e-05, proj0.bias 1.30e-05, others 1e-07..1e-06. temporal.hh 1.58e-07 smallest.
+  Trained max: proj3.w 0.01390, spatial.block1.depthwise 0.001022 (45x untrained), proj3.bias 0.000397, spatial.block1.bn.w 0.000367, block2.depthwise 0.000142, block2.bn.w 0.000254, proj0.bias 7.7e-05, block3.depthwise 7.6e-05, others 1e-06..3e-05. temporal.hh still smallest 1.58e-06.
+  -> Taylor says prune LAST: proj3 (LayerNorm, ~0.014, 1000x others), block1.depthwise (0.001, block1 input gradient amplified), BN weights. Prune FIRST candidates: temporal.weight_hh_l0 (49k params, |W*grad| 1.6e-06, magnitude 0.044 but lowest use), temporal.weight_ih, spatial.block3.pointwise (0.062 mag, 1.8e-05 Taylor but high activation 0.189 - i.e. high activation * small weight = moderate importance; the contrast shows magnitude would prune too aggressively here if using weight alone). The divergence is the MoE signal: magnitude and activation rankings disagree; Taylor (product) is the correct proxy.
+
+MoE reading: 98k-param encoder has no MoE routing; proxy suggests channel/block sparsity candidates:
+  - Spatial blocks fire densely (trained act 0.39 all blocks) -> structured prune of block3 pointwise channels (4096 params, activation 0.189) yields most FLOPs saving per Taylor cost.
+  - Temporal GRU weight_hh is dead weight (largest tensor, lowest Taylor) -> top candidate for unstructured 30-50% prune + retrain without cosine loss; validate with probe_sensitivity after prune.
+  - Projection.0 (16k) middle; LayerNorm projection.3 must be exempt (Taylor 0.014 = 1000x others).
+
+Caveat: Taylor here uses embed MSE, not reconstruction+contrastive training loss; numbers are relative ranking only. Full per-weight JSON in sparsity_*.json.
+
+=== HASHES (shasum -a 256) ===
+35dadb3c0e9efb8cff4dc1fcb793df30b1731eaa0f7d453941f9a89870ccb319  study_resources/benchmark_opt.json
+88bb2ce3413d320dd85b7e23bea0d6691e8756a1469aa3590d1a92b7683cf7e6  receipts/p0-real-cifar10-20261201-182540Z/SUMMARY.json
+8fb13a782a904da512cc95b89344bed01d1158e1fb397245d41573b76dd7a9c6  receipts/initial-pin-20261201-170000Z/RECEIPT.txt
+e1860c3edf4cbcfdd3ecc78ede58bae82f7f49b81f2fd5295775b76e441d577b  receipts/p0-ship-20261201-094500Z/SUMMARY.json
+edaed2834d68188c73a16d3a2f5396422d580df7041c68b32074a047496679a0  receipts/agentic-fixes-20261201-165612Z/SUMMARY.json
+941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06  outputs/p0_real_train/encoder_ckpt.pt
+ead589f2ebeefa0e10aad72f83a863ba1b682fbafee752141948326aea7ccfb1  outputs/encoder_check.onnx
+bda027d1ac1d8a966e606153f88821ff7e2dd72ad80dab1a675a46e81cd4c37b  receipts/merkle-audit/MERKLE.json
+73684f52c6057e372949bedb44b35ef4039460f2da5d33e7b4a5c40072e796c0  receipts/merkle-audit/MERKLE.txt
+687f510900c168251a70eb29ef390f9dbe1843f646e1976ab3c55fb0f384f4d7  receipts/merkle-audit/PROV.txt
+
+=== REPRODUCE ===
+python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+python3 -m ascii_video_encoder.cli export-onnx --height 48 --width 120 --out outputs/encoder_check.onnx
+python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+python3 -m ascii_video_encoder.cli retrieve
+python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+python3 p0_cifar_real.py probe
+PYTHONPATH=/Users/yourfirstmemory/lab python3 /tmp/sparsity_proxy.py  (script kept at /tmp/sparsity_proxy.py; JSON outputs in this receipt dir, not committed as source)
+
+=== TIMING SUMMARY ===
+audit 2.157s | encode 2.508s (t_direct 0.0066s internal) | export-onnx 3.111s | quant-report 2.671s | retrieve 3.068s | merkle 2.257s | p0 probe 4.283s | sparsity proxies 4.331s (both encoders)
+All exit 0. python (unqualified) not found; python3 used throughout.
+
+END RECEIPT
+
+=== (2) GRAPH SYNTHESIS - 2026-12-01 (agent-11, parent synthesis) ===
+Graph: outputs/sparsity-moe-evidence-graph.html (ASCII-only body, monospace, self-contained)
+Metrics: params 98649, 6.04ms CPU (ONNX 1.06ms vs torch 5.04ms), 393KB ONNX (401943B checker passed),
+  grid bypass 12x, STTF min_cos_p 0.999998 mean 1.0 38I/32P 1.84x (synthetic GOP only),
+  trained weight INT8 0.99994 (grid 0.9999994), frac_small 0.0137 (suggested 0.5 = conceptual).
+Verdicts: (1) INT8-vacuous-fix HOLDS; (2) STTF 1.84x HOLDS synthetic-only; (3) pruning 30-50% cos>0.99
+  BREAKS as measured (no prune_and_retrain, trained curve: magnitude/Wanda safe 10% 0.9978/0.9982,
+  Taylor 30% 0.9940, 60-step retrain 40% 0.9367 / 50% 0.9326 fail by 0.06-0.07);
+  (4) MoE fits HOLDS arithmetically A 92921 / B 87837 / C 32861, quality UNPROVEN (no router run).
+Timeline: single-image -> 70f -> encoder -> ONNX -> Merkle(18) -> trained CIFAR-10 (all 2026-12-01).
+Expansion: P0 train DONE | P1 activation-aware pruning OPEN | P1 MoE tiering 4-exp OPEN | P2 10K flywheel PROPOSED.
+Prior parts read: handoff-001c2557 index + 3 part files (bf02.., 9c97.., e802..), all OK, no gaps.

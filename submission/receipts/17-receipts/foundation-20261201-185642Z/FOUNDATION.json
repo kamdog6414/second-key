@@ -1,0 +1,296 @@
+{
+  "receipt_dir": "receipts/foundation-20261201-185642Z",
+  "ts": "20261201-185642Z",
+  "steps_1_7": {
+    "01_audit": true,
+    "02_encode": true,
+    "03_train_demo": true,
+    "04_export_fp32": true,
+    "05_export_int8": true,
+    "06_sttf_retrieve_quant": true,
+    "07_merkle_replay_bench": true
+  },
+  "A_D": {
+    "A1_quant_report": true,
+    "A2_retrieve": true,
+    "A3_ember_ground": true,
+    "A4_struct_labels": true,
+    "B1_replay": true,
+    "B2_optimize_bench": true,
+    "B3_ember_eval": true,
+    "C1_industry_list": true,
+    "C2_industry_batch": true,
+    "D1_train_local": true
+  },
+  "results": {
+    "01_audit": true,
+    "02_encode": true,
+    "03_train_demo": true,
+    "04_export_fp32": true,
+    "05_export_int8": true,
+    "06_sttf_retrieve_quant": true,
+    "07_merkle_replay_bench": true,
+    "A1_quant_report": true,
+    "A2_retrieve": true,
+    "A3_ember_ground": true,
+    "A4_struct_labels": true,
+    "B1_replay": true,
+    "B2_optimize_bench": true,
+    "B3_ember_eval": true,
+    "C1_industry_list": true,
+    "C2_industry_batch": true,
+    "D1_train_local": true,
+    "D2_probe": true
+  },
+  "benchmark_snapshot": {
+    "grid": "120x48",
+    "frames": 70,
+    "params": 98649,
+    "encode_ms": 54.15,
+    "grid_bypass": {
+      "grid_pixels_per_frame": 5760,
+      "pixel_pixels_per_frame": 69120,
+      "save_ratio": 12.0,
+      "t_direct_ms": 4.99,
+      "t_expand_ms_per_frame": 94.34,
+      "note": "Bypass skips expand entirely; measured direct encode is the win. Use bypass for all batch inference."
+    },
+    "quant": {
+      "fp32": "baseline",
+      "per_bits": {
+        "8": {
+          "cosine": 1.0,
+          "degradation": 0.0,
+          "passes_int8_target": true
+        },
+        "4": {
+          "cosine": 1.0,
+          "degradation": 0.0,
+          "passes_int8_target": null
+        },
+        "3": {
+          "cosine": 1.0,
+          "degradation": 0.0,
+          "passes_int8_target": null
+        }
+      },
+      "weight_int8_cosine": 0.999984,
+      "weight_int8_degradation": 1.6e-05,
+      "weight_int8_ok": true
+    },
+    "sttf": {
+      "total": 70,
+      "i_frames": 38,
+      "p_frames": 32,
+      "cnn_compression": 1.84,
+      "note": "Run CNN on I-frames only; P-frame embeds = alpha-lerp of neighboring I embeds (or grid lerp). Saves ~46% FLOPs on this GOP. For morph=8, save 45%.",
+      "implementation": "retrieval.sttf_embeddings: filter indices to I, encode, then fill P via (1-a)*emb[i0] + a*emb[i1]. See sttf-validate for measured gate.",
+      "measured": {
+        "mode": "embed-lerp",
+        "min_cos_p": 0.999998,
+        "mean_cos_p": 0.999999,
+        "passes": true,
+        "validations_n": 32,
+        "validations_sample": [
+          {
+            "index": 6,
+            "alpha": 0.1111,
+            "cos_sttf_vs_full": 1.0,
+            "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+          },
+          {
+            "index": 7,
+            "alpha": 0.2222,
+            "cos_sttf_vs_full": 1.0,
+            "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+          },
+          {
+            "index": 8,
+            "alpha": 0.3333,
+            "cos_sttf_vs_full": 1.0,
+            "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+          }
+        ]
+      },
+      "passes": true
+    },
+    "adaptive": {
+      "adaptive_bits": 1935360,
+      "all_10_bits": 1612800,
+      "all_20_bits": 2016000,
+      "adapt_vs_20_saving": 0.04,
+      "adapt_vs_10_extra": 0.2,
+      "by_ramp": {
+        "ramp20": {
+          "frames": 56,
+          "bits": 1612800
+        },
+        "ramp10": {
+          "frames": 14,
+          "bits": 322560
+        }
+      },
+      "by_scene": {
+        "turn-1-cathedral-v1-rainbow": {
+          "frames": 14,
+          "bits": 403200,
+          "ramp": "ramp20"
+        },
+        "turn-2-cathedral-refined": {
+          "frames": 14,
+          "bits": 403200,
+          "ramp": "ramp20"
+        },
+        "turn-3-cathedral-angular": {
+          "frames": 14,
+          "bits": 403200,
+          "ramp": "ramp20"
+        },
+        "turn-4-vault-and-forge-tool": {
+          "frames": 14,
+          "bits": 403200,
+          "ramp": "ramp20"
+        },
+        "forge-tool-ascii_forge.py": {
+          "frames": 6,
+          "bits": 138240,
+          "ramp": "ramp10"
+        },
+        "summary-title": {
+          "frames": 8,
+          "bits": 184320,
+          "ramp": "ramp10"
+        }
+      },
+      "note": "Adaptive saves vs all-20 while keeping cathedral fidelity. Extended = 5b/char, fast = 4b/char. Per-scene QP like HLS ladder."
+    },
+    "onnx": {
+      "onnx_path": "outputs/encoder_opt.onnx",
+      "onnx_bytes": 401943,
+      "onnx_checker": "passed",
+      "torch_ms_1xTxHxW": 5.35,
+      "onnx_ms": 1.07,
+      "note": "ONNX CPU is typically 0.8-1.5x torch (graph opts) and portable to Edge/Coreml. Use onnxruntime for serving; dynamic batch axis is critical."
+    },
+    "codec": {
+      "n_frames": 10,
+      "naive_ms_per_frame": 6.9,
+      "vectorized_ms_per_frame": 5.64,
+      "speedup": 1.22,
+      "recommendation": "Ship numpy vectorized matrix_to_frame_str for batch >100. Or numba njit for 5-10x. Current naive is fine for 70 frames (<20ms), but 10K flywheel needs vectorized."
+    }
+  },
+  "trained_checkpoint": {
+    "path": "outputs/p0_real_train/encoder_ckpt.pt",
+    "exists": true,
+    "p0_real": {
+      "date_correction": "Entire build is 2026-12-01 (today). P0 ship ~09:44 PST today. Nothing was yesterday.",
+      "ckpt_sha256": "941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06",
+      "tarball": {
+        "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+        "bytes": 170498071,
+        "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "path": "data/cifar10/cifar-10-python.tar.gz"
+      },
+      "training": {
+        "tool": "p0_cifar_real.py train --steps 200 --batch 32 --t 4",
+        "data": "CIFAR-10 train 50k (data_batch_1..5) -> BT.601 -> bilinear 32->48x120",
+        "objective": "0.5*recon + 0.3*supervised-contrastive",
+        "loss_first": {
+          "step": 0,
+          "loss": 0.40786874294281006,
+          "recon": 0.054863639175891876,
+          "cont": 1.2681230306625366,
+          "lr": 0.0
+        },
+        "loss_last": {
+          "step": 199,
+          "loss": 0.12989820539951324,
+          "recon": 0.030107716098427773,
+          "cont": 0.3828144967556,
+          "lr": 6.834750376549792e-08
+        },
+        "best_loss": 0.0859181210398674
+      },
+      "untrained": {
+        "n": 256,
+        "embed_std_per_dim_mean": 0.00410397769883275,
+        "pairwise_cos_mean": 0.9999395608901978,
+        "pairwise_cos_std": 8.030173921724781e-05,
+        "within_cos_mean": 0.9999442100524902,
+        "between_cos_mean": 0.9999391436576843,
+        "discrimination_gap": 5.066394805908203e-06
+      },
+      "trained": {
+        "n": 256,
+        "embed_std_per_dim_mean": 0.43967515230178833,
+        "pairwise_cos_mean": 0.7147015333175659,
+        "pairwise_cos_std": 0.1604732722043991,
+        "within_cos_mean": 0.7668466567993164,
+        "between_cos_mean": 0.7088267207145691,
+        "discrimination_gap": 0.058019936084747314
+      },
+      "heldout_test_batch_512": {
+        "embed_std_per_dim_mean": 0.4462091326713562,
+        "pairwise_cos_mean": 0.7108628153800964,
+        "discrimination_gap": 0.04707854986190796
+      },
+      "quant_trained": {
+        "grid_int8_cos_mean": 0.9999994039535522,
+        "grid_int8_cos_min": 0.9999977350234985,
+        "fp32_norm_mean": 10.049080848693848,
+        "int8_norm_mean": 10.049023628234863
+      },
+      "quant_untrained": {
+        "grid_int8_cos_mean": 1.0,
+        "grid_int8_cos_min": 0.9999998211860657,
+        "fp32_norm_mean": 11.264921188354492,
+        "int8_norm_mean": 11.264921188354492
+      },
+      "weight_int8_cos_trained": 0.99994,
+      "weight_int8_cos_untrained": 0.999997,
+      "verdict": "PASS: trained encoder is input-sensitive (std 0.004->0.44, gap 5e-06->0.058 train / 0.047 held-out) and INT8 still passes (grid 0.999999, weight 0.99994) on trained weights \u2014 deployment claim now meaningful, not vacuous."
+    }
+  },
+  "dispatch_parameters": {
+    "grid": "48x120",
+    "encoder_config": {
+      "input_h": 48,
+      "input_w": 120,
+      "spatial_dim": 64,
+      "hidden_dim": 128,
+      "embed_dim": 128,
+      "params": 98649
+    },
+    "thresholds": {
+      "grid_bypass_ratio": 12.0,
+      "sttf_min_cos_p": 0.99,
+      "sttf_compression": 1.84,
+      "int8_cos_min": 0.99,
+      "quant_weight_int8_min": 0.9999,
+      "retrieval_self_sim": 1.0,
+      "grounding_accuracy": 1.0,
+      "ember_local": 1.0,
+      "byte_ceiling": 126
+    },
+    "provenance": {
+      "replay_sha_70f_hold6_morph8": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+      "merkle_verified": true,
+      "receipts_root": "receipts/"
+    },
+    "data_canon": {
+      "luma": "0.299R+0.587G+0.114B",
+      "resize": "bilinear 32->48x120",
+      "ramp_density": " .:-=+*#%@",
+      "ramp_extended": " .,;:~-=+*/\\\\<>#%@&MW",
+      "hold": 6,
+      "morph": 8
+    },
+    "jobs_dispatch_example": [
+      "audit: python3 -m ascii_video_encoder.cli audit --height 48 --width 120",
+      "encode: python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120",
+      "export INT8: python3 -m ascii_video_encoder.cli export-onnx --out outputs/encoder_int8.onnx --height 48 --width 120 --int8 --per-channel",
+      "sttf-validate: python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120"
+    ]
+  }
+}

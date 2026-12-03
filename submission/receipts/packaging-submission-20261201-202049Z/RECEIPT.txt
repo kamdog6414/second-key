@@ -1,0 +1,50 @@
+PACKAGING SUBMISSION - ASCII Video Encoder - 20261201-202049Z
+Receipt dir: receipts/packaging-submission-20261201-202049Z
+Envelope: $0.90 band, live $0.00144 (2 runs), remaining $0.89856
+Package: submission/ (README + description + repo + receipts + audit_bundle + trace)
+Stats at package: 436 files, 38937.3 KB (39871773 B)
+README sha256: ec9ab3537b488b6fbd95...
+description sha256: 6a280c90e995880725ff...
+trace sha256: 3e0c1c4cf53f244b422a...
+Meridian pre-tip: d391dab8b0054eb620d9fca64cec8b44d279fb19f54953e77c32b16f406090c2 (25 entries)
+
+SCOPE (operator sequence step 1 - packaging relay now):
+  1. repo assembly: ascii_video_encoder 19 py 4969 LOC + root tools 1145 LOC = 6114 LOC
+  2. README.md (this package) + description.txt (gh description field) + disclosure.md
+  3. receipt chain: 17 receipts -> merkle 25 entries verified True
+  4. audit bundle: p0_ship (9 gates) + foundation (1-7 A-D) + checkpoint_90c + wired_gaps
+  5. prompt/token trace export: submission/trace/prompt_token_trace.json (4756 prompt / 1934 comp / $0.001443)
+  NOT included (steps 2-3 per operator plan): fresh 20-scene hold-out (~$0.004), demo video shot against finished repo.
+
+GATES RE-VERIFIED BEFORE PACKAGING (this session):
+  audit PASS (10+20 ramps, validate ok, byte <=126)
+  encode PASS (34 frames, params 98649, direct 0.0065s, bypass 12x)
+  export-onnx PASS (401943 B checker passed, opset 17, dynamic batch)
+  optimize-bench PASS (grid 1.0 quant, STTF 0.999998, onnx 1.06ms, codec vec 1.35x)
+  sttf-validate PASS (38 I / 32 P 1.84x min 0.999998)
+  quant-report PASS (grid 1.0 weight 0.999987)
+  retrieve PASS (self 1.0)
+  grounding 200 PASS (would be 200/200, scale 2)
+  merkle 25 verified True (tip d391dab8b0054eb620d9fca64cec8b44d279fb19f54953e77c32b16f406090c2)
+  replay PASS (70 frames sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f)
+  ember-eval local 10/10 (live 10/10 x2 precedent, trace included)
+
+REPRODUCE (from repo root):
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli export-onnx --out outputs/encoder.onnx --height 48 --width 120
+  python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli retrieve
+  python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/live.json
+  python3 -m ascii_video_encoder.cli grounding --n 200
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120
+  python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2
+
+NEXT STEPS (operator sequence continuation on next invocation):
+  step 2: fresh 20-scene hold-out (seed fresh, not 42, 5 reps, mean±CI, ~$0.004) -> append receipt holdout-20scene, merkle-append, update trace totals
+  step 3: demo video (70 f 48x120 30fps mp4 + png + frames.txt) against finished repo, with hold-out result in hand
+
+DISCLOSURE (also in description.txt / disclosure.md):
+  See submission/disclosure.md — Ember wired API, built CLI/flywheel/retrieval/grounding/merkle, packaged repo; human framed problem/trajectory/review. Live traffic 4756p/1934c $0.001443. Frontier $0.332125 -> 417-512x parity 1.0. No raw 70-frame sends (Memex).

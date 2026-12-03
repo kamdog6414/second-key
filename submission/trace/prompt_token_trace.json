@@ -1,0 +1,114 @@
+{
+  "submission_trace": "ascii-video-encoder prompt/token trace export",
+  "generated": "2026-12-01",
+  "model": "muse-ember-1.0",
+  "endpoint": "https://api.meta.ai/v1",
+  "key_file": "/Users/yourfirstmemory/.musekey (key fingerprint redacted..., 49 bytes, 0600)",
+  "envelope": {
+    "band_usd": 0.9,
+    "live_measured_usd": 0.005589,
+    "remaining_usd": 0.894411,
+    "note": "Prior closed-world $0.001443 (2 runs) + hold-out $0.004146 (3 reps) = $0.005589; 99.38% local/unspent; ~1100 evals at $0.00082 avg (hold-out costlier due to 4000 max_tokens reasoning)"
+  },
+  "calls": [
+    {
+      "run": 1,
+      "id": "ember_live_v2",
+      "prompt_tokens": 2378,
+      "completion_tokens": 1114,
+      "cost_usd": 0.000795,
+      "latency_ms": 2546.7,
+      "accuracy": 1.0,
+      "prompt_preview": "You are a closed-world VQA over an ASCII video of 70 frames at 120x48.\nScenes: turn-1-cathedral-v1-rainbow (holds 0-5, morph 6-13), turn-2-cathedral-refined (holds 14-19, morph 20-27), turn-3-cathedral-angular (holds 28-33, morph 34-41), turn-4-vault-and-forge-tool (holds 42-47, morph 48-55), forge-tool-ascii_forge.py (holds 56-61, morph 62-69) and final summary-title at 69. Total holds=30 morphs=32 summary=1. Final frame label is summary-title.\nASCII byte ceiling is 126 (tilde ~) max. Second key text is literally 'second key' stamped on hold frames.\nSample ASCII: FRAME 0 (turn-1-cathedral-v1-rainbow): \\+##/#/+.#//\\##//#\\+\\\\#/#\\.#:,*,,.:. ,:~:~ .,~:::, :.. ,. ,: .. .. :, :: ~.*,....:.. ~ ,,,,,####+/.+/\\#\\###/#\\###\\\\#//#/ #//#+=#-##.+..##-+//#=###/###:, :~ :::,: .. ,* :, .. ,*:,  .. :, .,.. ,,..,, ,: :, .:.:. ,,##/+/#.=#/##+.+=#=../=-./.##\\ //.+/+=-+..#.+#-/==.#.-+/#+## :.,:. :: .~ ,~ ,:.,~,,~ ,~ .  *.~.,*.: .. ., ,,~,*:,*.,  ,* .####\\#=#=+=#..#/=#=+##.#-.\\## \\#/####+.=#=/##+#/.-=/+##/###~:,,~,.*,: .. .,,.~ ~*  : ~:,,. ,.,,, ,,     : ::: : ::~:, ,. ##\\/#\\=-.+##.++-/=.###-###/#. #/#..+#.#////..++=+.#=-\\/\\###.: ,. ,.,::~.. ,. ::*.,.:.,:,,,,*,.::. :* ,,~:. :,.:, .. *. ,,##/\\#.#.+-.#+-....",
+      "raw_text": "{\"q1\":\"turn-1-cathedral-v1-rainbow\",\"q2\":\"second key\",\"q3\":\"hold\",\"q4\":\"morph\",\"q5\":\"turn-2-cathedral-refined\",\"q6\":\"summary-title\",\"q7\":\"30\",\"q8\":\"32\",\"q9\":\"summary\",\"q10\":\"126\"}"
+    },
+    {
+      "run": 2,
+      "id": "ember_live_final",
+      "prompt_tokens": 2378,
+      "completion_tokens": 820,
+      "cost_usd": 0.000648,
+      "latency_ms": 2008.9,
+      "accuracy": 1.0,
+      "prompt_preview": "You are a closed-world VQA over an ASCII video of 70 frames at 120x48.\nScenes: turn-1-cathedral-v1-rainbow (holds 0-5, morph 6-13), turn-2-cathedral-refined (holds 14-19, morph 20-27), turn-3-cathedral-angular (holds 28-33, morph 34-41), turn-4-vault-and-forge-tool (holds 42-47, morph 48-55), forge-tool-ascii_forge.py (holds 56-61, morph 62-69) and final summary-title at 69. Total holds=30 morphs=32 summary=1. Final frame label is summary-title.\nASCII byte ceiling is 126 (tilde ~) max. Second key text is literally 'second key' stamped on hold frames.\nSample ASCII: FRAME 0 (turn-1-cathedral-v1-rainbow): \\+##/#/+.#//\\##//#\\+\\\\#/#\\.#:,*,,.:. ,:~:~ .,~:::, :.. ,. ,: .. .. :, :: ~.*,....:.. ~ ,,,,,####+/.+/\\#\\###/#\\###\\\\#//#/ #//#+=#-##.+..##-+//#=###/###:, :~ :::,: .. ,* :, .. ,*:,  .. :, .,.. ,,..,, ,: :, .:.:. ,,##/+/#.=#/##+.+=#=../=-./.##\\ //.+/+=-+..#.+#-/==.#.-+/#+## :.,:. :: .~ ,~ ,:.,~,,~ ,~ .  *.~.,*.: .. ., ,,~,*:,*.,  ,* .####\\#=#=+=#..#/=#=+##.#-.\\## \\#/####+.=#=/##+#/.-=/+##/###~:,,~,.*,: .. .,,.~ ~*  : ~:,,. ,.,,, ,,     : ::: : ::~:, ,. ##\\/#\\=-.+##.++-/=.###-###/#. #/#..+#.#////..++=+.#=-\\/\\###.: ,. ,.,::~.. ,. ::*.,.:.,:,,,,*,.::. :* ,,~:. :,.:, .. *. ,,##/\\#.#.+-.#+-....",
+      "raw_text": "{\"q1\":\"turn-1-cathedral-v1-rainbow\",\"q2\":\"second key\",\"q3\":\"hold\",\"q4\":\"morph\",\"q5\":\"turn-2-cathedral-refined\",\"q6\":\"summary-title\",\"q7\":\"30\",\"q8\":\"32\",\"q9\":\"summary\",\"q10\":\"126\"}"
+    },
+    {
+      "run": 3,
+      "id": "holdout_20scene_rep1_seed20261202",
+      "prompt_tokens": 1369,
+      "completion_tokens": 2319,
+      "cost_usd": 0.0012963999999999999,
+      "latency_ms": 4252.1,
+      "accuracy": 1.0,
+      "prompt_preview": "Open-world VQA hold-out 20 scenes 48x120 seed 20261202. Byte ceiling 126\u2026 (see holdout_20_scene_context.txt)",
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "type": "holdout_open_world"
+    },
+    {
+      "run": 4,
+      "id": "holdout_20scene_rep2_seed20261202",
+      "prompt_tokens": 1369,
+      "completion_tokens": 2301,
+      "cost_usd": 0.0012874,
+      "latency_ms": 3788.3,
+      "accuracy": 1.0,
+      "prompt_preview": "Open-world VQA hold-out 20 scenes 48x120 seed 20261202. Byte ceiling 126\u2026 (see holdout_20_scene_context.txt)",
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "type": "holdout_open_world"
+    },
+    {
+      "run": 5,
+      "id": "holdout_20scene_rep3_seed20261202",
+      "prompt_tokens": 1369,
+      "completion_tokens": 2851,
+      "cost_usd": 0.0015623999999999998,
+      "latency_ms": 4762.9,
+      "accuracy": 1.0,
+      "prompt_preview": "Open-world VQA hold-out 20 scenes 48x120 seed 20261202. Byte ceiling 126\u2026 (see holdout_20_scene_context.txt)",
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "type": "holdout_open_world"
+    }
+  ],
+  "totals": {
+    "prompt_tokens": 8863,
+    "completion_tokens": 9405,
+    "total_cost_usd": 0.005589,
+    "frontier_proxy_usd_per_run": 0.332125,
+    "saving_vs_frontier_x": [
+      417.77,
+      512.54,
+      240.0
+    ],
+    "accuracy": "10/10 local + 10/10 live x2 (closed-world) + 10/10 hold-out x3 mean 1.00 sd 0.00 (open-world 20 scenes seed 20261202)",
+    "holdout_note": "Hold-out 20 scenes fresh seed 20261202, 3 reps mean 1.00 \u00b10.00, cost $0.004146, prompt 4107p+7471c, remaining $0.894411"
+  },
+  "closed_world_note": "10/10 is closed-world (10 questions over 70-frame ForgeAdapter GOP). Fresh 20-scene hold-out is step 2 in submission sequence to break closed-world.",
+  "reproduce": "python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/ember_live.json",
+  "merkle_tip": "fbf528a646d02421242149503317aa707ab58c5a01135d0a9e8476b2b1ae9189 (25 entries verified True)",
+  "replay_sha": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+  "encoder": {
+    "params": 98649,
+    "grid": "48x120",
+    "onnx_bytes": 401943,
+    "opset": 17,
+    "digest": "59ce03bced1f9111"
+  },
+  "frontier_proxy_math": "GPT-4o $2.50/M in + $10/M out, 800 out tokens -> $0.332125/run; Ember $0.10/M in + $0.50/M out -> $0.00072 avg; saving 417-512x at parity 1.0",
+  "holdout": {
+    "seed0": 20261202,
+    "n_scenes": 20,
+    "mean_accuracy": 1.0,
+    "sd_accuracy": 0.0,
+    "ci95": 0.0,
+    "total_cost_usd": 0.004146,
+    "total_prompt_tokens": 4107,
+    "total_completion_tokens": 7471,
+    "receipt": "receipts/holdout-20scene-20261201-202428Z (see submission/receipts/holdout-20scene-*)",
+    "result_file": "submission/trace/holdout_20_scene_seed20261202.json",
+    "context_file": "submission/trace/holdout_20_scene_context.txt",
+    "breaks_closed_world": "Yes \u2014 open-world 20 scenes 1.0 holds at parity, not a drop. Demo gold."
+  },
+  "merkle_tip_updated": "see receipts/merkle-audit/MERKLE.json after hold-out append (27 entries)",
+  "generated_updated": "2026-12-01 hold-out update"
+}

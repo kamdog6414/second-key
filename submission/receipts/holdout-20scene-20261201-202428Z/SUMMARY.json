@@ -1,0 +1,10 @@
+{
+  "receipt_dir": "receipts/holdout-20scene-20261201-202428Z",
+  "seed0": 20261202,
+  "n_scenes": 20,
+  "mean_accuracy": 1.0,
+  "total_cost_usd": 0.004146,
+  "envelope_before": 0.89856,
+  "envelope_after": 0.8944138,
+  "ts": "20261201-202428Z"
+}

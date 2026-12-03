@@ -1,0 +1,28 @@
+RECEIPT - ascii video encode - 20261201-163413Z
+Lab: /Users/yourfirstmemory/lab
+Out: /Users/yourfirstmemory/lab/study_resources/images/preview_ascii_video_low.mp4 info {"path": "/Users/yourfirstmemory/lab/study_resources/images/preview_ascii_video_low.mp4", "frames": 70, "fps": 15, "pixels": [640, 288], "grid": [24, 80], "codec": "mp4v", "engine": "cv2", "size_bytes": 302316, "preview": "/Users/yourfirstmemory/lab/study_resources/images/preview_ascii_video_low.png"}
+Config: {'grid': '80x24', 'cell': '8x12', 'pixels': '640x288', 'fps': 15, 'codec': 'mp4v'} charset ' .:-=+*#%@'
+Frames: 70 hold 6 morph 8
+Sources:
+  - forge-tool-ascii_forge.py
+  - turn-4-vault-and-forge-tool
+  - summary-title
+  - turn-2-cathedral-refined
+  - morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined
+  - turn-3-cathedral-angular
+  - turn-1-cathedral-v1-rainbow
+  - morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py
+  - morph turn-2-cathedral-refined->turn-3-cathedral-angular
+  - morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool
+
+Verification:
+  audit_ramp len 10
+  validate frame0 True ok
+
+Hashes:
+  preview_ascii_video_low.mp4 830644b63d13fc88a8230002ab67c33d854981240f5066269963647b8114e30b 302316
+  frames.txt 9892f099a0b44451caae19f93357d437b07f941d85955035ed7fbf47180c3421 11959
+  preview_ascii_video_low.png 64851bf78c39e5a76dfd66e2b4bed99dba42f92c26f691ca5d420e0362d8c84d 3831
+
+Reproduce:
+  python -m ascii_video_encoder.cli build-video --lab /Users/yourfirstmemory/lab --out /Users/yourfirstmemory/lab/study_resources/images/preview_ascii_video_low.mp4

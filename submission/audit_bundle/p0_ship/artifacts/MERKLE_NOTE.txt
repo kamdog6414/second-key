@@ -1,0 +1,10 @@
+MERKLE NOTE - p0-ship receipt copy vs canonical chain
+
+Artifacts MERKLE.{txt,json} + PROV.txt in this folder are the
+17-entry chain as of P0 build time (excluding p0-ship itself,
+to keep the copy byte-stable -- a chain cannot hash itself).
+
+Canonical chain receipts/merkle-audit/ is now 18 entries
+(includes p0-ship) verified True. Re-run:
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+Canonical: 18 entries, verified True (Dec 1 2026 P0 ship).

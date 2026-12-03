@@ -1,0 +1,23 @@
+BUILD VIDEO lab=. out=/tmp/agentic_build_adaptive.mp4 grid=120x48 cell=8x12 fps=30 codec=mp4v
+FORGE ADAPTER - last 4 turns into ascii video
+codec 120x48 charset ' .:-=+*#%@'
+  turn-1-cathedral-v1-rainbow: txt=cathedral.txt exists=True receipt=receipts/cathedral-second-key/RECEIPT.txt exists=True
+    sha 210be1ba867c size 9281
+  turn-2-cathedral-refined: txt=cathedral.txt exists=True receipt=receipts/cathedral-refined-20261201-154229Z/RECEIPT.txt exists=True
+    sha 210be1ba867c size 9281
+  turn-3-cathedral-angular: txt=cathedral_angular.txt exists=True receipt=receipts/cathedral-angular-refined-20261201-154226Z/RECEIPT.txt exists=True
+    sha fb71845000ef size 10521
+  turn-4-vault-and-forge-tool: txt=vault.txt exists=True receipt=receipts/vault-20261201-154229Z/RECEIPT.txt exists=True
+    sha e90b813b034e size 9277
+  forge-tool-ascii_forge.py: txt=ascii_forge.py exists=True receipt=ascii_forge.py exists=True
+    sha 7295f1a8ee36 size 26790
+frames built: 70 (hold=6 morph=8) labels sample ['turn-1-cathedral-v1-rainbow', 'turn-1-cathedral-v1-rainbow', 'turn-1-cathedral-v1-rainbow', 'turn-1-cathedral-v1-rainbow']
+bitrate {"frames": 70, "total_bits": 1935360, "bits_per_frame": 27648.0, "by_ramp": {"ramp20": {"frames": 56, "bits": 1612800}, "ramp10": {"frames": 14, "bits": 322560}}, "note": "fixed-length bits/char; extended=5b (20), fast=4b (10)"}
+sttf {"total": 70, "i_frames": 38, "p_frames": 32, "i_indices": [0, 1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 28, 29, 30, 31, 32, 33, 42, 43, 44, 45, 46, 47, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69], "compression_ratio": 0.5429, "note": "P-frames linearly interpolated from I neighbors; CNN runs on I-frames only"}
+pack/unpack test: 2 -> 2 ok=True
+render config {'grid': '120x48', 'cell': '8x12', 'pixels': '960x576', 'fps': 30, 'codec': 'mp4v'}
+{'path': '/tmp/agentic_build_adaptive.mp4', 'frames': 70, 'fps': 30, 'pixels': (960, 576), 'grid': (48, 120), 'codec': 'mp4v', 'engine': 'cv2', 'size_bytes': 881028}
+preview /tmp/agentic_build_adaptive.png 11366 bytes sha 1cf6d7162774
+RECEIPT ascii_video_encoder/receipts/agentic_build_adaptive-20261201-165716Z
+receipt written ascii_video_encoder/receipts/agentic_build_adaptive-20261201-165716Z/RECEIPT.txt
+BUILD VIDEO done

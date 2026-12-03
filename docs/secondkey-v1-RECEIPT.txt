@@ -1,0 +1,7 @@
+RECEIPT secondkey-v1 — 2026-12-02 01:56 PST
+Additive build of Second Key v1 in ~/lab/secondkey-v1 (+ new ~/lab/ledger). Originals in ~/lab untouched; running apps untouched.
+Zero Ember/Muse API calls. Key never read into output (scan of secondkey-v1 + ledger: 0 hits).
+Tests: python tests/test_pin_rule.py 19/19 OK; swift tests 17/17 PASS; Swift/Python ledger hash parity 82649e8f...
+Build: zsh app/build.sh -> SecondKey.app OK (swiftc 5.7.2); launch smoke: alive 6s, then quit by me; no buttons pressed.
+Ledger: imported 3 v0 lines (v0 copy sha256 df13911f7f9715cdfd1121914ee7fe04258af64d553ec7a03bdb6b13da31147c); chain VERIFIED tip 742af6ff0c638f57828931e584a88e7f9f8e35bd0c2ad4082a3e077ac4ae07c3
+Demo worker dry run (no API): claims leaked into stdout = 0/3.

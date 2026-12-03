@@ -1,0 +1,17 @@
+CMD: python3 -m ascii_video_encoder.cli industry-batch --name cifar10 --n 2 --height 24 --width 80
+RETURNCODE: 0
+---STDOUT---
+{
+  "name": "cifar10",
+  "status": "synthetic_fallback",
+  "n": 2,
+  "H": 24,
+  "W": 80,
+  "labels": [
+    0,
+    0
+  ]
+}
+
+---STDERR---
+

@@ -1,0 +1,8 @@
+{
+  "receipt_dir": "receipts/demo-video-20261201-202532Z",
+  "mp4_sha256": "767ba4b8bb8d759c2424969fa60295dc67f18a0e214f4220f5952f2fa5f9ccce",
+  "png_sha256": "1361baf0459e26efd184db8e1aa14b3b6eb0f1faf48dfebed799fd8edf43f70f",
+  "ts": "20261201-202532Z",
+  "holdout_mean": 1.0,
+  "holdout_cost": 0.004146
+}

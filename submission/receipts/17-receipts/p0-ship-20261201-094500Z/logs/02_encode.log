@@ -1,0 +1,5 @@
+ENCODE grid bypass check H=48 W=120
+  frames for encode 34
+  encoder info {'input': '48x120', 'spatial_dim': 64, 'hidden_dim': 128, 'embed_dim': 128, 'use_gru': True, 'torch': True, 'numpy': True, 'params': 98649, 'backend': 'torch', 'dummy_out': (1, 128)}
+  bypass {'direct_shape': (1, 128), 't_direct_s': 0.006832253999999871, 't_grid_s': 0.00959362199999969, 'bypass': 'grids fed directly, no 8x12 upscale', 'memory_saved_estimate': 'would save 69120 pixels per frame (cell 8x12 vs grid)'}
+  embed shape torch.Size([1, 128])

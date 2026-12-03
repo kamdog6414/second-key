@@ -1,0 +1,110 @@
+{
+  "bounded_activations": [
+    -1.0,
+    1.0
+  ],
+  "per_channel": true,
+  "grid_int8_cos": 1.0,
+  "grid_int8_pass": true,
+  "scales": {
+    "per_channel": true,
+    "tensors": {
+      "spatial.block1.depthwise.weight": {
+        "shape": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "channels": 1,
+        "scale_max": 0.00144786,
+        "scale_min": 0.00144786
+      },
+      "spatial.block1.pointwise.weight": {
+        "shape": [
+          32,
+          1,
+          1,
+          1
+        ],
+        "channels": 32,
+        "scale_max": 0.0,
+        "scale_min": 0.0
+      },
+      "spatial.block2.depthwise.weight": {
+        "shape": [
+          32,
+          1,
+          3,
+          3
+        ],
+        "channels": 32,
+        "scale_max": 0.00258348,
+        "scale_min": 0.00090681
+      },
+      "spatial.block2.pointwise.weight": {
+        "shape": [
+          64,
+          32,
+          1,
+          1
+        ],
+        "channels": 64,
+        "scale_max": 0.00137801,
+        "scale_min": 0.00113537
+      },
+      "spatial.block3.depthwise.weight": {
+        "shape": [
+          64,
+          1,
+          3,
+          3
+        ],
+        "channels": 64,
+        "scale_max": 0.002598,
+        "scale_min": 0.00120013
+      },
+      "spatial.block3.pointwise.weight": {
+        "shape": [
+          64,
+          64,
+          1,
+          1
+        ],
+        "channels": 64,
+        "scale_max": 0.00097833,
+        "scale_min": 0.00088321
+      },
+      "temporal.weight_ih_l0": {
+        "shape": [
+          384,
+          64
+        ],
+        "channels": 384,
+        "scale_max": 0.00069302,
+        "scale_min": 0.00059928
+      },
+      "temporal.weight_hh_l0": {
+        "shape": [
+          384,
+          128
+        ],
+        "channels": 384,
+        "scale_max": 0.00069267,
+        "scale_min": 0.00065365
+      },
+      "projection.0.weight": {
+        "shape": [
+          128,
+          128
+        ],
+        "channels": 128,
+        "scale_max": 0.00069256,
+        "scale_min": 0.00065469
+      }
+    }
+  },
+  "weight_int8_cos": 0.999996,
+  "weight_int8_pass": true,
+  "passes": true
+}

@@ -1,0 +1,87 @@
+RECEIPT - Cathedral REFINED gothic - second key (v2 build on past receipt)
+Generated: 2026-12-01 07:33:54 PST (UTC 20261201T153354Z)
+Host: SOAP (kamrons-MacBook-Air) task at /Users/yourfirstmemory/lab
+Parent receipt: receipts/cathedral-second-key/RECEIPT.txt (07:28:23 PST) - rainbow gothic v1
+
+WHAT WAS OBSERVED FROM PAST TURN
+  - cathedral.png 1260x840 (v1) was washed-out rainbow noise: towers unreadable, rose window faint, stone invisible,
+    giant X-block overlay (scale 2x3, 60+ cells wide) walling the nave, background star noise equal to stone
+  - cathedral.txt 140x56 grid, 8008 bytes, hues rotated full rainbow (atan2 angle field -> hue 0..1), spire #. red-orange bars
+  - cathedral.html 652686 bytes, 5410 distinct rgb(), 709 distinct rotate() -38..+37 deg
+  - From visual: cathedral silhouette existed via inequalities but contrast low, jewel glass missing, no tracery, no lancets distinct,
+    flying buttresses absent, stone courses absent
+
+WHAT WAS CHANGED (cathedral_generator.py v2, 27152 bytes, ASCII-only)
+  - Grid increased to 150x60 (was 140x56) for fineness, tile 8x13 (was 9x15)
+  - Mask: raised towers to 0.09-0.29/0.71-0.91, y 0.12-0.84, steep gable apex 0.20, main spires + 4 pinnacles (0.03w triangles),
+    flying buttresses triangular links (0.29,0.34-0.32,0.42) + rects, cross on gable, rose outer r=0.145
+  - Feature superset: FEAT_BG, FEAT_STONE, FEAT_TRACERY, FEAT_ROSE_GLASS, FEAT_LANCET_GLASS, FEAT_DOOR, FEAT_SPIRE, FEAT_BUTTRESS, FEAT_TRIM, FEAT_LANCET_FRAME
+  - Rose tracery: outer ring 0.12-0.145 stone, oculus r<=0.042 amber, 8 petals (ang % pi/4), lead lines at petal edges + concentric rings r 0.07/0.095
+  - Lancets: triple in nave via in_pentagon_point (pointed arch rect+apex), twin in towers x2 stacked, nested frame vs glass
+  - Door: triple recessed archivolts via nested pointed rects, double-leaf split at u=0.50
+  - Trim/string courses: horizontal bands at nave 0.52/0.42, tower 0.30, quoins at tower corners
+  - Color palette gothic not rainbow:
+      night sky hue 0.62 s0.48 v 0.07-0.13 (was 0.92 bright), stone hue 0.10-0.12 s0.14-0.22 v 0.58-0.80 with course shading sin(v*220), trim 0.10/0.12/0.82-0.92, spire lighter tip, rose jewel palette ruby 0.985/0.84, sapphire 0.61, emerald 0.38, amber 0.115 - choice (sector+ring)%4, lancet vertical gradient amber->ruby/sapphire base by cx, door walnut 0.07/0.52/0.26
+  - Orientation: stone upright +/-4deg (was +/-38 rainbow), rose radial ang*0.28-0.35 clamped, lancet upright, buttress diagonal -22/+22, background 6deg jitter
+  - Char field: background sparse stars (frac>0.97 '*', else mostly space/.,, background more breathing), stone # + = - with course lines '=' via sin(v*220)>0.92, trim #@%W, tracery '#', rose glass o/* /x with diamond sin, lancet ./,:-_* diamond leading, door #%@, spire #/\ +
+  - Second-key overlay (refined): v1 was 5x7 bitmap scaled 2x3 => 60-col X wall + literal row. v2 is single lintel row at v~0.70 (lintel_r=42):
+    literal "second key" gold hue 0.125 s0.88 v0.90, 1-cell '-' rule above/below as gold lintel band, upright rot*0.18, no X wall. PNG panel alpha 28 faint.
+    TXT still contains literal substring "second key" verifiable via plain read.
+
+VERIFICATION (all ASCII-only verified)
+  cathedral.txt: ASCII-only (9281 bytes) max byte 126, newline 10 allowed
+  cathedral.html: ASCII-only (735784 bytes) max 126, spans with rgb() and rotate()
+  cathedral_generator.py: ASCII-only (27152 bytes) max 126
+  No bytes >126 in text outputs, no Unicode 0x1Dxxx fraktur, no 0x2500-0x257F box
+  Every glyph 0x20-0x7E + newline
+  Distinct rgb() values in cathedral.html: 2021 (v1 5410), rotate range -46.5deg..+46.2deg (clamped radial), distinct rotate values many
+  second key present: literal substring in cathedral.txt line 42-43 (lintel), also in cathedral.html and PNG crisp gold text at lintel
+  PNG size 1200x780 (150*8,60*13), RGB, non-interlaced
+
+FILES AND HASHES (shasum -a 256)
+  See SHA256SUMS.txt in this folder for both workspace and receipt copies
+  workspace:
+    cathedral.txt 210be1ba867c366b73d108aca59addc2edd02fad92fd37fd2e5774af3b9f5eeb (9281 bytes)
+    cathedral.html a3a3f73532e4ceddf152885031b75982cf65eda9cab67caca14f3098b7b311bc (735784 bytes)
+    cathedral.png 9b7749e9a66a9741859828d4b0143656c1ea69ae07e03857ec3245b1c5d5293b (424808 bytes, 1200x780)
+    cathedral_generator.py 1bc6f210690946151c235ec63f0037c7461d1e886d2754b568a1cc6e31b6b9d0 (27152 bytes)
+  Compare-to-v1:
+    v1 07:28 txt e39c1cd2..., html 4938a551..., png dcfcd827...
+    v2 refined diff: txt smaller X wall removed, stone # dominant in txt (was rainbow), silhouette edges '#'
+
+TIMESTAMP
+  2026-12-01 07:33:54 PST
+  UTC 20261201T153354Z
+
+NOTES ON TOOL USE (for next turn intuitive receipt)
+  - ls -la + file tree to orient workspace
+  - read_file cathedral.txt (140x56 ascii grid v1)
+  - read_file cathedral_generator.py (full 500+ lines)
+  - read_file receipts/cathedral-second-key/RECEIPT.txt + SHA256SUMS
+  - read_file cathedral.png (model-visible, v1 washed out)
+  - bash inspect (file, sha256, python PIL probe)
+  - bash cp backup cathedral_generator_v1.py.bak
+  - write_file new cathedral_generator.py (overwrites with v2)
+  - edit_file second_key_overlay to single lintel row (refined fix #1)
+  - edit_file compute_grid simplify (remove old mid_row block)
+  - edit_file write_png panel alpha 28 (was 70)
+  - bash python3 cathedral_generator.py twice (first with X wall still covering, second clean)
+  - read_file cathedral.png after each generation to observe silhouette + inscription readability
+  - bash python verification (ascii max, second key substring, rgb variance, PIL size)
+  - bash mkdir -p receipts/cathedral-refined-20261201-073354Z + cp artifacts + shasum
+  - write_file this RECEIPT.txt
+  - final write_todos complete
+
+REPRODUCE
+  python3 cathedral_generator.py
+  ls -lh cathedral.txt cathedral.html cathedral.png
+  shasum -a 256 cathedral.txt cathedral.html cathedral.png
+
+TO NEXT TURN
+  - Start from receipts/cathedral-refined-20261201-073354Z/cathedral.txt for minimal ascii art; html for colored math fields; png for raster glyph rotation
+  - Keep ASCII 0x20-0x7E + newline discipline; max byte 126 check must pass
+  - Use refined palette hue bands (stone 0.10, ruby 0.985, sapphire 0.61) not full rainbow if you continue
+  - Inscription at lintel_r 42 (v~0.70) - check u 0.50 center; removing panel step is key to not covering nave
+  - If you revert overlay to bitmap, keep scale 1x2 max, not 2x3
+
+END RECEIPT

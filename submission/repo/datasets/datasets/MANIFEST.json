@@ -1,0 +1,72 @@
+{
+  "generated": "2026-12-01T00:00:00Z",
+  "grid": "48x120",
+  "frames_total": 70,
+  "scenes": 5,
+  "gop": {
+    "hold": 6,
+    "morph": 8,
+    "i_frames": 38,
+    "p_frames": 32,
+    "summary_frames": 8
+  },
+  "labels": {
+    "unique": 10,
+    "structured": "scene,is_hold,is_morph,alpha,second_key,tool,frame_index,label",
+    "string_file": "labels_encoder_120x48.json",
+    "structured_jsonl": "labels_structured.jsonl",
+    "structured_json": "labels_encoder_120x48_structured.json",
+    "holds": 30,
+    "morphs": 32,
+    "summary": 8
+  },
+  "matrices_npy": {
+    "encoder_120x48": [
+      70,
+      48,
+      120
+    ],
+    "legacy_150x60": [
+      70,
+      60,
+      150
+    ]
+  },
+  "frames_txt": {
+    "encoder": "frames_encoder_120x48.txt (70 frames, verified roundtrip)",
+    "legacy": "frames_legacy_150x60.txt"
+  },
+  "onnx": {
+    "path": "outputs/encoder_opt.onnx",
+    "bytes": 401943,
+    "opset": 17,
+    "checker": "passed"
+  },
+  "replay_sha_70f": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+  "files": {
+    "ascii_video_matrices_encoder_120x48.npy": {
+      "bytes": 1612928,
+      "sha256": "322ed511cd4948ac182816cf4fbb82efab923fafe77968a72a2767c55ca3ad15"
+    },
+    "ascii_video_matrices_legacy_150x60.npy": {
+      "bytes": 2520128,
+      "sha256": "d309342a775526d8a385b25da1c385459a9eb1072907efeca857d36d15017df6"
+    },
+    "labels_structured.jsonl": {
+      "bytes": 16058,
+      "sha256": "b2b6eae9482812b142d682757dc864d77c00eda048cf8900b6b8f03911804206"
+    },
+    "labels_encoder_120x48_structured.json": {
+      "bytes": 23990,
+      "sha256": "fda1081e08b969161816b8b60bedd90b9ce680a41c42391d5025a62ed53ff9e7"
+    },
+    "labels_encoder_120x48.json": {
+      "bytes": 3160,
+      "sha256": "c838431b4b51c7ca4a4ec2a5d12c71209412b0f72fb2ec687548dc7f9497c8ac"
+    },
+    "frames_encoder_120x48.txt": {
+      "bytes": 406630,
+      "sha256": "0d13662b4407bb3df5c856a0a44f2266de3e9faca99213b933abc9eab75cd1cf"
+    }
+  }
+}

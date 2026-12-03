@@ -1,0 +1,22 @@
+{
+  "receipt_dir": "receipts/packaging-submission-20261201-202049Z",
+  "ts": "20261201-202049Z",
+  "total_files": 436,
+  "total_bytes": 39871773,
+  "merkle_pre_tip": "d391dab8b0054eb620d9fca64cec8b44d279fb19f54953e77c32b16f406090c2",
+  "merkle_pre_entries": 25,
+  "readme_sha256": "ec9ab3537b488b6fbd953fc739ed7b54d74a6cbdff5053836379e437b9c82b1a",
+  "trace_sha256": "3e0c1c4cf53f244b422a2aad7232f26542e8fbe663a42ac3fc8076b70093e43d",
+  "envelope_usd": 0.9,
+  "live_usd": 0.001443,
+  "remaining_usd": 0.898557,
+  "replay_sha": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+  "encoder_params": 98649,
+  "encoder_grid": "48x120",
+  "encoder_onnx_bytes": 401943,
+  "sequence": [
+    "packaging relay now (this receipt)",
+    "fresh 20-scene hold-out ~$0.004",
+    "demo video last"
+  ]
+}

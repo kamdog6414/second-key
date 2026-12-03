@@ -1,0 +1,22 @@
+CMD: python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+RETURNCODE: 0
+---STDOUT---
+charset density (10): ' .:-=+*#%@'
+  ' ' -> 0.000 ascii 32
+  '.' -> 0.111 ascii 46
+  ':' -> 0.222 ascii 58
+  '-' -> 0.333 ascii 45
+  '=' -> 0.444 ascii 61
+  '+' -> 0.556 ascii 43
+  '*' -> 0.667 ascii 42
+  '#' -> 0.778 ascii 35
+  '%' -> 0.889 ascii 37
+  '@' -> 1.000 ascii 64
+charset extended (20): ' .,;:~-=+*/\\<>#%@&MW'
+
+Codec stats: {'height': 48, 'width': 120, 'charset': ' .:-=+*#%@', 'charset_len': 10, 'delimiter': "'\\n\\n'", 'lookup_sample': {' ': 0.0, '.': 0.111, ':': 0.222, '-': 0.333, '=': 0.444}}
+validate: (True, 'ok')
+matrix 48x120 first row [0.0, 0.1111111111111111, 0.0, 0.1111111111111111, 0.0]
+
+---STDERR---
+

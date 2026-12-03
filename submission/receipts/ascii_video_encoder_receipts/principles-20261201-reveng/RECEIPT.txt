@@ -1,0 +1,8 @@
+RECEIPT - ascii video principles reverse engineering - 20261201-161715Z
+Basis: local ascii_video_encoder only, no streaming service reproduction
+Principles doc: ascii_video_encoder/PRINCIPLES.md (8391 bytes, sha 917e8040...)
+Verification: audit+encode+train-demo+export-onnx all pass
+Encoder: 98649 params, torch backend, dummy_out (1,128), onnx opset 17 checker passed
+Video: 70 frames, 960x576 (120x48 grid, 8x12 cell), mp4v, 881028 bytes, sha 767ba4b8...
+Second key: receipts/cathedral-second-key/RECEIPT.txt (140x56 grid, 8008 bytes txt, ASCII-only max 126, 5410 rgb, 709 rotate)
+Reproduce: python3 -m ascii_video_encoder.cli audit --height 48 --width 120

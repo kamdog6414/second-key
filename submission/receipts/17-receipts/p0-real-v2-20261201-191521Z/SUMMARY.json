@@ -1,0 +1,48 @@
+{
+ "benchmark": "outputs/past-turn-benchmark-graph.html (85647ed8ba5c259234967a3c9b6acac430da047827b23507a944223412fbd75b) — Asked 10.0 / Delivered 7.0 / Gap 3.0",
+ "benchmark_v1_heldout": {
+  "ckpt": "outputs/p0_real_train/encoder_ckpt.pt",
+  "ckpt_sha256": "941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06",
+  "heldout_test_batch_512": {"embed_std_per_dim_mean": 0.4462091326713562, "pairwise_cos_mean": 0.7108628153800964, "discrimination_gap": 0.04707854986190796},
+  "train_256_gap": 0.058019936084747314,
+  "loss_final": 0.12989820539951324,
+  "loss_best": 0.0859181210398674,
+  "grid_int8_cos_heldout": 0.9999992847442627,
+  "weight_int8_cos_heldout": 0.999939,
+  "source": "receipts/p0-real-cifar10-20261201-182540Z/SUMMARY.json + reproduced via /tmp/eval_heldout.py (exact match)"
+ },
+ "v2": {
+  "tool": "python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2",
+  "ckpt": "outputs/p0_real_train_v2/encoder_ckpt.pt",
+  "ckpt_bytes": 467108,
+  "ckpt_sha256": "656c88d958293260fb2dcd23d1512862668732027a5607f253ee887499e9d7b2",
+  "objective": "0.5*recon + 0.3*supervised-contrastive (same as v1; only steps 200->800)",
+  "seed": 42,
+  "loss_first": {"step": 0, "loss": 0.4079, "recon": 0.0549, "cont": 1.2681},
+  "loss_last": {"step": 799, "loss": 0.03135254234075546, "recon": 0.026634134352207184, "cont": 0.060118239372968674},
+  "loss_best": 0.0296858549118042,
+  "trained_train256": {"embed_std_per_dim_mean": 0.39621415734291077, "pairwise_cos_mean": 0.6436524987220764, "discrimination_gap": 0.08468526601791382},
+  "train_512": {"embed_std_per_dim_mean": 0.39497554302215576, "pairwise_cos_mean": 0.6462699174880981, "discrimination_gap": 0.07912081480026245},
+  "heldout_test_batch_512": {"embed_std_per_dim_mean": 0.3978702127933502, "pairwise_cos_mean": 0.6471567749977112, "pairwise_cos_std": 0.18710963428020477, "within_cos_mean": 0.7152643203735352, "between_cos_mean": 0.639633297920227, "discrimination_gap": 0.0756310224533081},
+  "quant_train_grid_min": 0.9999923706054688,
+  "quant_heldout_grid_mean": 0.9999983310699463,
+  "quant_heldout_grid_min": 0.999993085861206,
+  "weight_int8_cos_heldout": 0.999898,
+  "weight_int8_cos_train": 0.99985,
+  "quant_report_fp32_vs_int8": 0.999999
+ },
+ "meet_exceed": {
+  "criterion": "held-out gap > 0.047 AND held-out grid INT8 > 0.99 AND loss final < 0.1299 (graph she box)",
+  "heldout_gap": {"v1": 0.04707854986190796, "v2": 0.0756310224533081, "delta_abs": 0.02855252259140016, "delta_rel_pct": 60.6, "passes": true},
+  "grid_int8_heldout": {"v1": 0.9999992847442627, "v2": 0.9999983310699463, "passes": true},
+  "weight_int8_heldout": {"v1": 0.999939, "v2": 0.999898, "passes": true},
+  "loss_final": {"v1": 0.12989820539951324, "v2": 0.03135254234075546, "delta": -0.098545662859, "passes": true},
+  "verdict": "EXCEED on all three legs. V2 improves held-out discrimination by 60% while keeping INT8 deployment margin (degradation ~1.7e-06). Category #6 delivered moves from 6 toward 8 (remaining gap: tool-join still None, gaps still <0.1, no flywheel/FAISS yet)."
+ },
+ "data": "CIFAR-10 (same tarball 170498071 sha 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce): train data_batch_1..5 (never test for training) -> BT.601 -> bilinear 32->48x120; held-out test_batch evaluated, never trained",
+ "reproduce": [
+  "python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2",
+  "python3 /tmp/eval_heldout.py outputs/p0_real_train_v2/encoder_ckpt.pt  (or receipts/p0-real-v2-*/eval_heldout.py)"
+ ],
+ "api_key_note": "Live API key placement noted by owner. P0-real path is key-free (CIFAR + local torch). Ember CLI has no --live path (local eval only), so no live-key claim is made from this receipt."
+}

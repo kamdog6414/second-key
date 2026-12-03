@@ -1,0 +1,8 @@
+CMD: python3 -m ascii_video_encoder.cli structure-labels --infile study_resources/datasets/labels_encoder_120x48.json --out /Users/yourfirstmemory/lab/receipts/foundation-20261201-185642Z/labels_structured.jsonl
+RETURNCODE: 0
+---STDOUT---
+structured 70 -> 70 rows to /Users/yourfirstmemory/lab/receipts/foundation-20261201-185642Z/labels_structured.jsonl
+Counter({(False, True): 32, (True, False): 30, (False, False): 8})
+
+---STDERR---
+

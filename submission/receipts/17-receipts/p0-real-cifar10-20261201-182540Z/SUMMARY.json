@@ -1,0 +1,68 @@
+{
+ "date_correction": "Entire build is 2026-12-01 (today). P0 ship ~09:44 PST today. Nothing was yesterday.",
+ "ckpt_sha256": "941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06",
+ "tarball": {
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "bytes": 170498071,
+  "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "path": "data/cifar10/cifar-10-python.tar.gz"
+ },
+ "training": {
+  "tool": "p0_cifar_real.py train --steps 200 --batch 32 --t 4",
+  "data": "CIFAR-10 train 50k (data_batch_1..5) -> BT.601 -> bilinear 32->48x120",
+  "objective": "0.5*recon + 0.3*supervised-contrastive",
+  "loss_first": {
+   "step": 0,
+   "loss": 0.40786874294281006,
+   "recon": 0.054863639175891876,
+   "cont": 1.2681230306625366,
+   "lr": 0.0
+  },
+  "loss_last": {
+   "step": 199,
+   "loss": 0.12989820539951324,
+   "recon": 0.030107716098427773,
+   "cont": 0.3828144967556,
+   "lr": 6.834750376549792e-08
+  },
+  "best_loss": 0.0859181210398674
+ },
+ "untrained": {
+  "n": 256,
+  "embed_std_per_dim_mean": 0.00410397769883275,
+  "pairwise_cos_mean": 0.9999395608901978,
+  "pairwise_cos_std": 8.030173921724781e-05,
+  "within_cos_mean": 0.9999442100524902,
+  "between_cos_mean": 0.9999391436576843,
+  "discrimination_gap": 5.066394805908203e-06
+ },
+ "trained": {
+  "n": 256,
+  "embed_std_per_dim_mean": 0.43967515230178833,
+  "pairwise_cos_mean": 0.7147015333175659,
+  "pairwise_cos_std": 0.1604732722043991,
+  "within_cos_mean": 0.7668466567993164,
+  "between_cos_mean": 0.7088267207145691,
+  "discrimination_gap": 0.058019936084747314
+ },
+ "heldout_test_batch_512": {
+  "embed_std_per_dim_mean": 0.4462091326713562,
+  "pairwise_cos_mean": 0.7108628153800964,
+  "discrimination_gap": 0.04707854986190796
+ },
+ "quant_trained": {
+  "grid_int8_cos_mean": 0.9999994039535522,
+  "grid_int8_cos_min": 0.9999977350234985,
+  "fp32_norm_mean": 10.049080848693848,
+  "int8_norm_mean": 10.049023628234863
+ },
+ "quant_untrained": {
+  "grid_int8_cos_mean": 1.0,
+  "grid_int8_cos_min": 0.9999998211860657,
+  "fp32_norm_mean": 11.264921188354492,
+  "int8_norm_mean": 11.264921188354492
+ },
+ "weight_int8_cos_trained": 0.99994,
+ "weight_int8_cos_untrained": 0.999997,
+ "verdict": "PASS: trained encoder is input-sensitive (std 0.004->0.44, gap 5e-06->0.058 train / 0.047 held-out) and INT8 still passes (grid 0.999999, weight 0.99994) on trained weights \u2014 deployment claim now meaningful, not vacuous."
+}

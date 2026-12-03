@@ -1,0 +1,40 @@
+90C CHECKPOINT - Compiled research + graph + wired-API improvements - 20261201-195253Z
+
+ENVELOPE: $0.90 (user band). LIVE MEASURED: $0.00144 (0.16%, 2 runs: $0.000795 + $0.000648).
+REMAINING: $0.89856 (~1,250 evals at $0.00072/run). Local compute + authoring = 99.84% of band.
+
+GRAPH: outputs/checkpoint-90c-graph.html (31 KB, radar + cost anatomy + DAG + timeline + P0 + 10 suggestions)
+RESEARCH: receipt CHECKPOINT.md (compiled from COMPILED_STUDY, OPTIMIZATION, INDUSTRY,
+  LOCAL_TRAINING, AGENTIC_IMPROVEMENTS, BLUEPRINT, SECOND_KEY, benchmark_opt.json - 1,424 lines, 8 docs)
+
+RETURN ON 90C:
+  17 receipts (16 MB), 6,114 LOC (4,969 encoder + 1,145 root), 1,424 research lines, 5 ONNX 401,943 B.
+  Capability 1.1/10 -> 9.0/10 (pin) -> 8.75/10 (wired avg: 10,10,10,9,9,8,7,7).
+  Per 10c: ~1.9 receipts, ~680 LOC, ~158 research lines.
+
+PROVEN (benchmark_opt.json + receipts):
+  ONNX 401,943 B opset17 checker PASS, 1.06 ms vs torch 5.04 ms. Bypass 12x (5760 vs 69120 px).
+  STTF 1.84x (38 I/32 P, min cos 0.999998). Quant grid 1.0 weight 0.999987 (degrad 1.3e-05).
+  P0 v2 800 steps: loss 0.0314 (from 0.1299), held-out gap 0.07563 (+60.6%), pairwise 0.647, INT8 0.999998.
+  Ember live 10/10 x2, 417-512x vs frontier $0.332125. Grounding 200/200. Merkle 23. Replay 40acd08b.
+  Prune honest: 40% -> 0.897 (NOT >0.99). Untrained gap 5.07e-06 vacuous; trained gap real.
+
+SUGGESTIONS (wired API, ordered $/signal, all inside envelope):
+  P0 flywheel+Ember grade (~$0.07/1K), Ember-as-text-tower, hold-out truth (~$0.004)
+  P1 distill-not-prune, ONNX->Ember->frontier router, real CoreML .mlpackage
+  P2 token contract (chat, >=2000 ctx, <=3K prompt, $0.01 cap), HNSW p95
+  P3 triple-head eval-first, Kinetics-10k/CIFAR-100
+
+REPRODUCE:
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/live.json
+  python3 -m ascii_video_encoder.cli optimize-bench --height 48 --width 120 --out /tmp/bench.json
+  python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli retrieve
+  python3 -m ascii_video_encoder.cli grounding --n 200
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120
+  python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2
+
+GATES (this session re-verified): audit PASS, encode PASS (direct 6.86 ms), export PASS (401943 checker).

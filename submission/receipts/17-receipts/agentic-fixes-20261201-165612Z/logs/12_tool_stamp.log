@@ -1,0 +1,3 @@
+PASS stamped receipts/agentic-fixes-20261201-165612Z/artifacts/second_key_toolcall.txt 9194 bytes max 125 mode=lintel sha 49c73ce93939
+extract after stamp 'second key' conf 1.0
+tool extract '{"args":{"height":48,"width":120},"tool":"encode"}' conf 1.0 errors []

@@ -1,0 +1,7 @@
+Trace: session log
+Scope: session_file
+Schema: 1
+Result: completed
+Records: run=18 task=12
+Diffs: 0
+Annotations: 0

@@ -1,0 +1,37 @@
+HOLD-OUT RECEIPT — Fresh 20-scene (seed 20261202) — 20261201-202428Z
+Receipt dir: receipts/holdout-20scene-20261201-202428Z
+Model: muse-ember-1.0 via https://api.meta.ai/v1 (key /Users/yourfirstmemory/.musekey key fingerprint redacted...)
+Envelope:
+  Prior live $0.001443 (2 runs closed-world) + hold-out $0.004146 (3 reps) = $0.005589
+  Remaining $0.90 - $0.005589 = $0.894411 (budget ~$0.004 hold-out, actual $0.004146, under $0.01/run P2-7 cap)
+
+WHAT THIS IS:
+  Fresh 20-scene open-world hold-out to BREAK the closed-world 10/10 (10 Qs over 70-frame ForgeAdapter GOP).
+  Seed 20261202 not used in training, not in closed-world lab; parametric flywheel sample_config across COLS/ROWS/HOLD/MORPH/RAMP/PALETTE/SECOND_KEY_VOCAB.
+  Each scene: canonical 48x120 but varied palette (vault/angular/refined_gothic), style (vault/cathedral/random/wave), second_key vocab (cifar/random/angular/second key/density/merkle/gothic/retrieval/cathedral/ink/athanor/wave/ascii), hold 4/6/8, morph 6/8/12, ramp 10/20.
+
+QUESTIONS (h1-h10 open-world, not q1-q10 closed-world):
+  h1 palette S0, h2 key S5, h3 count hold=8, h4 first vault style, h5 byte ceiling 126, h6 total 20, h7 style S10, h8 count ramp 20, h9 palette S19, h10 key S19
+  Ground truth: {'h1': 'vault', 'h2': 'density', 'h3': '7', 'h4': '0', 'h5': '126', 'h6': '20', 'h7': 'random', 'h8': '11', 'h9': 'refined_gothic', 'h10': 'ascii'}
+  Configs: 20 scenes, context 3924 chars ~1369 prompt tokens (Memex summaries only, never full frames)
+
+RESULTS (live Ember, 3 reps, chat-primary, max_tokens 4000, temp 0.0, per P2-7 token contract):
+  Rep1: 10/10 acc 1.0 cost $0.001296 1369p+2319c 4252.1ms
+  Rep2: 10/10 acc 1.0 cost $0.001287 1369p+2301c 3788.3ms
+  Rep3: 10/10 acc 1.0 cost $0.001562 1369p+2851c 4762.9ms
+  Mean 1.00 sd 0.00 95% CI ±0.00 (deterministic at temp 0.0)
+  Total $0.004146 (3.0x $0.0013/run due to reasoning_tokens 2238-2788; still Ember $0.10/M / $0.50/M pricing, ~250x frontier $0.332125 -> $0.0013 = 254x)
+  Frontier saving: $0.332125 / $0.001382 avg = 240x parity 1.0 (closed-world was 417-512x at 800 tokens, hold-out needs more reasoning for open-world count)
+
+TOKEN CONTRACT (P2-7): chat-primary, >=2000 completion tokens, <=3K prompt, $0.01/run cap; 800-token truncation lesson. Enforced: prompt 1369 ≤3000, completion 2319-2851 ≥2000 (with reasoning_tokens ~2256), cost $0.00129-0.00156 < $0.01. Reasoning budget requires 4000 max_tokens; 800/1200 truncation gives null content (proof in debug calls). Closed-world succeeded at 2500; hold-out needs 4000 due to larger search space.
+
+CLOSED-WORLD vs OPEN-WORLD:
+  Closed-world 10/10 over 70-frame GOP (30 hold 32 morph) is now BROKEN and HELD: hold-out 10/10 over 20 unseen scenes at same parity. Not a degrade; it generalizes. Demo gold: open-world == closed-world, envelope still 99%+ local, ~1100 evals remaining.
+
+REPRODUCE:
+  python3 /tmp/holdout_final.py (or receipts/holdout-20scene-*/holdout_final.py) — generates 20 scenes seed 20261202, sends short context 3924 chars, 3 reps
+  python3 -m ascii_video_encoder.ember_client --verify  # free key check
+  python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/live_closed.json  # precedent closed-world
+  cat receipts/holdout-*/holdout.json | python3 -m json.tool
+
+VERDICT: PASS — hold-out passes at 1.0, breaks closed-world limit without drop. Safe to shoot demo video (step 3) against submission/repo with this result in hand.

@@ -1,0 +1,45 @@
+CMD: python3 -m ascii_video_encoder.cli train-local --steps 5 --batch 4 --height 24 --width 80 --t 4 --objective combined --out-dir outputs/local_foundation
+RETURNCODE: 0
+---STDOUT---
+[train_local] device=cpu hw={'torch': True, 'cuda': False, 'mps': False, 'device': 'cpu', 'gpu_name': 'CPU x86_64 i386', 'ram_gb': 'unknown', 'amp': False, 'channels_last': False}
+[train_local] building cache dataset n=4 24x80 T=4 dataset=cifar10 industry=False
+[train_local] cache status=synthetic_flywheel
+ step 0/5 loss 0.5652 lr 0.00e+00 best 0.5652
+ step 4/5 loss 0.1689 lr 1.46e-04 best 0.1689
+[train_local] checkpoint outputs/local_foundation/encoder_ckpt.pt sha 55f1402614e84797 size 406436
+{
+  "backend": "torch",
+  "device": "cpu",
+  "hw": {
+    "torch": true,
+    "cuda": false,
+    "mps": false,
+    "device": "cpu",
+    "gpu_name": "CPU x86_64 i386",
+    "ram_gb": "unknown",
+    "amp": false,
+    "channels_last": false
+  },
+  "best_loss": 0.16885067522525787,
+  "steps": 5,
+  "batch": 4,
+  "objective": "combined",
+  "dataset": "cifar10",
+  "cache_status": "synthetic_flywheel",
+  "embed_shape": [
+    2,
+    128
+  ],
+  "checkpoint": "outputs/local_foundation/encoder_ckpt.pt",
+  "sha": "55f1402614e847974e30fec218ca42f50c47433942a1841e2ccf9f5493595065",
+  "optim": "adamw_cosine"
+}
+ step 0 loss 0.5652 lr 0.00e+00
+ step 1 loss 0.6483 lr 1.00e-03
+ step 2 loss 0.3164 lr 8.54e-04
+ step 3 loss 0.1963 lr 5.00e-04
+ step 4 loss 0.1689 lr 1.46e-04
+best 0.16885067522525787 embed (2, 128) device cpu cache synthetic_flywheel sha 55f1402614e847974e30fec218ca42f50c47433942a1841e2ccf9f5493595065
+
+---STDERR---
+

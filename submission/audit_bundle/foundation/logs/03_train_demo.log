@@ -1,0 +1,11 @@
+CMD: python3 -m ascii_video_encoder.cli train-demo --steps 3 --height 24 --width 80
+RETURNCODE: 0
+---STDOUT---
+TRAIN demo
+step 0 loss 0.0696
+step 1 loss 1.3286
+step 2 loss 0.0630
+{'backend': 'torch', 'losses': [{'step': 0, 'loss': 0.06957720220088959}, {'step': 1, 'loss': 1.328611969947815}, {'step': 2, 'loss': 0.06300028413534164}], 'embed_shape': (2, 128), 'dataset': 4}
+
+---STDERR---
+

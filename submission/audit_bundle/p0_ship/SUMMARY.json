@@ -1,0 +1,66 @@
+{
+  "receipt_dir": "receipts/p0-ship-20261201-094500Z",
+  "f0_trajectory": {
+    "frames": 70,
+    "encoder_npy": [
+      70,
+      48,
+      120
+    ],
+    "legacy_npy": [
+      70,
+      60,
+      150
+    ],
+    "holds": 30,
+    "morphs": 32,
+    "summary": 8,
+    "replay_sha": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+    "replay_match": true
+  },
+  "merkle_entries": 17,
+  "merkle_verified": true,
+  "sttf": {
+    "compression": 1.84,
+    "min_cos_p": 0.999998,
+    "passes": true,
+    "mode": "embed-lerp + grid-lerp"
+  },
+  "adaptive": {
+    "total_bits": 1935360,
+    "vs_all20_saving": 0.04,
+    "by_scene": "cathedral/vault ramp20, forge/summary ramp10"
+  },
+  "vectorized": {
+    "gate": "batch>100",
+    "batch150_identical": true
+  },
+  "int8": {
+    "grid_cos": 1.0,
+    "weight_cos": 0.999996,
+    "passes": true,
+    "fp32_bytes": 401943,
+    "dyn_int8_bytes": 343885,
+    "checker": "passed",
+    "flags": "--int8 --per-channel",
+    "bounded": [
+      -1.0,
+      1.0
+    ]
+  },
+  "grounding_1k": {
+    "n": 1000,
+    "hits": 1000,
+    "accuracy": 1.0
+  },
+  "retrieval": {
+    "self_first_is_self": true,
+    "top_similarity": 1.0
+  },
+  "benchmark": {
+    "params": 98649,
+    "onnx_bytes": 401943,
+    "torch_ms": 5.04,
+    "onnx_ms": 1.06
+  }
+}

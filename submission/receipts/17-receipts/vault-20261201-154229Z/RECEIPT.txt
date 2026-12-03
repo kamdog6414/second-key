@@ -1,0 +1,42 @@
+RECEIPT - vault - ascii forge automated creation/check
+Generated: 2026-12-01 07:42:29 PST (UTC 20261201-154229Z)
+Host: SOAP task at /Users/yourfirstmemory/lab
+Generator: vault_generator.py params COLS=150 ROWS=60 TILE 7x11 WORD=angular theme=angular
+
+WHAT WAS OBSERVED FROM PAST TURNS (reflected)
+  - v1 cathedral-second-key: rainbow hue sweep 5410 rgb, 709 rotates, X-wall overlay 60 cols, washed contrast
+  - v2 refined: 150x60, 2021 rgb, -46..+46 deg, lintel single row "second key" gold, gothic palette stone 0.10 ruby/sapphire/amber
+
+WHAT WAS CHANGED BY FORGE
+  - Scaffolded vault_generator.py from template angular with COLS/ROWS and inscription 'angular'
+  - Preserved pure ASCII 0x20-0x7E + newline, CHARSET, field_char/color/orientation math fields, deterministic
+
+VERIFICATION (automated ascii_forge check)
+  vault_generator.py: ASCII-only 27201 bytes max 126
+  vault.txt: ASCII-only 9277 bytes max 126
+  vault.html: ASCII-only 730953 bytes max 126
+  distinct rgb 1911 distinct rot 567 range -48.4..48.1
+  PASS PNG vault.png: 1050x660 RGB expected 1050x660 ok=True
+  inscription 'angular' present in TXT True
+
+FILES AND HASHES
+  vault_generator.py f4b474a13d90cb42ebca1795507fde6ede0ee6153a92e15a8429a9101c9285ed (27201 bytes)
+  vault.txt e90b813b034e8852304816ff6bc169f9731c42285d9945454f1271e1e0573504 (9277 bytes)
+  vault.html 421f51fcd42709be3e46fe2d112079049cc23cd3979c85b92095442790921795 (730953 bytes)
+  vault.png 74a070f226f3979996d877811b6845b0ab5bf1b34f99ae4be76535834e920292 (422407 bytes)
+  cathedral.txt 210be1ba867c366b73d108aca59addc2edd02fad92fd37fd2e5774af3b9f5eeb (9281 bytes)
+  cathedral.html a3a3f73532e4ceddf152885031b75982cf65eda9cab67caca14f3098b7b311bc (735784 bytes)
+  cathedral.png 9b7749e9a66a9741859828d4b0143656c1ea69ae07e03857ec3245b1c5d5293b (424808 bytes)
+  cathedral_angular.txt fb71845000ef3699df3bc149b234eea70ec16e6115a0fbda3ce7445f67e13127 (10521 bytes)
+  cathedral_angular.html 0e61d226536dd01d87b912530c3bd3ba5107d5e86b86f29459c9391870d31381 (830701 bytes)
+  cathedral_angular.png 6276845a2aafc8d89ead8202f95e8e3052d374eb1eeb6b003d21d51fade9d5b1 (460086 bytes)
+
+TIMESTAMP
+  2026-12-01T15:42:29.736357Z
+
+REPRODUCE
+  python3 vault_generator.py
+  python3 ascii_forge.py check --gen vault_generator.py
+  python3 ascii_forge.py receipt --gen vault_generator.py --name vault
+
+END RECEIPT

@@ -1,0 +1,8 @@
+=== second_key_tool audit ===
+codec linked: True charset_density len 10 extended 20
+config cols=150 rows=60 mode=lintel scale=1
+overlay bitmap nonzero cells 139
+lintel row 42 '          second key          '
+lintel extract 'second key' confidence 1.0
+bitmap extract 'SECOND KEY' conf 1.0 errors []
+OK audit

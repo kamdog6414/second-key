@@ -1,0 +1,33 @@
+{
+ "frames": 70,
+ "labels": 70,
+ "self_top3": [
+  {
+   "rank": 0,
+   "index": 0,
+   "similarity": 1.0,
+   "label": "turn-1-cathedral-v1-rainbow"
+  },
+  {
+   "rank": 1,
+   "index": 1,
+   "similarity": 1.0,
+   "label": "turn-1-cathedral-v1-rainbow"
+  },
+  {
+   "rank": 2,
+   "index": 2,
+   "similarity": 1.0,
+   "label": "turn-1-cathedral-v1-rainbow"
+  }
+ ],
+ "cathedral_top6_labels": [
+  "turn-1-cathedral-v1-rainbow",
+  "turn-1-cathedral-v1-rainbow",
+  "turn-1-cathedral-v1-rainbow",
+  "turn-1-cathedral-v1-rainbow",
+  "turn-1-cathedral-v1-rainbow",
+  "turn-1-cathedral-v1-rainbow"
+ ],
+ "self_first_is_self": true
+}

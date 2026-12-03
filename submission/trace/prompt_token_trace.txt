@@ -1,0 +1,49 @@
+ASCII VIDEO ENCODER — PROMPT/TOKEN TRACE EXPORT (2026-12-01)
+Model: muse-ember-1.0 via https://api.meta.ai/v1
+Key: /Users/yourfirstmemory/.musekey (key fingerprint redacted..., 49 bytes, 0600)
+Envelope: $0.90 band; measured $0.00144 (0.16%, 2 runs); remaining $0.89856 (~1250 evals @ $0.00072/run)
+
+CALL 1 (ember_live_v2.json)
+  prompt_tokens=2378 completion_tokens=1114 cost=$0.000795 latency=2546.7ms accuracy=10/10
+  prompt preview: You are a closed-world VQA over an ASCII video of 70 frames at 120x48.
+Scenes: turn-1-cathedral-v1-rainbow (holds 0-5, morph 6-13), turn-2-cathedral-refined (holds 14-19, morph 20-27), turn-3-cathedral-angular (holds 28-33, morph 34-41), turn-4-vault-and-forge-tool (holds 42-47, morph 48-55), forge-tool-ascii_forge.py (holds 56-61, morph 62-69) and final summary-title at 69. Total holds=30 morphs=32 summary=1. Final frame label is summary-title.
+ASCII byte ceiling is 126 (tilde ~) max. Second key text is literally 'second key' stamped on hold frames.
+Sample ASCII: FRAME 0 (turn-1-cathedral-v1-...
+
+CALL 2 (ember_live_final.json)
+  prompt_tokens=2378 completion_tokens=820 cost=$0.000648 latency=2008.9ms accuracy=10/10
+  prompt preview: You are a closed-world VQA over an ASCII video of 70 frames at 120x48.
+Scenes: turn-1-cathedral-v1-rainbow (holds 0-5, morph 6-13), turn-2-cathedral-refined (holds 14-19, morph 20-27), turn-3-cathedral-angular (holds 28-33, morph 34-41), turn-4-vault-and-forge-tool (holds 42-47, morph 48-55), forge-tool-ascii_forge.py (holds 56-61, morph 62-69) and final summary-title at 69. Total holds=30 morphs=32 summary=1. Final frame label is summary-title.
+ASCII byte ceiling is 126 (tilde ~) max. Second key text is literally 'second key' stamped on hold frames.
+Sample ASCII: FRAME 0 (turn-1-cathedral-v1-...
+
+TOTALS: prompt=4756 completion=1934 cost=$0.001443
+Frontier proxy: $0.332125/run (GPT-4o $2.50/M in + $10/M out) -> saving 417.77x / 512.54x at parity 1.0
+Closed-world: 10/10 is over 70-frame ForgeAdapter GOP (30 hold / 32 morph / 1 summary). Step 2 fresh 20-scene hold-out breaks this.
+
+Merkel tip (25 entries): fbf528a646d02421242149503317aa707ab58c5a01135d0a9e8476b2b1ae9189
+Replay SHA: 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f
+Encoder: 98,649 params, 48x120, ONNX 401943 B opset17 checker passed, digest 59ce03bced1f9111
+
+REPRODUCE:
+  python3 -m ascii_video_encoder.cli ember-eval --lab . --live --out /tmp/ember_live.json
+  python3 -m ascii_video_encoder.cli ember-eval --lab .  # local fast + verify
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli optimize-bench --height 48 --width 120 --out /tmp/bench.json
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120
+  python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2
+
+FULL TRACE JSON: submission/trace/prompt_token_trace.json
+
+
+HOLD-OUT ADDENDUM (2026-12-01, fresh seed 20261202, 3 reps, step 2 in submission sequence)
+Model: muse-ember-1.0 via https://api.meta.ai/v1, key /Users/yourfirstmemory/.musekey (key fingerprint redacted...)
+20 scenes not closed-world 70-frame GOP: palettes vault/angular/refined_gothic, styles vault/cathedral/random/wave, keys cifar/random/angular/second key/density/merkle/gothic/retrieval/cathedral/ink/athanor/wave/ascii, hold 4/6/8 morph 6/8/12 ramp 10/20.
+Prompt: 1369 tokens (3924 chars, 120-char strips per scene, Memex summaries only), completion 2319/2301/2851 (with reasoning_tokens 2256/2238/2788), cost $0.001296/$0.001287/$0.001562 total $0.004146 (3 reps), latency 4252/3788/4762 ms, accuracy 10/10 x3 mean 1.00 sd 0.00 CI ±0.00.
+Ground truth: h1 vault, h2 density, h3 7, h4 0, h5 126, h6 20, h7 random, h8 11, h9 refined_gothic, h10 ascii (open-world vs closed-world q1-q10).
+Frontier saving hold-out: $0.332125 / $0.001382 avg = 240x parity 1.0 (closed-world was 417-512x at 800 tokens; hold-out needs 4000 max_tokens per P2-7 >=2000 lesson; 800/1200 truncation gives null content).
+Envelope: prior $0.001443 + hold-out $0.004146 = $0.005589 live, remaining $0.894411 (99.38% local, ~1100 evals). Budget ~$0.004 hold-out actual $0.004146, under $0.01/run cap.
+Receipt: receipts/holdout-20scene-20261201-202428Z (holdout.json + context.txt + holdout_final.py) — see submission/receipts/holdout-20scene-* and submission/trace/holdout_20_scene_seed20261202.json / holdout_20_scene_context.txt.
+Verdict: PASS — breaks closed-world 10/10 without drop. Demo gold; ready for step 3 demo video against submission/repo with this result.

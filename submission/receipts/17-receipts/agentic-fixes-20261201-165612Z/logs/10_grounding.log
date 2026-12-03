@@ -1,0 +1,11 @@
+wrote 200 grounding rows to receipts/agentic-fixes-20261201-165612Z/artifacts/grounding_200.jsonl
+{
+ "n": 200,
+ "hits": 200,
+ "accuracy": 1.0
+}
+  0 SAVE -> 'SAVE' hit=True
+  1 CANCEL -> 'CANCEL' hit=True
+  2 OK -> 'OK' hit=True
+  3 NEXT -> 'NEXT' hit=True
+  4 BACK -> 'BACK' hit=True

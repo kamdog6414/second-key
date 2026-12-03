@@ -1,0 +1,37 @@
+P0 REAL v2 RECEIPT - 800-step CIFAR-10 encoder vs past-turn benchmark - 20261201-191521Z
+Receipt dir: receipts/p0-real-v2-20261201-191521Z/
+
+BENCHMARK (fixed before this run):
+  outputs/past-turn-benchmark-graph.html (85647ed8ba5c259234967a3c9b6acac430da047827b23507a944223412fbd75b)
+  Asked 10.0 / Delivered 7.0 / Gap 3.0. Category #6 (P0-real) delivered 6/10:
+  v1 = 200 steps, held-out gap 0.04708, grid INT8 0.999999, loss final 0.1299.
+
+TRAINING (only change vs v1: steps 200 -> 800; same data, objective, seed):
+  python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2
+  -> outputs/p0_real_train_v2/encoder_ckpt.pt (467108 bytes)
+     sha256 656c88d958293260fb2dcd23d1512862668732027a5607f253ee887499e9d7b2
+  Loss: 0.4079 (step 0) -> 0.0314 (step 799), best 0.0297 (v1: 0.4079 -> 0.1299 best 0.0859).
+
+HELD-OUT (test_batch n=512, never trained; eval_heldout.py copied in this dir):
+  v1: gap 0.04708, pairwise 0.71086, grid INT8 0.99999928, weight 0.999939
+  v2: gap 0.07563 (+0.02855, +60.6%), pairwise 0.64716, grid INT8 0.99999833, weight 0.999898
+  Train n=256 gap: v1 0.05802 -> v2 0.08469. Train n=512 gap v2 0.07912.
+  Quant verdict: PASS on both legs (>0.99) with input-sensitive weights. Degradation ~1.7e-06.
+
+VERDICT: EXCEED. All three meet/exceed legs pass:
+  held-out gap >0.047 YES (0.07563) · grid INT8 >0.99 YES (0.999998) · loss <0.1299 YES (0.0314).
+  Category #6 moves toward 8/10. Remaining gap is structural (tool-join None, no flywheel/FAISS/triple heads),
+  not a training-length gap.
+
+REPRODUCE:
+  python3 p0_cifar_real.py train --steps 800 --batch 32 --t 4 --out-dir outputs/p0_real_train_v2
+  python3 receipts/p0-real-v2-20261201-191521Z/eval_heldout.py outputs/p0_real_train_v2/encoder_ckpt.pt
+  python3 -c "import torch,json; ck=torch.load('outputs/p0_real_train_v2/encoder_ckpt.pt',map_location='cpu',weights_only=False); print(json.dumps(ck['trained_s'],indent=1))"
+
+GATES:
+  logs/train.log (800 steps, untrained gap 5.07e-06 identical to v1)
+  SUMMARY.json / SHA256SUMS.txt - hashes below
+  Baseline was reproduced first on v1 (exact 0.04708 match) before v2 training.
+
+API KEY NOTE: Owner placed live API key. This receipt's path (CIFAR + local torch + ONNX validate)
+is key-free and makes no live-key claim. CLI ember-eval has no --live flag (local only).

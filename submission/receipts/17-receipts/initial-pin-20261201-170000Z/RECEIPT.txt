@@ -1,0 +1,31 @@
+RECEIPT - initial-pin - 20261201-172457Z
+Lab: /Users/yourfirstmemory/lab
+Graph: outputs/capability-graph.html
+Reflection: TRAJECTORY_PIN.md
+Purpose: Pin first capability graph - then vs now - as trajectory baseline
+
+MEASURED NOW:
+  frames 70 120x48 hold6 morph8 GOP 38I 32P
+  encoder 98649 params DSCNN+GRU 128-D 6.04ms CPU
+  ONNX 393KB checker passed 1.07ms onnxruntime
+  grid bypass 12x 69120 px saved per frame
+  INT8 cosine 0.999988 degradation 1.7e-05
+  retrieval self rank0 sim 1.0
+  benchmark_opt.json 8 categories
+  Merkle 14 entries verified (agentic-fixes)
+
+PIN MEANING:
+  Initial pin - build from here. No rewriting prior history.
+  Future benchmarks diff against this receipt + benchmark_opt.json
+
+HASHES:
+  capability-graph.html 11f916dd86587e25a316290ae7f72ff38ef79b22bd923eb77fb2705f41ec8bc8 17543
+  TRAJECTORY_PIN.md 101b7543146af63629d56ad0acda3d1875f8f0593a2373472f98c9e0f1b1abb7 4819
+
+REPRODUCE:
+  python -m ascii_video_encoder.cli audit --height 48 --width 120
+  python -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+  python -m ascii_video_encoder.cli export-onnx --out outputs/encoder.onnx --height 48 --width 120
+  python -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+
+END RECEIPT

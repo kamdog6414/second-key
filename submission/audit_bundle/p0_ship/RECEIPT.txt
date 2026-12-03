@@ -1,0 +1,40 @@
+P0 SHIP RECEIPT - ascii trajectory + hardening - 20261201-094500Z
+Receipt dir: receipts/p0-ship-20261201-094500Z/
+Replay SHA (70f hold6/morph8): 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f
+Gates (all pass on this host, torch 2.2.2 CPU):
+  01_audit.log
+  02_encode.log
+  03_train.log
+  04_export.log
+  05_retrieve.log
+  06_sttf.log
+  07_quant.log
+  08_ember.log
+  09_replay.log
+Plus: merkle verified True (17 entries, receipts/merkle-audit),
+  sttf-validate PASS min_cos=0.999998, quant-report PASS,
+  grounding 1K 1000/1000, ember-eval 10/10 local.
+
+F0 canonical datasets:
+  study_resources/datasets/ascii_video_matrices_encoder_120x48.npy (70,48,120)
+  study_resources/datasets/ascii_video_matrices_legacy_150x60.npy (70,60,150)
+  study_resources/datasets/labels_structured.jsonl (70 rows)
+  study_resources/datasets/labels_encoder_120x48_structured.json (labels_str alias)
+  study_resources/datasets/MANIFEST.json
+
+Hardening shipped:
+  - vectorized matrix_to_frame_str gated batch>100 (byte-identical)
+  - STTF default encode: CNN on I only, P=lerp, cos>0.99 (embed+grid modes)
+  - INT8 per-channel: --int8 --per-channel, bounded [-1,1], cos per step,
+    outputs/encoder_int8.onnx + .quant.json + encoder_opt_int8.onnx (343885 B dyn)
+  - adaptive QP per scene (ramp20 cathedral/vault, ramp10 forge), by_scene in bench
+
+Reproduce (canonical gates):
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli sttf-validate --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli export-onnx --out outputs/encoder.onnx --height 48 --width 120
+  python3 -m ascii_video_encoder.cli export-onnx --out outputs/encoder_int8.onnx --height 48 --width 120 --int8 --per-channel
+  python3 -m ascii_video_encoder.cli optimize-bench --height 48 --width 120 --out study_resources/benchmark_opt.json
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120 --hold 6 --morph-steps 8 --expect-sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f

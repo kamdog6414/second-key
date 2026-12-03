@@ -1,0 +1,73 @@
+CMD: python3 -m ascii_video_encoder.cli industry-fetch --name list
+RETURNCODE: 0
+---STDOUT---
+{
+  "count": 12,
+  "fetchers": {
+    "cifar10": {
+      "desc": "60k x 32x32, 10 classes, 170MB",
+      "code": "from torchvision.datasets import CIFAR10; CIFAR10('./data', download=True)",
+      "url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+    },
+    "cifar100": {
+      "desc": "60k x 32x32, 100 classes, 171MB",
+      "code": "from torchvision.datasets import CIFAR100; CIFAR100('./data', download=True)",
+      "url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+    },
+    "mnist": {
+      "desc": "70k x 28x28 gray, 11MB",
+      "code": "from torchvision.datasets import MNIST; MNIST('./data', download=True)",
+      "url": "https://yann.lecun.com/exdb/mnist/"
+    },
+    "fashionmnist": {
+      "desc": "70k x 28x28, 26MB",
+      "code": "from torchvision.datasets import FashionMNIST; FashionMNIST('./data', download=True)",
+      "url": "http://ufldl.stanford.edu/hub/faire/fashion-mnist/"
+    },
+    "stl10": {
+      "desc": "100k x 96x96, 5k labeled, 2.6GB",
+      "code": "from torchvision.datasets import STL10; STL10('./data', split='unlabeled', download=True)",
+      "url": "https://cs.stanford.edu/~acoates/stl10/"
+    },
+    "imagenet1k_sub50k": {
+      "desc": "Stratified 50k subset of ImageNet-1k (~5GB), 1000 classes",
+      "code": "# HF streaming or official tar; see docs/INDUSTRY_DATASETS.md",
+      "url": "https://www.image-net.org/"
+    },
+    "coco_val": {
+      "desc": "COCO 2017 val 5k images + annotations, 1GB",
+      "code": "from torchvision.datasets import CocoDetection; CocoDetection('./data/coco', 'val2017', download=True)",
+      "url": "https://cocodataset.org/"
+    },
+    "kinetics400_sub10k": {
+      "desc": "10k subset Kinetics-400 (~4GB), 400 classes",
+      "code": "# HF: DeepMind/kinetics400 (needs YouTube fetch); alternative UCF101/HMDB51 for quick local",
+      "url": "https://deepmind.com/research/open-source/kinetics"
+    },
+    "hmdb51": {
+      "desc": "6766 clips, 51 classes, 4GB",
+      "code": "from torchvision.datasets import HMDB51; HMDB51('./data', download=True)",
+      "url": "https://serre-lab.clps.brown.edu/resource/hmdb/"
+    },
+    "ucf101": {
+      "desc": "13320 clips, 101 classes, 7GB",
+      "code": "from torchvision.datasets import UCF101; UCF101('./data', download=True)",
+      "url": "https://www.crcv.ucf.edu/data/UCF101.php"
+    },
+    "flickr30k": {
+      "desc": "31k images + captions, 2GB, SigLIP pairs",
+      "code": "from datasets import load_dataset; load_dataset('nlphuji/flickr30k', split='train[:10000]')",
+      "url": "https://github.com/facebookresearch/CLIP"
+    },
+    "screenspot": {
+      "desc": "ScreenSpot-Pro/V2 + OSWorld-G, <1GB, GUI grounding",
+      "code": "from datasets import load_dataset; load_dataset('Skywalker0410/Grounding-EvalData')",
+      "url": "https://huggingface.co/datasets/Skywalker0410/Grounding-EvalData"
+    }
+  },
+  "torchvision": false,
+  "conversion": "BT.601 L=0.299R+0.587G+0.114B -> bilinear HxW -> [0,1] -> round(v*(N-1))/(N-1)"
+}
+
+---STDERR---
+

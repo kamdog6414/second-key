@@ -1,0 +1,17 @@
+CMD: python3 -m ascii_video_encoder.cli grounding --n 50 --out /Users/yourfirstmemory/lab/receipts/foundation-20261201-185642Z/grounding_sample.jsonl
+RETURNCODE: 0
+---STDOUT---
+wrote 50 grounding rows to /Users/yourfirstmemory/lab/receipts/foundation-20261201-185642Z/grounding_sample.jsonl
+{
+ "n": 50,
+ "hits": 50,
+ "accuracy": 1.0
+}
+  0 SAVE -> 'SAVE' hit=True
+  1 CANCEL -> 'CANCEL' hit=True
+  2 OK -> 'OK' hit=True
+  3 NEXT -> 'NEXT' hit=True
+  4 BACK -> 'BACK' hit=True
+
+---STDERR---
+

@@ -1,0 +1,11 @@
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+39a625def49f6e3f31990fa36eac270a2cb534425c5cdcd7d92bbcf6d639edf9  receipts/cathedral-second-key/RECEIPT.txt
+4938a55157e3d98cb0eabce0282e35544f29a2dadbcfb9861d49eef94cc528aa  receipts/cathedral-second-key/cathedral.html
+dcfcd827f34ed84f649d17c0f2bbccf036127356a3d2dd992e3c69999d6c2ff2  receipts/cathedral-second-key/cathedral.png
+e39c1cd2e062268e9608f7122e00f9f083e417eee5958d850f96a3e9163f34bb  receipts/cathedral-second-key/cathedral.txt

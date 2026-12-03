@@ -1,0 +1,16 @@
+CMD: python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+RETURNCODE: 0
+---STDOUT---
+{
+ "backend": "torch",
+ "fp32_vs_int8_cosine": 1.0,
+ "fp32_vs_fp16_cosine": 1.0,
+ "int8_degradation": 0.0,
+ "fp16_degradation": 0.0,
+ "fp32_vs_4bit_cosine": 1.0,
+ "target_cosine": 0.99,
+ "passes_target": true
+}
+
+---STDERR---
+

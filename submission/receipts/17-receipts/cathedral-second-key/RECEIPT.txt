@@ -1,0 +1,48 @@
+RECEIPT - Cathedral second key - pure ASCII math image
+Generated: 2026-12-01 07:28:23 PST (UTC 20261201T152820Z)
+Host: SOAP (kamrons-MacBook-Air) task at /Users/yourfirstmemory/lab
+
+WHAT WAS RUN
+  python3 cathedral_generator.py
+  - defines cathedral silhouette via math (rect/triangle/circle inequalities)
+  - color field: hue = f(angle, radius) via atan2 + r + sin interference, HSV->RGB
+  - orientation field: curl from atan2 + sin/cos twist, clamped -38..38 deg
+  - char field: density hash -> plain ASCII charset " .,;:~-=+*/\\<>#%@&MW" (all 0x20-0x7E)
+  - second-key overlay: 5x7 bitmap per letter, scaled with math grid, per-cell color/rot still from fields
+  - PNG tiles rendered by rotating each ASCII glyph bitmap by computed angle and coloring by computed RGB
+  - No font files loaded except PIL Default which itself is ASCII-only bitmap; no Unicode fraktur, no box-drawing, no symbol glyphs
+  - Deterministic: no random seed
+
+VERIFICATION (all ASCII-only verified)
+  cathedral.txt: ASCII-only (max byte 126, decode ascii OK, 8008 bytes)
+  cathedral.html: ASCII-only (max byte 126, decode ascii OK, 652686 bytes)
+  cathedral_generator.py: ASCII-only (20575 bytes)
+  No bytes >126 found in text outputs. No Unicode codepoints in 0x1Dxxx (fraktur), 0x2500-0x257F (box), 0x264x etc.
+  Every glyph in text outputs is 0x20-0x7E; background cells use '.' , ',' etc; interior uses '#', etc.
+  Color variance: 5410 distinct rgb() values in cathedral.html
+  Orientation variance: 709 distinct rotate() angles, range -38.7deg to +37.1deg
+  second key present: literal substring "second key" found in cathedral.txt (center line) and in cathedral.png via rendered glyphs
+
+FILES AND HASHES (shasum -a 256)
+e39c1cd2e062268e9608f7122e00f9f083e417eee5958d850f96a3e9163f34bb  cathedral.txt
+4938a55157e3d98cb0eabce0282e35544f29a2dadbcfb9861d49eef94cc528aa  cathedral.html
+dcfcd827f34ed84f649d17c0f2bbccf036127356a3d2dd992e3c69999d6c2ff2  cathedral.png
+59a15da540c7f42c1ade5714d733dfe8ea2a2f4b4eaec176365ee666ba14397b  cathedral_generator.py
+
+SIZES
+  cathedral.txt 8008 bytes
+  cathedral.html 652686 bytes
+  cathedral.png 536290 bytes (1260x840 PNG)
+  cathedral_generator.py 20575 bytes
+
+TIMESTAMP
+  2026-12-01 07:28:23 PST
+  UTC 20261201T152820Z
+
+NOTES
+  cathedral.txt is the minimal pure-artifact: 140x56 grid, every row packed with ASCII glyphs, fully reproducible by rerunning generator.
+  cathedral.html is cathedral.txt with per-cell inline color/rotate from same math fields (structure still ASCII).
+  cathedral.png is raster view where each ASCII glyph is rotated by its math angle and colored by its math RGB.
+  To reproduce: python3 cathedral_generator.py
+
+END RECEIPT

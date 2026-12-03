@@ -1,0 +1,8 @@
+CMD: python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120 --hold 6 --morph-steps 8
+RETURNCODE: 0
+---STDOUT---
+replayed 70 frames sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f
+record this sha: 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f
+
+---STDERR---
+

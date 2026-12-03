@@ -1,0 +1,47 @@
+{
+  "receipt_dir": "receipts/agentic-fixes-20261201-165612Z",
+  "merkle_entries": 14,
+  "merkle_verified": true,
+  "structured_labels": {
+    "n": 70,
+    "holds": 30,
+    "morphs": 32,
+    "summary": 8
+  },
+  "retrieval": {
+    "self_first_is_self": true,
+    "frames": 70,
+    "top_similarity": 1.0
+  },
+  "ember_local": {
+    "accuracy": 1.0,
+    "correct": "10/10",
+    "total_cost_usd": 0.011085,
+    "live_api": "NOT exercised (no funded key)"
+  },
+  "tool_call": {
+    "legacy_sha_match": true,
+    "tool": "encode",
+    "roundtrip": "PASS"
+  },
+  "adaptive_sttf": {
+    "frames": 70,
+    "i_frames": 38,
+    "p_frames": 32,
+    "bitrate_total": 1935360
+  },
+  "quant": {
+    "int8_cosine": 1.0,
+    "target": 0.99,
+    "passes": true,
+    "caveat": "untrained encoder vacuous - see RECEIPT.txt"
+  },
+  "grounding": {
+    "n": 200,
+    "hits": 200,
+    "accuracy": 1.0,
+    "scale": 2
+  },
+  "replay_sha_70f": "40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f",
+  "replay_match": true
+}

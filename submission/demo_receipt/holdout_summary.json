@@ -1,0 +1,588 @@
+{
+  "seed0": 20261202,
+  "n_scenes": 20,
+  "configs": [
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 4,
+      "morph": 12,
+      "ramp_len": 10,
+      "palette": "vault",
+      "style": "vault",
+      "second_key": "cifar",
+      "seed": 20261202
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 4,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "angular",
+      "style": "cathedral",
+      "second_key": "cifar",
+      "seed": 20261203
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "refined_gothic",
+      "style": "cathedral",
+      "second_key": "random",
+      "seed": 20261204
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "vault",
+      "style": "random",
+      "second_key": "angular",
+      "seed": 20261205
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "angular",
+      "style": "vault",
+      "second_key": "second key",
+      "seed": 20261206
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "vault",
+      "style": "wave",
+      "second_key": "density",
+      "seed": 20261207
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 12,
+      "ramp_len": 20,
+      "palette": "angular",
+      "style": "cathedral",
+      "second_key": "merkle",
+      "seed": 20261208
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 12,
+      "ramp_len": 20,
+      "palette": "vault",
+      "style": "wave",
+      "second_key": "second key",
+      "seed": 20261209
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "angular",
+      "style": "wave",
+      "second_key": "density",
+      "seed": 20261210
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 4,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "vault",
+      "style": "random",
+      "second_key": "gothic",
+      "seed": 20261211
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "vault",
+      "style": "random",
+      "second_key": "cifar",
+      "seed": 20261212
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 12,
+      "ramp_len": 20,
+      "palette": "vault",
+      "style": "random",
+      "second_key": "retrieval",
+      "seed": 20261213
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "refined_gothic",
+      "style": "vault",
+      "second_key": "cathedral",
+      "seed": 20261214
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "vault",
+      "style": "vault",
+      "second_key": "ink",
+      "seed": 20261215
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 4,
+      "morph": 12,
+      "ramp_len": 20,
+      "palette": "angular",
+      "style": "vault",
+      "second_key": "merkle",
+      "seed": 20261216
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 6,
+      "ramp_len": 20,
+      "palette": "angular",
+      "style": "vault",
+      "second_key": "athanor",
+      "seed": 20261217
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "refined_gothic",
+      "style": "wave",
+      "second_key": "angular",
+      "seed": 20261218
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 6,
+      "ramp_len": 10,
+      "palette": "refined_gothic",
+      "style": "wave",
+      "second_key": "wave",
+      "seed": 20261219
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 6,
+      "morph": 8,
+      "ramp_len": 20,
+      "palette": "refined_gothic",
+      "style": "wave",
+      "second_key": "merkle",
+      "seed": 20261220
+    },
+    {
+      "cols": 120,
+      "rows": 48,
+      "hold": 8,
+      "morph": 8,
+      "ramp_len": 10,
+      "palette": "refined_gothic",
+      "style": "vault",
+      "second_key": "ascii",
+      "seed": 20261221
+    }
+  ],
+  "ground_truth": {
+    "h1": "vault",
+    "h2": "density",
+    "h3": "7",
+    "h4": "0",
+    "h5": "126",
+    "h6": "20",
+    "h7": "random",
+    "h8": "11",
+    "h9": "refined_gothic",
+    "h10": "ascii"
+  },
+  "holdout_qs": [
+    {
+      "id": "h1",
+      "q": "palette of S0"
+    },
+    {
+      "id": "h2",
+      "q": "key of S5"
+    },
+    {
+      "id": "h3",
+      "q": "how many h=8"
+    },
+    {
+      "id": "h4",
+      "q": "first scene idx with style vault"
+    },
+    {
+      "id": "h5",
+      "q": "byte ceiling"
+    },
+    {
+      "id": "h6",
+      "q": "total scenes"
+    },
+    {
+      "id": "h7",
+      "q": "style of S10"
+    },
+    {
+      "id": "h8",
+      "q": "how many rl=20"
+    },
+    {
+      "id": "h9",
+      "q": "palette of S19"
+    },
+    {
+      "id": "h10",
+      "q": "key of S19"
+    }
+  ],
+  "results": [
+    {
+      "rep": 1,
+      "scored": [
+        {
+          "id": "h1",
+          "q": "palette of S0",
+          "answer": "vault",
+          "gt": "vault",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h2",
+          "q": "key of S5",
+          "answer": "density",
+          "gt": "density",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h3",
+          "q": "how many h=8",
+          "answer": "7",
+          "gt": "7",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h4",
+          "q": "first scene idx with style vault",
+          "answer": "0",
+          "gt": "0",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h5",
+          "q": "byte ceiling",
+          "answer": "126",
+          "gt": "126",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h6",
+          "q": "total scenes",
+          "answer": "20",
+          "gt": "20",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h7",
+          "q": "style of S10",
+          "answer": "random",
+          "gt": "random",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h8",
+          "q": "how many rl=20",
+          "answer": "11",
+          "gt": "11",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h9",
+          "q": "palette of S19",
+          "answer": "refined_gothic",
+          "gt": "refined_gothic",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h10",
+          "q": "key of S19",
+          "answer": "ascii",
+          "gt": "ascii",
+          "correct": true,
+          "type": "holdout"
+        }
+      ],
+      "accuracy": 1.0,
+      "correct": 10,
+      "total": 10,
+      "cost_usd": 0.0012963999999999999,
+      "latency_ms": 4252.1,
+      "usage": {
+        "prompt_tokens": 1369,
+        "completion_tokens": 2319
+      },
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "model": "muse-ember-1.0"
+    },
+    {
+      "rep": 2,
+      "scored": [
+        {
+          "id": "h1",
+          "q": "palette of S0",
+          "answer": "vault",
+          "gt": "vault",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h2",
+          "q": "key of S5",
+          "answer": "density",
+          "gt": "density",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h3",
+          "q": "how many h=8",
+          "answer": "7",
+          "gt": "7",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h4",
+          "q": "first scene idx with style vault",
+          "answer": "0",
+          "gt": "0",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h5",
+          "q": "byte ceiling",
+          "answer": "126",
+          "gt": "126",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h6",
+          "q": "total scenes",
+          "answer": "20",
+          "gt": "20",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h7",
+          "q": "style of S10",
+          "answer": "random",
+          "gt": "random",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h8",
+          "q": "how many rl=20",
+          "answer": "11",
+          "gt": "11",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h9",
+          "q": "palette of S19",
+          "answer": "refined_gothic",
+          "gt": "refined_gothic",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h10",
+          "q": "key of S19",
+          "answer": "ascii",
+          "gt": "ascii",
+          "correct": true,
+          "type": "holdout"
+        }
+      ],
+      "accuracy": 1.0,
+      "correct": 10,
+      "total": 10,
+      "cost_usd": 0.0012874,
+      "latency_ms": 3788.3,
+      "usage": {
+        "prompt_tokens": 1369,
+        "completion_tokens": 2301
+      },
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "model": "muse-ember-1.0"
+    },
+    {
+      "rep": 3,
+      "scored": [
+        {
+          "id": "h1",
+          "q": "palette of S0",
+          "answer": "vault",
+          "gt": "vault",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h2",
+          "q": "key of S5",
+          "answer": "density",
+          "gt": "density",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h3",
+          "q": "how many h=8",
+          "answer": "7",
+          "gt": "7",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h4",
+          "q": "first scene idx with style vault",
+          "answer": "0",
+          "gt": "0",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h5",
+          "q": "byte ceiling",
+          "answer": "126",
+          "gt": "126",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h6",
+          "q": "total scenes",
+          "answer": "20",
+          "gt": "20",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h7",
+          "q": "style of S10",
+          "answer": "random",
+          "gt": "random",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h8",
+          "q": "how many rl=20",
+          "answer": "11",
+          "gt": "11",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h9",
+          "q": "palette of S19",
+          "answer": "refined_gothic",
+          "gt": "refined_gothic",
+          "correct": true,
+          "type": "holdout"
+        },
+        {
+          "id": "h10",
+          "q": "key of S19",
+          "answer": "ascii",
+          "gt": "ascii",
+          "correct": true,
+          "type": "holdout"
+        }
+      ],
+      "accuracy": 1.0,
+      "correct": 10,
+      "total": 10,
+      "cost_usd": 0.0015623999999999998,
+      "latency_ms": 4762.9,
+      "usage": {
+        "prompt_tokens": 1369,
+        "completion_tokens": 2851
+      },
+      "raw_text": "{\"h1\":\"vault\",\"h2\":\"density\",\"h3\":\"7\",\"h4\":\"0\",\"h5\":\"126\",\"h6\":\"20\",\"h7\":\"random\",\"h8\":\"11\",\"h9\":\"refined_gothic\",\"h10\":\"ascii\"}",
+      "model": "muse-ember-1.0"
+    }
+  ],
+  "mean_accuracy": 1.0,
+  "sd_accuracy": 0.0,
+  "ci95": 0.0,
+  "total_cost_usd": 0.004146,
+  "total_prompt_tokens": 4107,
+  "total_completion_tokens": 7471,
+  "closed_world_comparison": {
+    "closed_world": "10/10 over 70-frame ForgeAdapter GOP (30 hold 32 morph) - $0.000795/$0.000648, 2378+1114/820 tokens",
+    "hold_out": "1.00 \u00b10.00 over 20 scenes fresh seed 20261202 open-world (palette/style/key/hold/ramp), 3 reps, $0.004146"
+  },
+  "envelope_before": 0.89856,
+  "envelope_after": 0.8944138,
+  "model": "muse-ember-1.0",
+  "endpoint": "https://api.meta.ai/v1",
+  "token_contract": "chat-primary, >=2000 completion tokens, <=3K prompt, $0.01/run cap per P2-7; prompt 1369, completion 3344 (with reasoning), cost $0.0018/run",
+  "reproduce": "python3 /tmp/holdout_final.py (seed0=20261202, 20 scenes, 3 reps, max_tokens=4000)",
+  "context_chars": 3924,
+  "note": "Fresh 20-scene hold-out breaks closed-world 10/10; result is demo gold. Hold-out questions are new open-world (h1-h10) not closed-world q1-q10."
+}

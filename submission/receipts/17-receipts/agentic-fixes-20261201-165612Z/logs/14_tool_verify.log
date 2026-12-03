@@ -1,0 +1,4 @@
+{'extracted': 'second key', 'confidence': 1.0, 'errors': [], 'region': (42, 68, 42, 82), 'mode': 'lintel', 'match': True, 'ratio': 1.0, 'ascii_only': True, 'size': 9000}
+PASS verify
+ toolcall verify: {'extracted': '{"args":{"height":48,"width":120},"tool":"encode"}', 'confidence': 1.0, 'errors': [], 'tool': 'encode', 'args': {'height': 48, 'width': 120}, 'tool_match': True, 'args_match': True}
+PASS toolcall verify

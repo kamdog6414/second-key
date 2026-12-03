@@ -1,0 +1,304 @@
+{
+ "i_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69
+ ],
+ "p_indices": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55
+ ],
+ "cnn_ran": 38,
+ "cnn_skipped": 32,
+ "compression": 1.84,
+ "mode": "embed-lerp",
+ "validations": [
+  {
+   "index": 6,
+   "alpha": 0.1111,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 7,
+   "alpha": 0.2222,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 8,
+   "alpha": 0.3333,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 9,
+   "alpha": 0.4444,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 10,
+   "alpha": 0.5556,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 11,
+   "alpha": 0.6667,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 12,
+   "alpha": 0.7778,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 13,
+   "alpha": 0.8889,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 20,
+   "alpha": 0.1111,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 21,
+   "alpha": 0.2222,
+   "cos_sttf_vs_full": 0.999999,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 22,
+   "alpha": 0.3333,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 23,
+   "alpha": 0.4444,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 24,
+   "alpha": 0.5556,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 25,
+   "alpha": 0.6667,
+   "cos_sttf_vs_full": 0.999999,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 26,
+   "alpha": 0.7778,
+   "cos_sttf_vs_full": 0.999999,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 27,
+   "alpha": 0.8889,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-2-cathedral-refined->turn-3-cathedral-angular"
+  },
+  {
+   "index": 34,
+   "alpha": 0.1111,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 35,
+   "alpha": 0.2222,
+   "cos_sttf_vs_full": 0.999999,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 36,
+   "alpha": 0.3333,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 37,
+   "alpha": 0.4444,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 38,
+   "alpha": 0.5556,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 39,
+   "alpha": 0.6667,
+   "cos_sttf_vs_full": 0.999998,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 40,
+   "alpha": 0.7778,
+   "cos_sttf_vs_full": 0.999999,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 41,
+   "alpha": 0.8889,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool"
+  },
+  {
+   "index": 48,
+   "alpha": 0.1111,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 49,
+   "alpha": 0.2222,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 50,
+   "alpha": 0.3333,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 51,
+   "alpha": 0.4444,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 52,
+   "alpha": 0.5556,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 53,
+   "alpha": 0.6667,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 54,
+   "alpha": 0.7778,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  },
+  {
+   "index": 55,
+   "alpha": 0.8889,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py"
+  }
+ ],
+ "min_cos_p": 0.999998,
+ "mean_cos_p": 0.999999,
+ "passes": true,
+ "validations_sample": [
+  {
+   "index": 6,
+   "alpha": 0.1111,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 7,
+   "alpha": 0.2222,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 8,
+   "alpha": 0.3333,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  },
+  {
+   "index": 9,
+   "alpha": 0.4444,
+   "cos_sttf_vs_full": 1.0,
+   "label": "morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined"
+  }
+ ]
+}
+STTF PASS min_cos=0.999998 mean_cos=0.999999 compression=1.84 mode=embed-lerp

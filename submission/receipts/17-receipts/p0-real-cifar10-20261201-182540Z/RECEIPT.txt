@@ -1,0 +1,71 @@
+P0 REAL-DATA RECEIPT - CIFAR-10 trained encoder + honest quant report - 20261201-182540Z
+Receipt dir: receipts/p0-real-cifar10-20261201-182540Z/
+
+DATE CORRECTION (per owner 2026-12-01): the entire build, from the first
+cathedral to the last P0 ship, is today 2026-12-01. The P0 ship landed
+~09:44 PST today (receipt: receipts/p0-ship-20261201-094500Z/). Nothing
+in this line took place yesterday. This receipt inherits that date.
+
+ISSUE ANSWERED (emerging-insights-graph.html #3 + #6):
+Synthetic benchmarks were saturated (retrieval 1.0, grounding 1000/1000
+on a closed 70-frame set) and the INT8 1.0 was vacuous: untrained
+weights emit near-identical embeddings for every input, so quantization
+cosine ~1.0 carries no deployment signal. This receipt retrains the
+98k ASCII encoder on a real anchor and re-runs the report on trained
+weights.
+
+TOOL (new, dependency-light, no torchvision):
+  p0_cifar_real.py (copied in this receipt for replay)
+  CIFAR-10 pickles read directly; pixels -> BT.601 (0.299R+0.587G+0.114B)
+  -> numpy bilinear 32x32 -> 48x120 -> [0,1] floats (canonical (H,W) grids).
+
+DATA (real, verified):
+  URL https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+  path data/cifar10/cifar-10-python.tar.gz (170498071 bytes)
+  sha256 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce
+  train split data_batch_1..5 = 50000 rows (labels 0-9, verified on batch_1)
+  held-out split test_batch = 10000 rows (never trained on; evaluated below)
+
+TRAINING (exact commands run):
+  python3 p0_cifar_real.py fetch
+  python3 p0_cifar_real.py probe
+  python3 p0_cifar_real.py train --steps 200 --batch 32 --t 4
+  -> outputs/p0_real_train/encoder_ckpt.pt (423972 bytes)
+     sha256 941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06
+  Objective: 0.5*MSETinyDecoder(recon) + 0.3*supervised-contrastive (class
+  prototypes, temp 0.07). Sequences: (B,T=4,H,W) hold frames + micro-morph
+  alpha 0.1 (matches STTF GOP use). AdamW lr 1e-3, wd 1e-4, cosine+5% warmup,
+  clip 1.0, seed 42, torch 2.2.2 CPU.
+
+RESULTS (untrained -> trained, n=256 train split in ckpt; heldout n=512 test):
+  embed_std_per_dim_mean: 0.00410 -> 0.43968 (train) / 0.44621 (held-out test)
+  pairwise_cos_mean:        0.99994 -> 0.71470 / 0.71086
+  discrimination_gap (within-between): 5.07e-06 -> 0.05802 / 0.04708
+  loss: 0.4079 (step 0) -> 0.1299 (step 199), best 0.0859
+  quant grid INT8 cos (trained): 0.999999 mean / 0.999997 min (train);
+    0.999999 mean on held-out test; weight-INT8 cos 0.99994 (train), 0.999939 (held-out).
+  quant_report (trained): fp32_vs_int8 0.999999, degradation 1e-06, PASS (>0.99).
+  untrained quant was 1.0 with gap 5e-06: vacuous. Trained quant passes WITH
+  gap 0.047 on unseen data: meaningful.
+
+VERDICT: PASS. The vacuity is broken. INT8 per-channel (-1,1) remains a
+deployment decision, now evidenced on input-sensitive weights instead of a
+bias-dominated constant map. Saturation claim (#6) is retired for the encoder:
+on real data, retrieval discrimination is 0.71 vs 1.0 (ties broken), not 1.0.
+
+REPRODUCE:
+  python3 p0_cifar_real.py fetch
+  python3 p0_cifar_real.py probe
+  python3 p0_cifar_real.py train --steps 200 --batch 32 --t 4
+  python3 -c "import torch,json,pathlib; ck=torch.load('outputs/p0_real_train/encoder_ckpt.pt',map_location='cpu',weights_only=False); print(json.dumps(ck['trained_s'],indent=1))"
+  # held-out: load_cifar10(split_train=False) + probe_sensitivity/quant_on_grids (see logs/03)
+
+GATES:
+  01_probe_untrained.log - untrained gap 5.07e-06, grid 1.0 (vacuous baseline)
+  02_train_summary.log - 200 steps, loss 0.4079 -> 0.1299
+  03_heldout_test_batch.log - held-out gap 0.047, grid 0.999999, weight 0.999939 PASS
+  SUMMARY.json / SHA256SUMS.txt - hashes below
+
+NEXT (not in this receipt): 10K flywheel, FAISS >100k, triple heads,
+join tool field in labels_structured.jsonl (still None per #1). Do not
+claim grounding is unsaturated from this receipt - it only un-vacuums INT8.

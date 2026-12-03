@@ -1,0 +1,103 @@
+RECEIPT - agentic-fixes integration+test - 20261201-165612Z
+Propositions: study_resources/docs/AGENTIC_IMPROVEMENTS_ANNOTATED.md roadmap (Phase 0/1/2) + sec 10 next steps
+Toolchain: python3.9.6 numpy1.26.4 torch2.2.2 onnx1.16.1 ort1.19.2 ffmpeg7.1
+
+WHAT WAS AUDITED (pre-edit, logs/01-04 + /tmp/pre_edit_hashes.txt context)
+  - grep merkle|prov|retriev|tool_call|adaptive|STTF|grounding|replay over ascii_video_encoder/*.py
+    + second_key_tool.py: only export.py INT8/FP16 *notes* (no clip, no report, no flag); all other
+    propositions ABSENT. Receipt hashes: root second_key_tool.py == receipts/second-key-tool-1.0 copy
+    (ae52fa4f..., 34591 bytes) so receipt-claimed fixes (space preserve, c0 stride) were already live.
+  - Baseline green: second_key_tool audit OK; cli audit OK (10+20 ramps, validate ok); encode 70f->128-D
+    embed ok (params 98649); train-demo losses ok.
+
+HOW EACH PROPOSITION WAS INTEGRATED (additive, legacy paths byte-identical unless flagged)
+  P0-1 Merkle+PROV-O: NEW ascii_video_encoder/receipts_util.py (collect/build/verify chain, PROV triples)
+    + CLI `merkle`. Chains receipts/* + ascii_video_encoder/receipts (14 entries, sorted, genesis 0*64).
+  P0-2 Structured labels: NEW ascii_video_encoder/structured_labels.py (hold/morph/summary, alpha=(k+1)/(n+1))
+    + CLI `structure-labels`. Input study_resources/datasets/labels_encoder_120x48.json.
+  P1-1 Retrieval (warm tier): NEW ascii_video_encoder/retrieval.py (embed+cosine top-k, eval-mode + tie-break)
+    + CLI `retrieve`. Index = 70-frame ForgeAdapter sequence at 120x48 via get_encoder.
+  P1-2 Tool-call lintel: second_key_tool.py additive only (tool_row_offset=3, overlay_tool_call,
+    extract/verify, stamp --tool/--args, `tool` subcommand, extract reports tool row). No --tool => unchanged.
+  P1-3 Ember VQA harness: NEW ascii_video_encoder/ember_eval.py (10 closed-world Qs + $0.10/M cost model)
+    + CLI `ember-eval`. Live Responses API NOT called (no funded Meta key on host) - stated in output.
+  P2-1 Adaptive ramp + STTF: ascii_forge_adapter.py additive (choose_ramp/ramp_bits/bitrate_report/
+    sttf_summary + build_video_frames(adaptive_ramp=False)) + CLI build-video --adaptive (prints reports).
+  P2-2 FP16/INT8: export.py additive (clip_activations, fake_quantize_grid, embed_cosine, quant_report)
+    + CLI export-onnx --quantize {none,fp16,int8} (binary stays FP32, fake-quant report) + `quant-report`.
+  P2-3 Grounding bench: NEW ascii_video_encoder/grounding.py (button-grid/form/menu synth scale 2 + eval)
+    + CLI `grounding --n --out/--infile`. Deterministic density bg + 5x7 bitmap labels via SecondKeyTool.
+  Replay: CLI `replay` rebuilds 70 frames and SHA256-compares (--expect-sha).
+
+EXACT COMMANDS (logs/ in this dir, verbatim outputs)
+  python3 second_key_tool.py audit
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120
+  python3 -m ascii_video_encoder.cli encode --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli train-demo --steps 2 --height 16 --width 64 --t 4
+  python3 -m ascii_video_encoder.cli merkle --out receipts/agentic-fixes-20261201-165612Z/artifacts/merkle
+  python3 -m ascii_video_encoder.cli structure-labels --infile study_resources/datasets/labels_encoder_120x48.json --out .../artifacts/labels_structured.jsonl
+  python3 -m ascii_video_encoder.cli retrieve
+  python3 -m ascii_video_encoder.cli ember-eval --lab .
+  python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli grounding --n 200 --out .../artifacts/grounding_200.jsonl
+  python3 second_key_tool.py stamp --text "second key" --out .../second_key_legacy_lintel.txt --cols 150 --rows 60 --mode lintel
+  python3 second_key_tool.py stamp --text "second key" --out .../second_key_toolcall.txt --cols 150 --rows 60 --mode lintel --tool encode --args '{"height":48,"width":120}'
+  python3 second_key_tool.py tool --txt .../second_key_toolcall.txt --cols 150 --rows 60 --expect-tool encode
+  python3 second_key_tool.py verify --txt .../second_key_toolcall.txt --expected "second key" --expected-tool encode --expected-args '{"height":48,"width":120}' --cols 150 --rows 60
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli replay --lab . --height 48 --width 120 --expect-sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f
+  python3 -m ascii_video_encoder.cli build-video --lab . --out /tmp/agentic_build_adaptive.mp4 --height 48 --width 120 --fps 30
+  python3 -m ascii_video_encoder.cli export-onnx --out .../encoder_quant.onnx --height 48 --width 120 --lab . --quantize int8
+
+RESULTS (per proposition; see logs/ + artifacts/ + SUMMARY.json)
+  P0-1 PASS: 14 entries chained, verified=True, tamper (flip link0) => verify False. Tip link 4f5cf3e40250c471.
+    Artifacts: MERKLE.txt/MERKLE.json/PROV.txt. Note: build-video in this run minted a 15th receipt
+    (ascii_video_encoder/receipts/agentic_build_adaptive-20261201-165716Z) AFTER the chain snapshot;
+    future chains start from this tip.
+  P0-2 PASS: 70 rows (30 hold / 32 morph / 8 summary); morph alpha 0.111..0.889 per 8-step run.
+  P1-1 PASS: self-query top3 idx 0,1,2 at cosine 1.0 (6 duplicate holds tie); deterministic after eval()
+    fix (pre-fix: dropout made self-query stochastic - captured in session transcript, fixed to eval() +
+    (-sim,index) tie-break). Also .npy prototype: 12x48x120 matrices self-cosine top0=index0.
+  P1-2 PASS: legacy stamp SHA 09ae5cd8f6f3225f373d0fd81438db1fdf0f61d79d4bf4af9f70b1564124b8d0 ==
+    receipts/second-key-tool-1.0/second_key_lintel.txt (byte-identical). Tool stamp roundtrips
+    {"args":{"height":48,"width":120},"tool":"encode"} conf 1.0; wrong-tool negative exits 1.
+    Bug caught+fixed during test: first-brace truncation broke nested args; fixed to balanced-brace parse
+    (proven vs brace-in-string via API: nested {x:"} brace"} roundtrips). No-tool extract conf 0.0.
+  P1-3 PASS (local): 10/10 at $0.011085 total (100850 in-tokens @ $0.10/M + 2000 out @ $0.50/M);
+    retrieval cross-check True; pixel equiv 14.515MB. Live Ember API: NOT exercised (no funded key) -
+    harness ready for Responses call; receipt does NOT claim live results.
+  P2-1 PASS: bitrate 1935360 bits / 27648 bpf (ramp20 56f, ramp10 14f); STTF 38 I / 32 P (0.5429).
+    Legacy frames reproducible; adaptive_ramp=True differs (sha 41236ef64aa2 vs legacy 40acd08b887b).
+  P2-2 PASS on stated target BUT VACUOUS result, disclosed: int8/fp16/4-bit cos all 1.0 vs target 0.99.
+    Probe: zero-matrix cosine 0.999887 - untrained (random-init) encoder embeddings are input-insensitive
+    (bias-dominated), so <1% degradation carries no signal until weights are trained (P1-A flywheel).
+    ONNX export itself verified: status exported, checker passed, 401943 bytes, ort output (1,128).
+    clip_activations + fake-quant machinery is real; only the pass claim is vacuous. Do not cite for NPU.
+  P2-3 PASS: 200/200 hits (acc 1.0) at scale 2. Bug caught+fixed: scale 1 fails 2-glyph labels (OK rows
+    ink 4-5 vs thresh 4-6 => empty extract); scale 2 robust. Pre-existing extractor limit, not grounding code.
+  Replay PASS: 70 frames sha 40acd08b887b82a12c98cf32d65ec046e39972efbdbee5d48cc6f559a4d0559f,
+    recorded then --expect-sha match=True. Deterministic across runs.
+  Regression PASS: audit/encode/train/build-video/export-onnx all exit 0 post-edit; unknown flags absent,
+    old subcommands unchanged. Changed files: ascii_forge_adapter, cli, export, second_key_tool
+    (+5 new modules). Untouched: ascii_codec, encoder, train, __init__, ascii_renderer (hash-equal).
+
+FILES CHANGED (post-edit SHA256; pre-edit in session transcript /tmp/pre_edit_hashes.txt)
+  ascii_video_encoder/ascii_forge_adapter.py 222e4544facf5fe54d064b39450b52102d020301a4767889997fa9023fd5e60a
+  ascii_video_encoder/cli.py 41fee342da6bf0a379a9a28623ebf6f39f0a52b1f8612af2f4b9a6f8d89f41c4
+  ascii_video_encoder/export.py b3d1a8b9c0a74b046b0a45d8af33ae22d21d81d491b8fb2f4b10a8d022a9a217
+  second_key_tool.py ae13fd33c1d8dd9ffd9d709cd7cf797300b02d85105f3e094737968121ebfbec
+  NEW: receipts_util.py ac02568990e2adac7ec216558c9891607197ceb2bbaf7801f602445bb52d9b51
+  NEW: structured_labels.py 6b8c9da424407b8a8bd9cf7fffc0a42a4779158254749e117db7186390e06d0a
+  NEW: retrieval.py 186b2bcf08ca49d065425b79c5b467a170b0ce3dd9825fc0505642cdfb687e52
+  NEW: ember_eval.py fdf9a6d16bba3715520468202c0ef8717fd9eab00e0d86e8bc735c7e231ff25a
+  NEW: grounding.py b9d2b1e00bb874f5029f8ecba761144fa9f95ce02bdd97792c2794dc01ed6326
+  Full source copies in this dir (top level); SHA256SUMS.txt covers them.
+
+REPRODUCE
+  python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+  python3 -m ascii_video_encoder.cli retrieve
+  python3 -m ascii_video_encoder.cli ember-eval --lab .
+  python3 -m ascii_video_encoder.cli quant-report --lab . --height 48 --width 120
+  python3 -m ascii_video_encoder.cli grounding --n 200 --out /tmp/g.jsonl
+  python3 second_key_tool.py stamp --text "second key" --out /tmp/s.txt --cols 150 --rows 60 --mode lintel --tool encode --args '{"height":48,"width":120}'
+  python3 second_key_tool.py tool --txt /tmp/s.txt --cols 150 --rows 60 --expect-tool encode

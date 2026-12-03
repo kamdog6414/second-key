@@ -1,0 +1,21 @@
+RECEIPT - second-key-tool-1.0 - 20261201-163422Z
+Second key tool: 5x7 bitmap + lintel dual-channel OCR, forge/audit integration with ascii_video_encoder
+Generated: 2026-12-01 08:34:28 PST UTC 20261201-163422Z
+
+WHAT WAS BUILT
+  - second_key_tool.py: lintel literal + bitmap 5x7, overlay/composite, extract_bitmap brute-force c0, verify tolerant bleed
+  - Fixes: space preserved (not density) for roundtrip; blob extraction searches c0 stride 6*scale for alignment
+
+VERIFICATION
+  receipts/second-key-tool-1.0/second_key_tool.py ae52fa4fc3db6904cb098929cdc3a89dede683228b9737ba1d0476ce450e3345 (34591 bytes)
+  receipts/second-key-tool-1.0/SECOND_KEY_SPEC.md 09f3b97723cb18cc002ab2cb648b5509145415c5f49357ab7f74888bc4cffec2 (3789 bytes)
+  receipts/second-key-tool-1.0/second_key_lintel.txt 09ae5cd8f6f3225f373d0fd81438db1fdf0f61d79d4bf4af9f70b1564124b8d0 (9194 bytes)
+  receipts/second-key-tool-1.0/second_key_bitmap.txt 63ba33b85af7dbb2ed9c6fb71475a6727ff84fb507c721e45f80e7ae4e1a44c0 (9194 bytes)
+  receipts/second-key-tool-1.0/second_key.npy d4b195db0230ae23be934a1a961619e9d0d1eb16d6b060b3c5364b141bfe8aa7 (36128 bytes)
+
+REPRODUCE
+  python3 second_key_tool.py audit --cols 150 --rows 60
+  python3 second_key_tool.py stamp --text "second key" --out /tmp/s.txt --cols 150 --rows 60 --mode lintel
+  python3 second_key_tool.py extract --txt cathedral.txt
+  python3 second_key_tool.py verify --txt cathedral.txt --expected "second key"
+  python3 -m ascii_video_encoder.cli audit --height 48 --width 120

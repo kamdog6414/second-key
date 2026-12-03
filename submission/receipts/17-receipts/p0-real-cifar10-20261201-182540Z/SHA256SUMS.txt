@@ -1,0 +1,7 @@
+61c0a4c4b7fded170b8fcfc042566f818483bb71cde0b7e741912967827389db  RECEIPT.txt (3949 bytes)
+88bb2ce3413d320dd85b7e23bea0d6691e8756a1469aa3590d1a92b7683cf7e6  SUMMARY.json (2441 bytes)
+941e5d95ba10215c465020a296a3870a06f0b5203e1b4d947ed8e84119a82a06  artifacts/encoder_ckpt.pt (423972 bytes)
+4a1b23fe55b92dbcd2c15bea50d58cf84598f3c728c313435677903d06eac4b5  logs/01_probe_untrained.log (2632 bytes)
+c333263605fdbac9dde36a7d76449cfe2973e23aa9147f5961fc49f21f9c3b61  logs/02_train_summary.log (304 bytes)
+e4db0cafc11527acbf995bbaaeafee5a7cd049ab3986443fbfedc4f4322774ff  logs/03_heldout_test_batch.log (2807 bytes)
+d55be70dca21b6ded2c275ea9c402be7ca46b4dbc6a8ed1fa1293662d949150b  p0_cifar_real.py (14881 bytes)

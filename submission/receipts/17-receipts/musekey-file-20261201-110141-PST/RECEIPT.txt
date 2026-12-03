@@ -1,0 +1,4 @@
+Kam asked Dec 1 2026 11:01 AM PST: put Muse API key in a file for Ghostie.
+file: ~/.musekey mode 600 owner yourfirstmemory
+sha256 prefix: 4c3e69cc626a
+remove: rm ~/.musekey

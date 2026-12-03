@@ -1,0 +1,3 @@
+tool row 45 extracted '{"args":{"height":48,"width":120},"tool":"encode"}' conf 1.0 errors []
+{'args': {'height': 48, 'width': 120}, 'tool': 'encode'}
+PASS tool

@@ -1,0 +1,8 @@
+FOUNDATION PASS - steps 1-7 and A-D - 20261201-185642Z
+Receipt dir: receipts/foundation-20261201-185642Z
+Steps 1-7: {"01_audit": true, "02_encode": true, "03_train_demo": true, "04_export_fp32": true, "05_export_int8": true, "06_sttf_retrieve_quant": true, "07_merkle_replay_bench": true}
+A-D: {"A1_quant_report": true, "A2_retrieve": true, "A3_ember_ground": true, "A4_struct_labels": true, "B1_replay": true, "B2_optimize_bench": true, "B3_ember_eval": true, "C1_industry_list": true, "C2_industry_batch": true, "D1_train_local": true}
+Dispatch params: grid 48x120 params 98649 byte_ceiling 126 sttf 1.84x int8>0.99
+Manifest: FOUNDATION.json
+Verify: cat receipts/foundation-20261201-185642Z/FOUNDATION.json | python3 -m json.tool
+Benchmark: study_resources/benchmark_opt.json vs receipts/foundation-20261201-185642Z/benchmark_opt.json

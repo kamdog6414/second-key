@@ -1,0 +1,10 @@
+CMD: python3 -m ascii_video_encoder.cli merkle --out receipts/merkle-audit
+RETURNCODE: 0
+---STDOUT---
+merkle entries 20 verified True
+receipts/merkle-audit/MERKLE.txt
+receipts/merkle-audit/PROV.txt
+receipts/merkle-audit/MERKLE.json
+
+---STDERR---
+

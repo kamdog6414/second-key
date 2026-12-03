@@ -1,0 +1,50 @@
+RECEIPT — Muse Code on SOAP switched to Kam's Muse API key
+Written: Tue Dec 1 2026 ~06:40 AM PST, by Grok Bot (executor)
+Host: SOAP (kamrons-MacBook-Air, macOS 12.7.6, user yourfirstmemory)
+
+NOTE: the muse launcher had already self-updated 1.4.14-R7309.1 -> 1.4.25-R9361.1 at 06:29-06:30 AM PST,
+before this work started (launcher backup + .muse-launcher.previous exist). All work below ran on 1.4.25.
+
+BEFORE
+  ~/.config/muse/auth.json: providers.meta mechanism=oauth storage=keychain obtained_via=device_code
+    api_base_url=https://api.meta.ai/v1 subs_active=true (+ user name/email/avatar fields)
+  muse usage: Tier "Muse Code Power Usage", window 0% / weekly 0% (usage-before.txt/json, 06:35:15 AM PST)
+
+CHANGE (only one)
+  muse auth set --provider meta --api-key-stdin < ~/lab/.musekey   -> "credentials saved for provider meta"
+  The key went box (600 temp) -> SOAP ~/lab/.musekey (600) -> stdin. Both temp copies deleted
+  (box rm -f; SOAP rm -P), verified absent. Key never on argv, in a log, file, or screenshot.
+
+AFTER
+  auth.json = {"schema_version":2,"providers":{"meta":{"storage":"keychain"}}}  (oauth/subscription fields gone)
+  muse usage --json: {"allowance":null,"reason":"api_key"}
+  Test call session ffd08868-cea6-47fd-95e2-25c684e22c15 (06:35:38 AM PST): reply "pong",
+    run.usage allowance=null, cli log credential.status source="stored" login_present=false,
+    endpoint_transport.resolve auth="bearer" api_key_present=true
+  Screenshot call session 7ffc012b-4f70-498a-a1f7-daaac247ff83 (06:37:59 AM PST): same results.
+
+FILES HERE
+  config-muse-backup/   cp -Rp of ~/.config/muse before change (includes subscription-era auth.json)
+  muse-launcher-backup  ~/.local/bin/muse as found
+  usage-before.*, usage-after.*, exec.jsonl/.stderr, session-id.txt, cli-log-auth-lines.txt, trace-inspect.txt
+  muse-apikey-verify.sh (screenshot script, no secrets), muse-apikey-20261201-063441-PST-v2.png
+
+ROLLBACK (back to subscription)
+  1) muse logout            (removes saved API key from keychain)
+  2) muse login             (device-code approve in browser) — needed because the OAuth token in the
+     keychain slot was replaced; restoring the old auth.json alone will likely NOT bring the token back.
+  Optional: cp -p config-muse-backup/auth.json ~/.config/muse/auth.json only if login doesn't rewrite it.
+  Note: META_API_KEY env var always overrides login; none is set now.
+
+ADDENDUM — 06:45 AM PST — interactive TUI on Ember (Kam t4329u "Open muse code and verify it calls from api", t4330u "Must call ember")
+  Model list (muse exec --list-models): muse-wonder-1.0, muse-ember-1.0, muse-spark-1.3(-contributor), muse-spark-1.2(-contributor)
+  First TUI launch (default model) stopped at the workspace-trust prompt; no model call made; process 86808 (mine) sent SIGINT.
+  Launched in Terminal window 760 (LEFT OPEN for Kam):
+    cd ~/lab/muse-scratch && muse --model muse-ember-1.0 --reasoning-effort low --trust-workspace --disable-shell --disable-write "Reply with exactly: api key check"
+  TUI reply: "api key check"; status bar: muse-ember-1.0 · low · ~/lab/muse-scratch · YOLO
+  Session 01a2320e-1ebb-7a63-b786-7f3c98a357ec: run.model.configured provider=meta model=muse-ember-1.0;
+    credential.status source="stored" login_present=false; endpoint_transport.resolve api_key_present=true
+  muse usage --json after: {"allowance":null,"reason":"api_key"}
+  --trust-workspace is per-run (trust.json not modified by it). Files added: muse-tui-ember-*.png, muse-tui-ember-verify.sh,
+    tui-ember-cli-log-auth-lines.txt
+  Side effect: an osascript call to Finder raised a macOS dialog "Grok Bot wants access to control Finder" — not answered by me.

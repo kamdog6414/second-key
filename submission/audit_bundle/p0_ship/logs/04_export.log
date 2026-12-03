@@ -1,0 +1,4 @@
+EXPORT onnx
+{'input': '48x120', 'spatial_dim': 64, 'hidden_dim': 128, 'embed_dim': 128, 'use_gru': True, 'torch': True, 'numpy': True, 'params': 98649, 'backend': 'torch', 'dummy_out': (1, 128)}
+{'out': 'outputs/encoder.onnx', 'opset': 17, 'quantize': 'none', 'torch': True, 'onnx': True, 'status': 'exported', 'size': 401943, 'checker': 'passed', 'per_channel': False}
+quant_report {"backend": "torch", "fp32_vs_int8_cosine": 1.0, "fp32_vs_fp16_cosine": 1.0, "int8_degradation": 0.0, "fp16_degradation": 0.0, "fp32_vs_4bit_cosine": 1.0, "target_cosine": 0.99, "passes_target": true}

@@ -1,0 +1,5 @@
+agent/turns/T0101-20261202-060814/state.json:19: "government": "Despotism",
+agent/turns/T0101-20261202-060814/state.json:44: "turn": 101,
+agent/turns/T0101-20261202-060814/decision.json:6: "city_production": "server/client default for each city (agent does not change it yet)",
+agent/agent.log:516: 2026-12-02T06:08:13-08:00 play_turn T101
+agent/agent.log:517: 2026-12-02T06:08:16-08:00 STOP file seen; agent exiting (game left as-is, waiting on the human player)

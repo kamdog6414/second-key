@@ -1,0 +1,45 @@
+{
+  "n_seqs": 10,
+  "total_frames": 144,
+  "grid": "48x120",
+  "gop": {
+    "hold": 6,
+    "morph": 8,
+    "nominal_T": 14
+  },
+  "cols_opts": [
+    80,
+    120,
+    150,
+    160
+  ],
+  "rows_opts": [
+    24,
+    48,
+    60,
+    64
+  ],
+  "hold_opts": [
+    4,
+    6,
+    8
+  ],
+  "morph_opts": [
+    6,
+    8,
+    12
+  ],
+  "ramp_opts": [
+    10,
+    20
+  ],
+  "palettes": [
+    "refined_gothic",
+    "angular",
+    "vault"
+  ],
+  "scale": "10K x14 =140k grids ~200MB float32 (flywheel full); this run is n_seqs subsample",
+  "manifest_schema": "flywheel-manifest-v1",
+  "generated": "ascii_video_encoder/flywheel.py",
+  "manifest_sha256": "32aa0521736b4d3b58253fc9aaade91465a7184b4841262f5a6a3cf691094fe2"
+}

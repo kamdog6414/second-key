@@ -1,0 +1,4 @@
+agent/turns/T0001-20261202-032536/state.json:6: "ncities": "0",
+agent/turns/T0001-20261202-032536/state.json:7: "nunits": "4",
+agent/turns/T0001-20261202-032536/state.json:29: "turn": 1,
+agent/turns/T0001-20261202-032536/state.json:30: "ui_status": "Population: 10,000\nYear: 4000 BCE (T1)\nGold: 50 (+0)\nTax: 40 Lux: 0 Sci: 60\n(Click for more info)",

@@ -1,0 +1,2 @@
+structured 70 -> 70 rows to receipts/agentic-fixes-20261201-165612Z/artifacts/labels_structured.jsonl
+Counter({(False, True): 32, (True, False): 30, (False, False): 8})

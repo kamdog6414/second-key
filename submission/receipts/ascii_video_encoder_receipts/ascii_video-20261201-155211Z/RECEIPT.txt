@@ -1,0 +1,28 @@
+RECEIPT - ascii video encode - 20261201-155211Z
+Lab: .
+Out: ascii_video_encoder/outputs/ascii_video.mp4 info {"path": "ascii_video_encoder/outputs/ascii_video.mp4", "gif_fallback": "ascii_video_encoder/outputs/ascii_video.gif", "frames": 70, "fps": 30, "pixels": [960, 576], "grid": [48, 120], "codec": "mp4v (fallback gif)", "engine": "PIL-gif", "size_bytes": 1040445, "note": "cv2 failed (No module named 'cv2'), fell back to GIF. Install cv2+ffmpeg for H.264.", "preview": "ascii_video_encoder/outputs/ascii_video.png"}
+Config: {'grid': '120x48', 'cell': '8x12', 'pixels': '960x576', 'fps': 30, 'codec': 'mp4v'} charset ' .:-=+*#%@'
+Frames: 70 hold 6 morph 8
+Sources:
+  - morph turn-4-vault-and-forge-tool->forge-tool-ascii_forge.py
+  - morph turn-2-cathedral-refined->turn-3-cathedral-angular
+  - morph turn-1-cathedral-v1-rainbow->turn-2-cathedral-refined
+  - turn-2-cathedral-refined
+  - forge-tool-ascii_forge.py
+  - morph turn-3-cathedral-angular->turn-4-vault-and-forge-tool
+  - turn-1-cathedral-v1-rainbow
+  - turn-4-vault-and-forge-tool
+  - turn-3-cathedral-angular
+  - summary-title
+
+Verification:
+  audit_ramp len 10
+  validate frame0 True ok
+
+Hashes:
+  ascii_video.mp4 837abd7ba15f3b1bebb9b9daa96c113b277a6b3c7bed40f85a8fdc52206800f1 1040445
+  frames.txt b81b7f4bfe764fcadbc4027106a9ee3906919c475f03000b8c841e666fdbfe35 12301
+  ascii_video.png 1cf6d7162774949b675a4239045799cabf906d2824be788117600110a54a528b 11366
+
+Reproduce:
+  python -m ascii_video_encoder.cli build-video --lab . --out ascii_video_encoder/outputs/ascii_video.mp4
